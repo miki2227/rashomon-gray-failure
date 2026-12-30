@@ -22,23 +22,28 @@ failing. The evidence has one consistent explanation, and it is the client.
 
 ## Results
 
-**Real cluster** (Kubernetes, Istio, Online Boutique; 12 real fault mechanisms and pairs of them; first
-test, analyzed once): 156 fault windows and 30 healthy windows.
+**Real cluster** (Kubernetes, Istio, Online Boutique; 12 real fault mechanisms and pairs of them): 195 fault
+windows and 90 healthy windows. The code and the [analysis plan](results/real_run2/PLAN.md) were published
+before any test window was analyzed.
 
 | Detector | False alarms | Detected | Pods to act on, exactly right |
 |---|---|---|---|
-| **Rashomon** | 0 of 30 | 90.4% | **76.9%** |
-| Flock (on Rashomon's evidence graph) | 1 of 30 | 96.2% | 75.0% |
-| Peer outlier detection | 7 of 30 | 75.6% | 35.3% |
-| Server-side metrics | 6 of 30 | 89.7% | 32.7% |
-| Kubernetes probes and restarts | 0 of 30 | 9.0% | 8.3% |
+| **Rashomon** | 0 of 90 | 99.0% | **91.8%** |
+| Flock (on Rashomon's evidence graph) | 6 of 90 | 99.0% | 88.2% |
+| Peer outlier detection | 7 of 90 | 73.8% | 42.6% |
+| Server-side metrics | 16 of 90 | 88.2% | 33.8% |
+| Envoy outlier detection | 0 of 90 | 13.3% | 10.8% |
+| Kubernetes probes and restarts | 0 of 90 | 8.2% | 7.7% |
 
-This is well below the simulator result, and level with Flock. The errors came from how logs were turned
-into tests: DNS lookups and Redis calls that no log shows, requests the caller had already abandoned,
-and container deaths missing from the evidence. [SOLUTION.md §5.14](docs/SOLUTION.md#514-a-real-cluster)
-explains each one and its fix. The fixed version scores 89.9% on the same windows, which is optimistic
-because the fixes were made on them. A second run with a new seed is the real test of the fixes; its
-[analysis plan](results/real_run2/PLAN.md) was published before any test window was analyzed.
+![Real cluster](docs/figures/real.png)
+
+- **The lead over Flock in finding the right pods is not statistically significant** (p = 0.25). Both read the
+  same evidence graph, and the graph is what separates them from the rest.
+- **An earlier run scored only 76.9%.** The errors came from how logs were turned into tests: DNS lookups and
+  Redis calls that no log shows, requests the caller had already abandoned, container deaths missing from
+  the evidence. The old version scores 75.9% on the new windows, so the gain comes from the fixes.
+- [The outcome against the plan](results/real_run2/README.md) and
+  [SOLUTION.md §5.14](docs/SOLUTION.md#514-a-real-cluster) have the details, including every miss.
 
 **Simulator.** 1,700 fault windows across 17 fault families and 300 healthy windows, on seeds never used
 during development. All detectors see identical telemetry.

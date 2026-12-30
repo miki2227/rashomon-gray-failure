@@ -76,9 +76,10 @@ is not a new principle.
 - *Simulator* (1,700 fault windows, 17 fault families, 300 healthy windows, seeds never used in
   development): 98.9% of faults localized to exactly the right instances at a 1.7% false-alarm rate. The
   best baseline, Flock on the same evidence graph, gets 93.7% (§5.2).
-- *Real Kubernetes and Istio cluster* (156 fault and 30 healthy windows, first test): 76.9% with no
-  false alarms. Flock on the same evidence gets 75.0%, a tie. Every other detector gets at most 35%.
-  The gap to the simulator was traced to specific errors in turning logs into tests (§5.14).
+- *Real Kubernetes and Istio cluster* (195 fault and 90 healthy windows, analysis plan and code published
+  first): 91.8% with no false alarms. Flock on the same evidence gets 88.2% with 6 false alarms; the
+  difference in localization is **not** statistically significant (p = 0.25). Every other detector gets at
+  most 43%. The first run gave 76.9%; the errors were traced to how logs became tests, and fixed (§5.14).
 
 Code: [`rashomon/`](../rashomon) (library), [`experiments/`](../experiments) (benchmark),
 [`tests/`](../tests). How the runs were executed:
@@ -734,8 +735,6 @@ windows, and Flock its `p_bad` on 13 other fault windows.
 | Kubernetes probes and restarts | 0 of 30 | 9.0% | 8.3% (5–14) | – |
 | Envoy outlier detection | 0 of 30 | 5.8% | 4.5% (2–9) | – |
 
-![Real cluster](figures/real.png)
-
 **This is much worse than the simulator's 98.9%, and Rashomon does not beat Flock here.** They are right
 in different windows (16 only Rashomon, 13 only Flock; McNemar p = 0.71). Both are far ahead of
 everything else in the table, including Deepview on the same evidence. Per fault, exact pods out of
@@ -781,9 +780,60 @@ everything else in the table, including Deepview on the same evidence. Per fault
    it on their own.
 
 Rescored on the same windows, exact pods rise to 89.9% of 169 faults, with 0 alarms in 60 healthy
-windows. **That number is optimistic**, because the fixes were designed on these windows. The version in
-this repository was frozen and published before the test windows of a second run, with a new seed,
-were analyzed.
+windows. That number is optimistic, because the fixes were designed on these windows.
+
+**Second run: 195 fault and 90 healthy test windows.** New seed. The code was frozen (tag `run2-frozen`)
+and the [analysis plan](../results/real_run2/PLAN.md) published before any test window was analyzed. They
+were analyzed once.
+
+| detector | false alarms | detected | exact pods (95% interval) | exact fault |
+|---|---|---|---|---|
+| **Rashomon** (pair loci, consolidation) | 0 of 90 | 99.0% | **91.8%** (87–95) | **85.6%** |
+| Rashomon without consolidation | 0 of 90 | 99.0% | 79.0% (73–84) | 64.1% |
+| Flock (same evidence graph) | 6 of 90 | 99.0% | 88.2% (83–92) | 76.9% |
+| Peer outlier detection | 7 of 90 | 73.8% | 42.6% (36–50) | – |
+| Server-side metrics | 16 of 90 | 88.2% | 33.8% (28–41) | – |
+| Deepview (same evidence graph) | 6 of 90 | 42.1% | 26.2% (20–33) | 11.8% |
+| Panorama-style voting | 0 of 90 | 22.1% | 15.9% (11–22) | – |
+| Envoy outlier detection | 0 of 90 | 13.3% | 10.8% (7–16) | – |
+| Kubernetes probes and restarts | 0 of 90 | 8.2% | 7.7% (5–12) | – |
+
+![Real cluster, second run](figures/real.png)
+
+Against the three criteria in the plan:
+
+- **The fixes hold on new windows.** 91.8% is clearly above 76.9%. The old version, run afterwards on these
+  same windows, gets 75.9%, so the two runs are about equally hard and the gain comes from the fixes
+  (34 windows only the new version gets right, 3 only the old one).
+- **An advantage over Flock in finding the right pods is not demonstrated.** Rashomon alone is right in 17
+  windows, Flock alone in 10 (p = 0.25). The fixes corrected the evidence, and Flock reads the same
+  evidence: it rose from 73.8% to 88.2%. What matters most is the evidence graph, which both share.
+- **False alarms are controlled:** 0 of 90, a 95% upper bound of 4.0%.
+
+Two comparisons were not planned and are supporting evidence only. Rashomon names the exact fault more
+often (85.6% against 76.9%, p = 0.006) and raised fewer false alarms (0 against 6 of 90, p = 0.03).
+
+Exact pods out of 15:
+
+| fault | Rashomon | old version | Flock | peer outlier | server metrics |
+|---|---|---|---|---|---|
+| bad deploy of one endpoint | 15 | 15 | 14 | 0 | 12 |
+| one client broken | 15 | 15 | 15 | 14 | 7 |
+| one observer broken (load generator) | 15 | 15 | 14 | 0 | 0 |
+| one service-to-service edge | 15 | 15 | 13 | 0 | 8 |
+| one pod returns errors | 15 | 15 | 15 | 14 | 13 |
+| one pod slow | 15 | 13 | 14 | 15 | 1 |
+| node packet loss | 14 | 1 | 10 | 0 | 0 |
+| CPU limit lowered | 14 | 4 | 14 | 14 | 3 |
+| container killed | 13 | 9 | 14 | 12 | 12 |
+| one endpoint returns errors | 13 | 13 | 13 | 11 | 10 |
+| host CPU contention | 12 | 13 | 13 | 0 | 0 |
+| one pod-to-pod path drops packets | 12 | 12 | 14 | 0 | 0 |
+| two faults | 11 | 8 | 9 | 3 | 0 |
+
+"Detected" counts any alarm. In 7 of the 193 detected windows the alarm was an anomaly the method could not
+explain, with no component named. The 16 misses, and what differed between the runs, are in
+[results/real_run2](../results/real_run2/README.md).
 
 ## 6. Deploying it
 
@@ -967,6 +1017,7 @@ python testbed/analyze.py --data /data/real --out results/real
 python testbed/report.py --records results/real/eval_records.jsonl
 ```
 
-All runs used seeded generators and give identical numbers when repeated. Machine setup:
+The simulator runs give identical numbers when repeated. A real cluster does not: the seed fixes which
+faults are injected and in what order, not the traffic. Machine setup:
 [RUNNING_ON_EC2.md](RUNNING_ON_EC2.md). What each results directory holds:
 [results/README.md](../results/README.md).

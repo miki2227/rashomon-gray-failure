@@ -1,0 +1,89 @@
+{
+ "n_fault": 195,
+ "n_measurable": 191,
+ "n_healthy": 90,
+ "detectors": {
+  "rashomon_shared": {
+   "false_alarms": 0,
+   "detected": 193,
+   "exact": 179,
+   "exact_measurable": 178,
+   "exact_locus": 167
+  },
+  "rashomon": {
+   "false_alarms": 0,
+   "detected": 193,
+   "exact": 154,
+   "exact_measurable": 153,
+   "exact_locus": 125
+  },
+  "rashomon_nopairs": {
+   "false_alarms": 0,
+   "detected": 193,
+   "exact": 141,
+   "exact_measurable": 140,
+   "exact_locus": 111
+  },
+  "flock": {
+   "false_alarms": 6,
+   "detected": 193,
+   "exact": 172,
+   "exact_measurable": 170,
+   "exact_locus": 150
+  },
+  "deepview": {
+   "false_alarms": 6,
+   "detected": 82,
+   "exact": 51,
+   "exact_measurable": 50,
+   "exact_locus": 23
+  },
+  "vote007": {
+   "false_alarms": 2,
+   "detected": 155,
+   "exact": 10,
+   "exact_measurable": 10,
+   "exact_locus": 1
+  },
+  "peer_outlier": {
+   "false_alarms": 7,
+   "detected": 144,
+   "exact": 83,
+   "exact_measurable": 82,
+   "exact_locus": null
+  },
+  "server_metrics": {
+   "false_alarms": 16,
+   "detected": 172,
+   "exact": 66,
+   "exact_measurable": 66,
+   "exact_locus": null
+  },
+  "panorama": {
+   "false_alarms": 0,
+   "detected": 43,
+   "exact": 31,
+   "exact_measurable": 31,
+   "exact_locus": null
+  },
+  "k8s_probe": {
+   "false_alarms": 0,
+   "detected": 16,
+   "exact": 15,
+   "exact_measurable": 15,
+   "exact_locus": null
+  },
+  "envoy_outlier": {
+   "false_alarms": 0,
+   "detected": 26,
+   "exact": 21,
+   "exact_measurable": 21,
+   "exact_locus": null
+  }
+ },
+ "mcnemar": {
+  "rashomon_only": 17,
+  "flock_only": 10,
+  "p": 0.24778856337070465
+ }
+}
