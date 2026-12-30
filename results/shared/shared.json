@@ -1,0 +1,1279 @@
+{
+ "families": {
+  "host_contention": {
+   "n": 150,
+   "rashomon_alarm": 150,
+   "rashomon_locus": 149,
+   "rashomon_shared_alarm": 150,
+   "rashomon_shared_locus": 149,
+   "merged": 0,
+   "wrong": 0,
+   "wrong_flagged": 0,
+   "wrong_true_split": 0
+  },
+  "host_het": {
+   "n": 150,
+   "rashomon_alarm": 148,
+   "rashomon_locus": 95,
+   "rashomon_shared_alarm": 148,
+   "rashomon_shared_locus": 138,
+   "merged": 43,
+   "wrong": 0,
+   "wrong_flagged": 0,
+   "wrong_true_split": 0
+  },
+  "multi_2": {
+   "n": 150,
+   "rashomon_alarm": 150,
+   "rashomon_locus": 147,
+   "rashomon_shared_alarm": 150,
+   "rashomon_shared_locus": 146,
+   "merged": 2,
+   "wrong": 1,
+   "wrong_flagged": 0,
+   "wrong_true_split": 0
+  },
+  "nic_loss": {
+   "n": 150,
+   "rashomon_alarm": 150,
+   "rashomon_locus": 148,
+   "rashomon_shared_alarm": 150,
+   "rashomon_shared_locus": 148,
+   "merged": 0,
+   "wrong": 0,
+   "wrong_flagged": 0,
+   "wrong_true_split": 0
+  },
+  "same_host_2": {
+   "n": 150,
+   "rashomon_alarm": 150,
+   "rashomon_locus": 44,
+   "rashomon_shared_alarm": 150,
+   "rashomon_shared_locus": 44,
+   "merged": 57,
+   "wrong": 57,
+   "wrong_flagged": 55,
+   "wrong_true_split": 54
+  },
+  "healthy": {
+   "n": 400,
+   "rashomon_alarm": 2,
+   "rashomon_shared_alarm": 2,
+   "merged": 0,
+   "wrong": 0,
+   "wrong_flagged": 0,
+   "wrong_true_split": 0
+  }
+ },
+ "wrong_merges": [
+  {
+   "id": 550,
+   "family": "same_host_2",
+   "truth": [
+    "frontend-1.srv",
+    "payment-1.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b10.cpu",
+     "members": [
+      "host:h-b10.cpu",
+      "payment-1.ep:charge"
+     ],
+     "split": [
+      "payment-1.ep:charge",
+      "frontend-1.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 553,
+   "family": "same_host_2",
+   "truth": [
+    "cache-1.srv",
+    "frontend-0.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-a02.cpu",
+     "members": [
+      "host:h-a02.cpu",
+      "cache-1.ep:get"
+     ],
+     "split": [
+      "cache-1.ep:get",
+      "frontend-0.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 556,
+   "family": "same_host_2",
+   "truth": [
+    "auth-0.srv",
+    "db-1.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b00.cpu",
+     "members": [
+      "host:h-b00.cpu",
+      "db-1.srv"
+     ],
+     "split": [
+      "db-1.srv",
+      "auth-0.ep:verify"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 559,
+   "family": "same_host_2",
+   "truth": [
+    "auth-0.ep:verify",
+    "db-1.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b00.cpu",
+     "members": [
+      "host:h-b00.cpu",
+      "auth-0.ep:verify"
+     ],
+     "split": [
+      "auth-0.ep:verify",
+      "db-1.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 555,
+   "family": "same_host_2",
+   "truth": [
+    "cache-1.ep:get",
+    "frontend-0.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-a02.cpu",
+     "members": [
+      "host:h-a02.cpu",
+      "frontend-0.srv"
+     ],
+     "split": [
+      "frontend-0.srv",
+      "cache-1.ep:get"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 560,
+   "family": "same_host_2",
+   "truth": [
+    "cache-1.ep:get",
+    "frontend-0.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-a02.cpu",
+     "members": [
+      "host:h-a02.cpu",
+      "frontend-0.srv"
+     ],
+     "split": [
+      "frontend-0.srv",
+      "cache-1.ep:get"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 566,
+   "family": "same_host_2",
+   "truth": [
+    "db-1.srv",
+    "auth-0.ep:verify"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b00.cpu",
+     "members": [
+      "host:h-b00.cpu",
+      "db-1.srv"
+     ],
+     "split": [
+      "db-1.srv",
+      "auth-0.ep:verify"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 567,
+   "family": "same_host_2",
+   "truth": [
+    "payment-1.srv",
+    "frontend-1.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b10.cpu",
+     "members": [
+      "host:h-b10.cpu",
+      "payment-1.ep:charge"
+     ],
+     "split": [
+      "payment-1.ep:charge",
+      "frontend-1.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 575,
+   "family": "same_host_2",
+   "truth": [
+    "cart-2.srv",
+    "payment-0.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-a12.cpu",
+     "members": [
+      "host:h-a12.cpu",
+      "payment-0.ep:charge"
+     ],
+     "split": [
+      "payment-0.ep:charge",
+      "cart-2.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 573,
+   "family": "same_host_2",
+   "truth": [
+    "cache-1.srv",
+    "frontend-0.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-a02.cpu",
+     "members": [
+      "host:h-a02.cpu",
+      "cache-1.ep:get"
+     ],
+     "split": [
+      "cache-1.ep:get",
+      "frontend-0.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 577,
+   "family": "same_host_2",
+   "truth": [
+    "cart-0.srv",
+    "cache-2.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b12.cpu",
+     "members": [
+      "host:h-b12.cpu",
+      "cart-0.srv"
+     ],
+     "split": [
+      "cart-0.srv",
+      "cache-2.ep:get"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 578,
+   "family": "same_host_2",
+   "truth": [
+    "cache-1.srv",
+    "frontend-0.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-a02.cpu",
+     "members": [
+      "host:h-a02.cpu",
+      "cache-1.ep:get"
+     ],
+     "split": [
+      "cache-1.ep:get",
+      "frontend-0.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 582,
+   "family": "same_host_2",
+   "truth": [
+    "payment-0.srv",
+    "cart-2.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-a12.cpu",
+     "members": [
+      "host:h-a12.cpu",
+      "cart-2.srv"
+     ],
+     "split": [
+      "cart-2.srv",
+      "payment-0.ep:charge"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 583,
+   "family": "same_host_2",
+   "truth": [
+    "payment-1.ep:charge",
+    "frontend-1.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b10.cpu",
+     "members": [
+      "host:h-b10.cpu",
+      "payment-1.ep:charge"
+     ],
+     "split": [
+      "payment-1.ep:charge",
+      "frontend-1.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 584,
+   "family": "same_host_2",
+   "truth": [
+    "db-3.srv",
+    "catalog-1.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-a10.cpu",
+     "members": [
+      "host:h-a10.cpu",
+      "db-3.srv"
+     ],
+     "split": [
+      "db-3.srv",
+      "catalog-1.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 585,
+   "family": "same_host_2",
+   "truth": [
+    "catalog-1.srv",
+    "db-3.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-a10.cpu",
+     "members": [
+      "host:h-a10.cpu",
+      "catalog-1.srv"
+     ],
+     "split": [
+      "catalog-1.srv",
+      "db-3.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 586,
+   "family": "same_host_2",
+   "truth": [
+    "db-1.srv",
+    "auth-0.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b00.cpu",
+     "members": [
+      "host:h-b00.cpu",
+      "auth-0.ep:verify"
+     ],
+     "split": [
+      "auth-0.ep:verify",
+      "db-1.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 587,
+   "family": "same_host_2",
+   "truth": [
+    "cache-1.srv",
+    "frontend-0.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-a02.cpu",
+     "members": [
+      "host:h-a02.cpu",
+      "cache-1.ep:get"
+     ],
+     "split": [
+      "cache-1.ep:get",
+      "frontend-0.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 588,
+   "family": "same_host_2",
+   "truth": [
+    "auth-1.ep:verify",
+    "db-2.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-c10.cpu",
+     "members": [
+      "host:h-c10.cpu",
+      "db-2.srv"
+     ],
+     "split": [
+      "db-2.srv",
+      "auth-1.ep:verify"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 591,
+   "family": "same_host_2",
+   "truth": [
+    "db-1.srv",
+    "auth-0.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b00.cpu",
+     "members": [
+      "host:h-b00.cpu",
+      "db-1.srv"
+     ],
+     "split": [
+      "db-1.srv",
+      "auth-0.ep:verify"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 597,
+   "family": "same_host_2",
+   "truth": [
+    "db-0.srv",
+    "order-1.ep:create"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-a11.cpu",
+     "members": [
+      "host:h-a11.cpu",
+      "order-1.ep:create"
+     ],
+     "split": [
+      "order-1.ep:create",
+      "db-0.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 594,
+   "family": "same_host_2",
+   "truth": [
+    "auth-1.srv",
+    "db-2.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-c10.cpu",
+     "members": [
+      "host:h-c10.cpu",
+      "db-2.srv"
+     ],
+     "split": [
+      "db-2.srv",
+      "auth-1.ep:verify"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 598,
+   "family": "same_host_2",
+   "truth": [
+    "cart-2.srv",
+    "payment-0.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-a12.cpu",
+     "members": [
+      "host:h-a12.cpu",
+      "cart-2.srv"
+     ],
+     "split": [
+      "cart-2.srv",
+      "payment-0.ep:charge"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 603,
+   "family": "same_host_2",
+   "truth": [
+    "payment-0.ep:charge",
+    "cart-2.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-a12.cpu",
+     "members": [
+      "host:h-a12.cpu",
+      "cart-2.srv"
+     ],
+     "split": [
+      "cart-2.srv",
+      "payment-0.ep:charge"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 605,
+   "family": "same_host_2",
+   "truth": [
+    "cache-1.srv",
+    "frontend-0.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-a02.cpu",
+     "members": [
+      "host:h-a02.cpu",
+      "frontend-0.srv"
+     ],
+     "split": [
+      "frontend-0.srv",
+      "cache-1.ep:get"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 613,
+   "family": "same_host_2",
+   "truth": [
+    "recommend-1.srv",
+    "inventory-0.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b01.cpu",
+     "members": [
+      "host:h-b01.cpu",
+      "recommend-1.ep:recs"
+     ],
+     "split": [
+      "recommend-1.ep:recs",
+      "inventory-0.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 615,
+   "family": "same_host_2",
+   "truth": [
+    "recommend-1.srv",
+    "inventory-0.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b01.cpu",
+     "members": [
+      "host:h-b01.cpu",
+      "recommend-1.ep:recs"
+     ],
+     "split": [
+      "recommend-1.ep:recs",
+      "inventory-0.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 621,
+   "family": "same_host_2",
+   "truth": [
+    "inventory-0.ep:check",
+    "recommend-1.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b01.cpu",
+     "members": [
+      "host:h-b01.cpu",
+      "recommend-1.ep:recs"
+     ],
+     "split": [
+      "recommend-1.ep:recs",
+      "inventory-0.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 617,
+   "family": "same_host_2",
+   "truth": [
+    "db-3.srv",
+    "catalog-1.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-a10.cpu",
+     "members": [
+      "host:h-a10.cpu",
+      "catalog-1.srv"
+     ],
+     "split": [
+      "catalog-1.srv",
+      "db-3.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 625,
+   "family": "same_host_2",
+   "truth": [
+    "auth-0.ep:verify",
+    "db-1.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b00.cpu",
+     "members": [
+      "host:h-b00.cpu",
+      "auth-0.ep:verify"
+     ],
+     "split": [
+      "auth-0.ep:verify",
+      "db-1.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 626,
+   "family": "same_host_2",
+   "truth": [
+    "cache-0.srv",
+    "frontend-2.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-c11.cpu",
+     "members": [
+      "host:h-c11.cpu",
+      "frontend-2.srv"
+     ],
+     "split": [
+      "frontend-2.srv",
+      "cache-0.ep:get"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 627,
+   "family": "same_host_2",
+   "truth": [
+    "cart-0.srv",
+    "cache-2.ep:get"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b12.cpu",
+     "members": [
+      "host:h-b12.cpu",
+      "cart-0.srv"
+     ],
+     "split": [
+      "cart-0.srv",
+      "cache-2.ep:get"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 634,
+   "family": "same_host_2",
+   "truth": [
+    "inventory-0.srv",
+    "recommend-1.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b01.cpu",
+     "members": [
+      "host:h-b01.cpu",
+      "inventory-0.srv"
+     ],
+     "split": [
+      "inventory-0.srv",
+      "recommend-1.ep:recs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 639,
+   "family": "same_host_2",
+   "truth": [
+    "payment-0.srv",
+    "cart-2.ep:add"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-a12.cpu",
+     "members": [
+      "host:h-a12.cpu",
+      "cart-2.ep:add"
+     ],
+     "split": []
+    }
+   ]
+  },
+  {
+   "id": 640,
+   "family": "same_host_2",
+   "truth": [
+    "recommend-1.srv",
+    "inventory-0.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b01.cpu",
+     "members": [
+      "host:h-b01.cpu",
+      "recommend-1.ep:recs"
+     ],
+     "split": [
+      "recommend-1.ep:recs",
+      "inventory-0.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 641,
+   "family": "same_host_2",
+   "truth": [
+    "payment-1.srv",
+    "frontend-1.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b10.cpu",
+     "members": [
+      "host:h-b10.cpu",
+      "frontend-1.srv"
+     ],
+     "split": [
+      "frontend-1.srv",
+      "payment-1.ep:charge"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 644,
+   "family": "same_host_2",
+   "truth": [
+    "cart-0.srv",
+    "cache-2.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b12.cpu",
+     "members": [
+      "host:h-b12.cpu",
+      "cart-0.srv"
+     ],
+     "split": [
+      "cart-0.srv",
+      "cache-2.ep:get"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 643,
+   "family": "same_host_2",
+   "truth": [
+    "cache-2.srv",
+    "cart-0.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b12.cpu",
+     "members": [
+      "host:h-b12.cpu",
+      "cache-2.ep:get"
+     ],
+     "split": [
+      "cache-2.ep:get",
+      "cart-0.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 650,
+   "family": "same_host_2",
+   "truth": [
+    "db-3.srv",
+    "catalog-1.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-a10.cpu",
+     "members": [
+      "host:h-a10.cpu",
+      "catalog-1.srv"
+     ],
+     "split": [
+      "catalog-1.srv",
+      "db-3.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 652,
+   "family": "same_host_2",
+   "truth": [
+    "db-0.srv",
+    "order-1.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-a11.cpu",
+     "members": [
+      "host:h-a11.cpu",
+      "db-0.srv"
+     ],
+     "split": [
+      "db-0.srv",
+      "order-1.ep:create"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 653,
+   "family": "same_host_2",
+   "truth": [
+    "catalog-1.ep:search",
+    "db-3.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-a10.cpu",
+     "members": [
+      "host:h-a10.cpu",
+      "catalog-1.ep:search"
+     ],
+     "split": []
+    }
+   ]
+  },
+  {
+   "id": 659,
+   "family": "same_host_2",
+   "truth": [
+    "db-0.srv",
+    "order-1.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-a11.cpu",
+     "members": [
+      "host:h-a11.cpu",
+      "order-1.ep:create"
+     ],
+     "split": [
+      "order-1.ep:create",
+      "db-0.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 664,
+   "family": "same_host_2",
+   "truth": [
+    "cart-0.srv",
+    "cache-2.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b12.cpu",
+     "members": [
+      "host:h-b12.cpu",
+      "cart-0.srv"
+     ],
+     "split": [
+      "cart-0.srv",
+      "cache-2.ep:get"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 667,
+   "family": "same_host_2",
+   "truth": [
+    "inventory-0.srv",
+    "recommend-1.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b01.cpu",
+     "members": [
+      "host:h-b01.cpu",
+      "inventory-0.srv"
+     ],
+     "split": [
+      "inventory-0.srv",
+      "recommend-1.ep:recs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 673,
+   "family": "same_host_2",
+   "truth": [
+    "recommend-0.srv",
+    "inventory-2.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-a00.cpu",
+     "members": [
+      "host:h-a00.cpu",
+      "recommend-0.ep:recs"
+     ],
+     "split": [
+      "recommend-0.ep:recs",
+      "inventory-2.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 678,
+   "family": "same_host_2",
+   "truth": [
+    "cart-2.srv",
+    "payment-0.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-a12.cpu",
+     "members": [
+      "host:h-a12.cpu",
+      "payment-0.ep:charge"
+     ],
+     "split": [
+      "payment-0.ep:charge",
+      "cart-2.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 674,
+   "family": "same_host_2",
+   "truth": [
+    "db-1.srv",
+    "auth-0.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b00.cpu",
+     "members": [
+      "host:h-b00.cpu",
+      "db-1.srv"
+     ],
+     "split": [
+      "db-1.srv",
+      "auth-0.ep:verify"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 681,
+   "family": "same_host_2",
+   "truth": [
+    "recommend-1.srv",
+    "inventory-0.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b01.cpu",
+     "members": [
+      "host:h-b01.cpu",
+      "inventory-0.srv"
+     ],
+     "split": [
+      "inventory-0.srv",
+      "recommend-1.ep:recs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 684,
+   "family": "same_host_2",
+   "truth": [
+    "recommend-0.srv",
+    "inventory-2.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-a00.cpu",
+     "members": [
+      "host:h-a00.cpu",
+      "recommend-0.ep:recs"
+     ],
+     "split": [
+      "recommend-0.ep:recs",
+      "inventory-2.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 685,
+   "family": "same_host_2",
+   "truth": [
+    "recommend-0.ep:recs",
+    "inventory-2.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-a00.cpu",
+     "members": [
+      "host:h-a00.cpu",
+      "recommend-0.ep:recs"
+     ],
+     "split": [
+      "recommend-0.ep:recs",
+      "inventory-2.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 691,
+   "family": "same_host_2",
+   "truth": [
+    "inventory-0.srv",
+    "recommend-1.ep:recs"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b01.cpu",
+     "members": [
+      "host:h-b01.cpu",
+      "inventory-0.srv"
+     ],
+     "split": [
+      "inventory-0.srv",
+      "recommend-1.ep:recs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 688,
+   "family": "same_host_2",
+   "truth": [
+    "auth-0.ep:verify",
+    "db-1.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b00.cpu",
+     "members": [
+      "host:h-b00.cpu",
+      "db-1.srv"
+     ],
+     "split": [
+      "db-1.srv",
+      "auth-0.ep:verify"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 689,
+   "family": "same_host_2",
+   "truth": [
+    "cache-2.srv",
+    "cart-0.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b12.cpu",
+     "members": [
+      "host:h-b12.cpu",
+      "cache-2.ep:get"
+     ],
+     "split": [
+      "cache-2.ep:get",
+      "cart-0.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 692,
+   "family": "same_host_2",
+   "truth": [
+    "payment-0.srv",
+    "cart-2.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-a12.cpu",
+     "members": [
+      "host:h-a12.cpu",
+      "payment-0.ep:charge"
+     ],
+     "split": [
+      "payment-0.ep:charge",
+      "cart-2.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 693,
+   "family": "same_host_2",
+   "truth": [
+    "cart-0.srv",
+    "cache-2.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b12.cpu",
+     "members": [
+      "host:h-b12.cpu",
+      "cache-2.ep:get"
+     ],
+     "split": [
+      "cache-2.ep:get",
+      "cart-0.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 694,
+   "family": "same_host_2",
+   "truth": [
+    "cache-2.ep:get",
+    "cart-0.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-b12.cpu",
+     "members": [
+      "host:h-b12.cpu",
+      "cache-2.ep:get"
+     ],
+     "split": [
+      "cache-2.ep:get",
+      "cart-0.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 697,
+   "family": "same_host_2",
+   "truth": [
+    "frontend-2.srv",
+    "cache-0.srv"
+   ],
+   "merges": [
+    {
+     "locus": "host:h-c11.cpu",
+     "members": [
+      "host:h-c11.cpu",
+      "cache-0.ep:get"
+     ],
+     "split": [
+      "cache-0.ep:get",
+      "frontend-2.srv"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 1113,
+   "family": "multi_2",
+   "truth": [
+    "db-3.ep:write",
+    "db-3.shard:3"
+   ],
+   "merges": [
+    {
+     "locus": "db-3.srv",
+     "members": [
+      "db-3.srv",
+      "db-3.shard:3"
+     ],
+     "split": []
+    }
+   ]
+  }
+ ]
+}

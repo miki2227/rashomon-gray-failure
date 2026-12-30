@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# raw per-window benchmark records (~400 MB) and raw cluster logs (~800 MB): regenerate with
+# experiments/run_eval.py and testbed/run.py; the summaries next to them are tracked
+results/**/*.jsonl
+data/
+
+# superseded runs, kept locally only
+results/legacy_v0_prefix/
+results/confirm/
+results/confirm_v3/
+results/stress/
+results/stress_v3/
+results/oov/
+results/window_120/
+
+# machine-specific cloud log
+docs/AWS_RUNBOOK.md

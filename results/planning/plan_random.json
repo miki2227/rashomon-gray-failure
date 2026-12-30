@@ -1,0 +1,1 @@
+["ping:h-c01->h-c11", "deepcheck:cart-0/add", "ping:h-b00->h-a01", "ping:h-b02->h-c12", "ping:h-a01->h-b02", "liveness:auth-1", "ping:h-a00->h-b10", "deepcheck:catalog-2/get", "ping:h-b10->h-b12", "ping:h-c01->h-b01", "ping:h-c10->h-c11", "deepcheck:frontend-1/cart"]

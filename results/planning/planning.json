@@ -1,0 +1,217 @@
+{
+ "budget": 12,
+ "q_ref": 0.03,
+ "catalog_size": 404,
+ "plan_seconds": 0.7077164649963379,
+ "stat_trace": [
+  0.554722752774568,
+  0.5525782505319988,
+  0.5504341460548209,
+  0.5482944320365656,
+  0.5461958102469998,
+  0.5441302953162122,
+  0.5422878546839432,
+  0.5404570888913849,
+  0.5386289196345637,
+  0.536878084213454,
+  0.5358771170570424,
+  0.5348261154606261
+ ],
+ "bound_initial": 0.5568698469500417,
+ "plans": {
+  "none": [],
+  "stat": [
+   "liveness:catalog-1",
+   "liveness:db-2",
+   "liveness:db-3",
+   "liveness:db-1",
+   "liveness:inventory-2",
+   "liveness:inventory-0",
+   "liveness:frontend-1",
+   "liveness:frontend-2",
+   "liveness:frontend-0",
+   "liveness:db-0",
+   "liveness:cart-2",
+   "deepcheck:cart-2/add"
+  ],
+  "structural": [
+   "hostbench:h-a01",
+   "hostbench:h-b02",
+   "hostbench:h-c12",
+   "hostbench:h-b11",
+   "hostbench:h-c00",
+   "hostbench:h-c01",
+   "hostbench:h-c02"
+  ],
+  "random": [
+   "ping:h-c01->h-c11",
+   "deepcheck:cart-0/add",
+   "ping:h-b00->h-a01",
+   "ping:h-b02->h-c12",
+   "ping:h-a01->h-b02",
+   "liveness:auth-1",
+   "ping:h-a00->h-b10",
+   "deepcheck:catalog-2/get",
+   "ping:h-b10->h-b12",
+   "ping:h-c01->h-b01",
+   "ping:h-c10->h-c11",
+   "deepcheck:frontend-1/cart"
+  ]
+ },
+ "rows": [
+  {
+   "plan": "none",
+   "q": 0.01,
+   "oracle": 0.3525,
+   "rashomon": 0.6925,
+   "rashomon_miss": 0.575,
+   "reps": 400,
+   "all_loci": 0.5568698469500417,
+   "visible_loci": 0.5520180569531443,
+   "classes": 249
+  },
+  {
+   "plan": "none",
+   "q": 0.03,
+   "oracle": 0.195,
+   "rashomon": 0.2375,
+   "rashomon_miss": 0.14,
+   "reps": 400,
+   "all_loci": 0.5568698469500417,
+   "visible_loci": 0.5520180569531443,
+   "classes": 249
+  },
+  {
+   "plan": "none",
+   "q": 0.1,
+   "oracle": 0.165,
+   "rashomon": 0.1975,
+   "rashomon_miss": 0.1225,
+   "reps": 400,
+   "all_loci": 0.5568698469500417,
+   "visible_loci": 0.5520180569531443,
+   "classes": 249
+  },
+  {
+   "plan": "stat",
+   "q": 0.01,
+   "oracle": 0.335,
+   "rashomon": 0.6875,
+   "rashomon_miss": 0.555,
+   "reps": 400,
+   "all_loci": 0.5348261154606262,
+   "visible_loci": 0.5297329707393922,
+   "classes": 249
+  },
+  {
+   "plan": "stat",
+   "q": 0.03,
+   "oracle": 0.14,
+   "rashomon": 0.1825,
+   "rashomon_miss": 0.1075,
+   "reps": 400,
+   "all_loci": 0.5348261154606262,
+   "visible_loci": 0.5297329707393922,
+   "classes": 249
+  },
+  {
+   "plan": "stat",
+   "q": 0.1,
+   "oracle": 0.125,
+   "rashomon": 0.1575,
+   "rashomon_miss": 0.095,
+   "reps": 400,
+   "all_loci": 0.5348261154606262,
+   "visible_loci": 0.5297329707393922,
+   "classes": 249
+  },
+  {
+   "plan": "structural",
+   "q": 0.01,
+   "oracle": 0.3525,
+   "rashomon": 0.68,
+   "rashomon_miss": 0.57,
+   "reps": 400,
+   "all_loci": 0.5566346824919092,
+   "visible_loci": 0.5517803177016746,
+   "classes": 256
+  },
+  {
+   "plan": "structural",
+   "q": 0.03,
+   "oracle": 0.18,
+   "rashomon": 0.2275,
+   "rashomon_miss": 0.1225,
+   "reps": 400,
+   "all_loci": 0.5566346824919092,
+   "visible_loci": 0.5517803177016746,
+   "classes": 256
+  },
+  {
+   "plan": "structural",
+   "q": 0.1,
+   "oracle": 0.1375,
+   "rashomon": 0.1675,
+   "rashomon_miss": 0.105,
+   "reps": 400,
+   "all_loci": 0.5566346824919092,
+   "visible_loci": 0.5517803177016746,
+   "classes": 256
+  },
+  {
+   "plan": "random",
+   "q": 0.01,
+   "oracle": 0.3425,
+   "rashomon": 0.6925,
+   "rashomon_miss": 0.555,
+   "reps": 400,
+   "all_loci": 0.5555284390078714,
+   "visible_loci": 0.5506619620627021,
+   "classes": 249
+  },
+  {
+   "plan": "random",
+   "q": 0.03,
+   "oracle": 0.1625,
+   "rashomon": 0.205,
+   "rashomon_miss": 0.1175,
+   "reps": 400,
+   "all_loci": 0.5555284390078714,
+   "visible_loci": 0.5506619620627021,
+   "classes": 249
+  },
+  {
+   "plan": "random",
+   "q": 0.1,
+   "oracle": 0.1675,
+   "rashomon": 0.215,
+   "rashomon_miss": 0.13,
+   "reps": 400,
+   "all_loci": 0.5555284390078714,
+   "visible_loci": 0.5506619620627021,
+   "classes": 249
+  }
+ ],
+ "bound": {
+  "none": {
+   "all_loci": 0.5568698469500417,
+   "visible_loci": 0.5520180569531443,
+   "classes": 249
+  },
+  "stat": {
+   "all_loci": 0.5348261154606262,
+   "visible_loci": 0.5297329707393922,
+   "classes": 249
+  },
+  "structural": {
+   "all_loci": 0.5566346824919092,
+   "visible_loci": 0.5517803177016746,
+   "classes": 256
+  },
+  "random": {
+   "all_loci": 0.5555284390078714,
+   "visible_loci": 0.5506619620627021,
+   "classes": 249
+  }
+ }
+}

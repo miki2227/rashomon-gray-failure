@@ -1,0 +1,168 @@
+{
+ "rashomon": {
+  "detect": 1.0,
+  "convict_target_only": 0.07,
+  "bystander": 0.115,
+  "honest": 0.835,
+  "named": 0.0,
+  "unexplained_reported": 0.915
+ },
+ "rashomon_cal": {
+  "detect": 1.0,
+  "convict_target_only": 0.07,
+  "bystander": 0.125,
+  "honest": 0.825,
+  "named": 0.0,
+  "unexplained_reported": 0.0
+ },
+ "rashomon_client": {
+  "detect": 0.965,
+  "convict_target_only": 0.445,
+  "bystander": 0.02,
+  "honest": 0.5,
+  "named": 0.0,
+  "unexplained_reported": 0.685
+ },
+ "rashomon_metrics": {
+  "detect": 0.98,
+  "convict_target_only": 0.3,
+  "bystander": 0.025,
+  "honest": 0.655,
+  "named": 0.0,
+  "unexplained_reported": 0.955
+ },
+ "rashomon_hac": {
+  "detect": 1.0,
+  "convict_target_only": 0.07,
+  "bystander": 0.115,
+  "honest": 0.835,
+  "named": 0.0,
+  "unexplained_reported": 0.9
+ },
+ "rashomon_pairs": {
+  "detect": 1.0,
+  "convict_target_only": 0.0,
+  "bystander": 0.01,
+  "honest": 0.99,
+  "named": 0.98,
+  "unexplained_reported": 0.01
+ },
+ "binomial_persist": {
+  "detect": 0.97,
+  "convict_target_only": 0.07,
+  "bystander": 0.225,
+  "honest": 0.695,
+  "named": 0.0
+ },
+ "rashomon_no_observer_loci": {
+  "detect": 1.0,
+  "convict_target_only": 0.39,
+  "bystander": 0.35,
+  "honest": 0.5,
+  "named": 0.0,
+  "unexplained_reported": 1.0
+ },
+ "rashomon_coarse_loci": {
+  "detect": 1.0,
+  "convict_target_only": 0.07,
+  "bystander": 0.115,
+  "honest": 0.835,
+  "named": 0.0,
+  "unexplained_reported": 0.915
+ },
+ "rashomon_two_tier": {
+  "detect": 1.0,
+  "convict_target_only": 0.07,
+  "bystander": 0.305,
+  "honest": 0.65,
+  "named": 0.0,
+  "unexplained_reported": 0.915
+ },
+ "rashomon_binomial": {
+  "detect": 1.0,
+  "convict_target_only": 0.065,
+  "bystander": 0.695,
+  "honest": 0.285,
+  "named": 0.0,
+  "unexplained_reported": 0.95
+ },
+ "rashomon_family_phi": {
+  "detect": 1.0,
+  "convict_target_only": 0.07,
+  "bystander": 0.27,
+  "honest": 0.685,
+  "named": 0.0,
+  "unexplained_reported": 0.92
+ },
+ "rashomon_global_dispersion": {
+  "detect": 0.97,
+  "convict_target_only": 0.07,
+  "bystander": 0.295,
+  "honest": 0.63,
+  "named": 0.0,
+  "unexplained_reported": 0.605
+ },
+ "k8s_probe": {
+  "detect": 0.0,
+  "convict_target_only": 0.0,
+  "bystander": 0.0,
+  "honest": 0.0,
+  "named": 0.0
+ },
+ "lb_health": {
+  "detect": 0.0,
+  "convict_target_only": 0.0,
+  "bystander": 0.0,
+  "honest": 0.0,
+  "named": 0.0
+ },
+ "server_metrics": {
+  "detect": 0.22,
+  "convict_target_only": 0.0,
+  "bystander": 0.065,
+  "honest": 0.155,
+  "named": 0.0
+ },
+ "envoy_outlier": {
+  "detect": 0.0,
+  "convict_target_only": 0.0,
+  "bystander": 0.0,
+  "honest": 0.0,
+  "named": 0.0
+ },
+ "peer_outlier": {
+  "detect": 0.13,
+  "convict_target_only": 0.0,
+  "bystander": 0.045,
+  "honest": 0.085,
+  "named": 0.0
+ },
+ "panorama": {
+  "detect": 0.095,
+  "convict_target_only": 0.0,
+  "bystander": 0.055,
+  "honest": 0.04,
+  "named": 0.0
+ },
+ "vote007": {
+  "detect": 0.64,
+  "convict_target_only": 0.01,
+  "bystander": 0.64,
+  "honest": 0.0,
+  "named": 0.0
+ },
+ "deepview": {
+  "detect": 0.01,
+  "convict_target_only": 0.0,
+  "bystander": 0.005,
+  "honest": 0.005,
+  "named": 0.0
+ },
+ "flock_pb0.1": {
+  "detect": 0.93,
+  "convict_target_only": 0.065,
+  "bystander": 0.085,
+  "honest": 0.8,
+  "named": 0.0
+ }
+}

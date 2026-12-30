@@ -1,0 +1,2601 @@
+{
+ "meta": {
+  "n_cal": 200,
+  "n_train": 108,
+  "n_test_healthy": 200,
+  "n_test_fault": 720,
+  "n_identifiable": 719,
+  "n_non_identifiable": 1,
+  "flock_choice": {
+   "flock": [
+    "flock_pb0.1",
+    {
+     "flock_pb0.03": 0.9259259259259259,
+     "flock_pb0.1": 0.9444444444444444,
+     "flock_pb0.3": 0.75
+    }
+   ],
+   "flock_raw": [
+    "flockraw_pb0.1",
+    {
+     "flockraw_pb0.03": 0.8611111111111112,
+     "flockraw_pb0.1": 0.9537037037037037,
+     "flockraw_pb0.3": 0.75
+    }
+   ]
+  },
+  "operating_points": {
+   "rashomon": null,
+   "rashomon_cal": 5,
+   "rashomon_mh": null,
+   "rashomon_client": null,
+   "rashomon_metrics": null,
+   "rashomon_hac": null,
+   "rashomon_pairs": null,
+   "binomial_persist": null,
+   "rashomon_no_observer_loci": null,
+   "rashomon_coarse_loci": null,
+   "rashomon_two_tier": null,
+   "rashomon_binomial": null,
+   "rashomon_family_phi": null,
+   "rashomon_global_dispersion": null,
+   "k8s_probe": null,
+   "lb_health": null,
+   "server_metrics": 51.1366885748867,
+   "envoy_outlier": null,
+   "peer_outlier": 77.0900177589347,
+   "panorama": 2,
+   "vote007": 8.760487270186877,
+   "deepview": 0,
+   "flock_pb0.03": 5,
+   "flockraw_pb0.03": 0,
+   "flock_pb0.1": 6,
+   "flockraw_pb0.1": 6,
+   "flock_pb0.3": 6,
+   "flockraw_pb0.3": 6,
+   "flock": 6,
+   "flock_raw": 6
+  },
+  "rashomon_time_ms": 24.942063291867576,
+  "user_impact_mean": 0.01396464279908502,
+  "healthy_user_slo": 0.0006415464027027589
+ },
+ "overall": {
+  "rashomon": {
+   "fpr": 0.015,
+   "detect": 1.0,
+   "inst_exact": 0.9916666666666667,
+   "inst_prec": 0.9963541666666667,
+   "inst_rec": 1.0,
+   "locus_exact": 0.9694444444444444,
+   "locus_hit": 0.9805555555555555
+  },
+  "rashomon_cal": {
+   "fpr": 0.075,
+   "detect": 1.0,
+   "inst_exact": 0.9833333333333333,
+   "inst_prec": 0.9908210947930575,
+   "inst_rec": 1.0,
+   "locus_exact": 0.9611111111111111,
+   "locus_hit": 0.9805555555555555
+  },
+  "rashomon_mh": {
+   "fpr": 0.015,
+   "detect": 1.0,
+   "inst_exact": 0.9944444444444445,
+   "inst_prec": 0.9986979166666666,
+   "inst_rec": 0.9989583333333332,
+   "locus_exact": 0.9638888888888889,
+   "locus_hit": 0.9805555555555555
+  },
+  "rashomon_client": {
+   "fpr": 0.07,
+   "detect": 0.9930555555555556,
+   "inst_exact": 0.9208333333333333,
+   "inst_prec": 0.9681894997746734,
+   "inst_rec": 0.9824479166666666,
+   "locus_exact": 0.9305555555555556,
+   "locus_hit": 0.9527777777777777
+  },
+  "rashomon_metrics": {
+   "fpr": 0.04,
+   "detect": 0.9736111111111111,
+   "inst_exact": 0.8347222222222223,
+   "inst_prec": 0.9410963007338625,
+   "inst_rec": 0.9241145833333334,
+   "locus_exact": 0.6527777777777778,
+   "locus_hit": 0.8569444444444444
+  },
+  "rashomon_hac": {
+   "fpr": 0.01,
+   "detect": 0.9958333333333333,
+   "inst_exact": 0.9875,
+   "inst_prec": 0.9971174004192872,
+   "inst_rec": 0.99375,
+   "locus_exact": 0.9708333333333333,
+   "locus_hit": 0.9805555555555555
+  },
+  "rashomon_pairs": {
+   "fpr": 0.015,
+   "detect": 1.0,
+   "inst_exact": 0.9944444444444445,
+   "inst_prec": 0.9979166666666666,
+   "inst_rec": 1.0,
+   "locus_exact": 0.9722222222222222,
+   "locus_hit": 0.9805555555555555
+  },
+  "binomial_persist": {
+   "fpr": 0.225,
+   "detect": 0.9972222222222222,
+   "inst_exact": 0.9138888888888889,
+   "inst_prec": 0.9553895430645041,
+   "inst_rec": 0.996875,
+   "locus_exact": 0.8708333333333333,
+   "locus_hit": 0.9541666666666667
+  },
+  "rashomon_no_observer_loci": {
+   "fpr": 0.02,
+   "detect": 1.0,
+   "inst_exact": 0.8819444444444444,
+   "inst_prec": 0.9369170148791002,
+   "inst_rec": 0.96328125,
+   "locus_exact": 0.8333333333333334,
+   "locus_hit": 0.8694444444444445
+  },
+  "rashomon_coarse_loci": {
+   "fpr": 0.015,
+   "detect": 0.8888888888888888,
+   "inst_exact": 0.6986111111111111,
+   "inst_prec": 0.9034549474847982,
+   "inst_rec": 0.9366536458333334,
+   "locus_exact": null,
+   "locus_hit": null
+  },
+  "rashomon_two_tier": {
+   "fpr": 0.115,
+   "detect": 1.0,
+   "inst_exact": 0.8916666666666667,
+   "inst_prec": 0.9420352351466901,
+   "inst_rec": 1.0,
+   "locus_exact": 0.8666666666666667,
+   "locus_hit": 0.9805555555555555
+  },
+  "rashomon_binomial": {
+   "fpr": 0.815,
+   "detect": 1.0,
+   "inst_exact": 0.6736111111111112,
+   "inst_prec": 0.8215971924305256,
+   "inst_rec": 1.0,
+   "locus_exact": 0.6486111111111111,
+   "locus_hit": 0.9805555555555555
+  },
+  "rashomon_family_phi": {
+   "fpr": 0.105,
+   "detect": 0.9972222222222222,
+   "inst_exact": 0.9430555555555555,
+   "inst_prec": 0.9736182304435036,
+   "inst_rec": 0.996875,
+   "locus_exact": 0.9180555555555555,
+   "locus_hit": 0.9777777777777777
+  },
+  "rashomon_global_dispersion": {
+   "fpr": 0.16,
+   "detect": 0.9916666666666667,
+   "inst_exact": 0.9027777777777778,
+   "inst_prec": 0.9568643941092919,
+   "inst_rec": 0.9875,
+   "locus_exact": 0.8791666666666667,
+   "locus_hit": 0.9708333333333333
+  },
+  "k8s_probe": {
+   "fpr": 0.0,
+   "detect": 0.1361111111111111,
+   "inst_exact": 0.11527777777777778,
+   "inst_prec": 1.0,
+   "inst_rec": 0.13778831845238096,
+   "locus_exact": null,
+   "locus_hit": null
+  },
+  "lb_health": {
+   "fpr": 0.0,
+   "detect": 0.0125,
+   "inst_exact": 0.011111111111111112,
+   "inst_prec": 1.0,
+   "inst_rec": 0.013020833333333334,
+   "locus_exact": null,
+   "locus_hit": null
+  },
+  "server_metrics": {
+   "fpr": 0.1,
+   "detect": 0.8263888888888888,
+   "inst_exact": 0.23333333333333334,
+   "inst_prec": 0.49124455115928173,
+   "inst_rec": 0.7071763392857143,
+   "locus_exact": null,
+   "locus_hit": null
+  },
+  "envoy_outlier": {
+   "fpr": 0.0,
+   "detect": 0.20833333333333334,
+   "inst_exact": 0.14305555555555555,
+   "inst_prec": 0.8946666666666666,
+   "inst_rec": 0.21083519345238094,
+   "locus_exact": null,
+   "locus_hit": null
+  },
+  "peer_outlier": {
+   "fpr": 0.08,
+   "detect": 0.7125,
+   "inst_exact": 0.5013888888888889,
+   "inst_prec": 0.8776803118908382,
+   "inst_rec": 0.6614248511904762,
+   "locus_exact": null,
+   "locus_hit": null
+  },
+  "panorama": {
+   "fpr": 0.06,
+   "detect": 0.37083333333333335,
+   "inst_exact": 0.10555555555555556,
+   "inst_prec": 0.5981915608320102,
+   "inst_rec": 0.26507130456349204,
+   "locus_exact": null,
+   "locus_hit": null
+  },
+  "vote007": {
+   "fpr": 0.025,
+   "detect": 0.7833333333333333,
+   "inst_exact": 0.0125,
+   "inst_prec": 0.11687688607855296,
+   "inst_rec": 0.7432552083333334,
+   "locus_exact": 0.009722222222222222,
+   "locus_hit": 0.6986111111111111
+  },
+  "deepview": {
+   "fpr": 0.64,
+   "detect": 0.7138888888888889,
+   "inst_exact": 0.65,
+   "inst_prec": 0.9841366782996739,
+   "inst_rec": 0.6723735119047619,
+   "locus_exact": 0.5458333333333333,
+   "locus_hit": 0.6972222222222222
+  },
+  "flock": {
+   "fpr": 0.0,
+   "detect": 0.9777777777777777,
+   "inst_exact": 0.9555555555555556,
+   "inst_prec": 0.9983218258534715,
+   "inst_rec": 0.9740104166666667,
+   "locus_exact": 0.9277777777777778,
+   "locus_hit": 0.9416666666666667
+  },
+  "flock_raw": {
+   "fpr": 0.0,
+   "detect": 0.9819444444444444,
+   "inst_exact": 0.9597222222222223,
+   "inst_prec": 0.9983297542352662,
+   "inst_rec": 0.9802604166666666,
+   "locus_exact": 0.9305555555555556,
+   "locus_hit": 0.9430555555555555
+  }
+ },
+ "per_family": {
+  "bad_deploy": {
+   "rashomon": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_cal": {
+    "inst_exact": 0.95,
+    "detect": 1.0,
+    "locus_exact": 0.95
+   },
+   "rashomon_mh": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_client": {
+    "inst_exact": 0.45,
+    "detect": 1.0,
+    "locus_exact": 0.95
+   },
+   "rashomon_metrics": {
+    "inst_exact": 0.4,
+    "detect": 1.0,
+    "locus_exact": 0.925
+   },
+   "rashomon_hac": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_pairs": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "binomial_persist": {
+    "inst_exact": 0.925,
+    "detect": 1.0,
+    "locus_exact": 0.925
+   },
+   "rashomon_no_observer_loci": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_coarse_loci": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "rashomon_two_tier": {
+    "inst_exact": 0.825,
+    "detect": 1.0,
+    "locus_exact": 0.825
+   },
+   "rashomon_binomial": {
+    "inst_exact": 0.6,
+    "detect": 1.0,
+    "locus_exact": 0.6
+   },
+   "rashomon_family_phi": {
+    "inst_exact": 0.9,
+    "detect": 1.0,
+    "locus_exact": 0.9
+   },
+   "rashomon_global_dispersion": {
+    "inst_exact": 0.9,
+    "detect": 1.0,
+    "locus_exact": 0.9
+   },
+   "k8s_probe": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "lb_health": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "server_metrics": {
+    "inst_exact": 0.325,
+    "detect": 0.975,
+    "locus_exact": null
+   },
+   "envoy_outlier": {
+    "inst_exact": 0.0,
+    "detect": 0.05,
+    "locus_exact": null
+   },
+   "peer_outlier": {
+    "inst_exact": 0.0,
+    "detect": 0.075,
+    "locus_exact": null
+   },
+   "panorama": {
+    "inst_exact": 0.0,
+    "detect": 0.2,
+    "locus_exact": null
+   },
+   "vote007": {
+    "inst_exact": 0.175,
+    "detect": 0.5,
+    "locus_exact": 0.175
+   },
+   "deepview": {
+    "inst_exact": 0.475,
+    "detect": 0.475,
+    "locus_exact": 0.35
+   },
+   "flock": {
+    "inst_exact": 0.775,
+    "detect": 0.925,
+    "locus_exact": 0.775
+   },
+   "flock_raw": {
+    "inst_exact": 0.775,
+    "detect": 0.95,
+    "locus_exact": 0.775
+   }
+  },
+  "client_misconfig": {
+   "rashomon": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_cal": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_mh": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_client": {
+    "inst_exact": 0.725,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_metrics": {
+    "inst_exact": 0.425,
+    "detect": 1.0,
+    "locus_exact": 0.6
+   },
+   "rashomon_hac": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_pairs": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "binomial_persist": {
+    "inst_exact": 0.9,
+    "detect": 1.0,
+    "locus_exact": 0.9
+   },
+   "rashomon_no_observer_loci": {
+    "inst_exact": 0.0,
+    "detect": 1.0,
+    "locus_exact": 0.0
+   },
+   "rashomon_coarse_loci": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "rashomon_two_tier": {
+    "inst_exact": 0.85,
+    "detect": 1.0,
+    "locus_exact": 0.85
+   },
+   "rashomon_binomial": {
+    "inst_exact": 0.65,
+    "detect": 1.0,
+    "locus_exact": 0.6
+   },
+   "rashomon_family_phi": {
+    "inst_exact": 0.925,
+    "detect": 1.0,
+    "locus_exact": 0.925
+   },
+   "rashomon_global_dispersion": {
+    "inst_exact": 0.85,
+    "detect": 1.0,
+    "locus_exact": 0.85
+   },
+   "k8s_probe": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "lb_health": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "server_metrics": {
+    "inst_exact": 0.225,
+    "detect": 0.875,
+    "locus_exact": null
+   },
+   "envoy_outlier": {
+    "inst_exact": 0.0,
+    "detect": 0.25,
+    "locus_exact": null
+   },
+   "peer_outlier": {
+    "inst_exact": 0.0,
+    "detect": 0.1,
+    "locus_exact": null
+   },
+   "panorama": {
+    "inst_exact": 0.0,
+    "detect": 0.7,
+    "locus_exact": null
+   },
+   "vote007": {
+    "inst_exact": 0.0,
+    "detect": 1.0,
+    "locus_exact": 0.0
+   },
+   "deepview": {
+    "inst_exact": 0.7,
+    "detect": 0.7,
+    "locus_exact": 0.7
+   },
+   "flock": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "flock_raw": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   }
+  },
+  "crash": {
+   "rashomon": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_cal": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_mh": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_client": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_metrics": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 0.6
+   },
+   "rashomon_hac": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_pairs": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "binomial_persist": {
+    "inst_exact": 0.85,
+    "detect": 1.0,
+    "locus_exact": 0.85
+   },
+   "rashomon_no_observer_loci": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_coarse_loci": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "rashomon_two_tier": {
+    "inst_exact": 0.85,
+    "detect": 1.0,
+    "locus_exact": 0.85
+   },
+   "rashomon_binomial": {
+    "inst_exact": 0.625,
+    "detect": 1.0,
+    "locus_exact": 0.625
+   },
+   "rashomon_family_phi": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_global_dispersion": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "k8s_probe": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "lb_health": {
+    "inst_exact": 0.15,
+    "detect": 0.15,
+    "locus_exact": null
+   },
+   "server_metrics": {
+    "inst_exact": 0.4,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "envoy_outlier": {
+    "inst_exact": 0.675,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "peer_outlier": {
+    "inst_exact": 0.925,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "panorama": {
+    "inst_exact": 0.5,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "vote007": {
+    "inst_exact": 0.0,
+    "detect": 1.0,
+    "locus_exact": 0.0
+   },
+   "deepview": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 0.0
+   },
+   "flock": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "flock_raw": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   }
+  },
+  "endpoint_5xx": {
+   "rashomon": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_cal": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_mh": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_client": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_metrics": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_hac": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_pairs": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "binomial_persist": {
+    "inst_exact": 0.9,
+    "detect": 1.0,
+    "locus_exact": 0.9
+   },
+   "rashomon_no_observer_loci": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_coarse_loci": {
+    "inst_exact": 0.6,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "rashomon_two_tier": {
+    "inst_exact": 0.875,
+    "detect": 1.0,
+    "locus_exact": 0.875
+   },
+   "rashomon_binomial": {
+    "inst_exact": 0.625,
+    "detect": 1.0,
+    "locus_exact": 0.625
+   },
+   "rashomon_family_phi": {
+    "inst_exact": 0.9,
+    "detect": 0.975,
+    "locus_exact": 0.9
+   },
+   "rashomon_global_dispersion": {
+    "inst_exact": 0.875,
+    "detect": 0.975,
+    "locus_exact": 0.875
+   },
+   "k8s_probe": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "lb_health": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "server_metrics": {
+    "inst_exact": 0.6,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "envoy_outlier": {
+    "inst_exact": 0.075,
+    "detect": 0.075,
+    "locus_exact": null
+   },
+   "peer_outlier": {
+    "inst_exact": 0.85,
+    "detect": 0.9,
+    "locus_exact": null
+   },
+   "panorama": {
+    "inst_exact": 0.225,
+    "detect": 0.35,
+    "locus_exact": null
+   },
+   "vote007": {
+    "inst_exact": 0.0,
+    "detect": 0.4,
+    "locus_exact": 0.0
+   },
+   "deepview": {
+    "inst_exact": 0.7,
+    "detect": 0.725,
+    "locus_exact": 0.675
+   },
+   "flock": {
+    "inst_exact": 0.95,
+    "detect": 0.95,
+    "locus_exact": 0.95
+   },
+   "flock_raw": {
+    "inst_exact": 0.975,
+    "detect": 0.975,
+    "locus_exact": 0.95
+   }
+  },
+  "ext_isp": {
+   "rashomon": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_cal": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_mh": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_client": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_metrics": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_hac": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_pairs": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "binomial_persist": {
+    "inst_exact": 0.95,
+    "detect": 1.0,
+    "locus_exact": 0.95
+   },
+   "rashomon_no_observer_loci": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_coarse_loci": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "rashomon_two_tier": {
+    "inst_exact": 0.95,
+    "detect": 1.0,
+    "locus_exact": 0.95
+   },
+   "rashomon_binomial": {
+    "inst_exact": 0.65,
+    "detect": 1.0,
+    "locus_exact": 0.65
+   },
+   "rashomon_family_phi": {
+    "inst_exact": 0.925,
+    "detect": 1.0,
+    "locus_exact": 0.925
+   },
+   "rashomon_global_dispersion": {
+    "inst_exact": 0.925,
+    "detect": 1.0,
+    "locus_exact": 0.925
+   },
+   "k8s_probe": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "lb_health": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "server_metrics": {
+    "inst_exact": 0.0,
+    "detect": 0.175,
+    "locus_exact": null
+   },
+   "envoy_outlier": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "peer_outlier": {
+    "inst_exact": 0.0,
+    "detect": 0.125,
+    "locus_exact": null
+   },
+   "panorama": {
+    "inst_exact": 0.0,
+    "detect": 0.05,
+    "locus_exact": null
+   },
+   "vote007": {
+    "inst_exact": 0.0,
+    "detect": 1.0,
+    "locus_exact": 0.0
+   },
+   "deepview": {
+    "inst_exact": 0.55,
+    "detect": 0.55,
+    "locus_exact": 0.55
+   },
+   "flock": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "flock_raw": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   }
+  },
+  "fail_slow": {
+   "rashomon": {
+    "inst_exact": 0.95,
+    "detect": 1.0,
+    "locus_exact": 0.95
+   },
+   "rashomon_cal": {
+    "inst_exact": 0.95,
+    "detect": 1.0,
+    "locus_exact": 0.95
+   },
+   "rashomon_mh": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_client": {
+    "inst_exact": 0.85,
+    "detect": 0.875,
+    "locus_exact": 0.825
+   },
+   "rashomon_metrics": {
+    "inst_exact": 0.55,
+    "detect": 0.7,
+    "locus_exact": 0.325
+   },
+   "rashomon_hac": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_pairs": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "binomial_persist": {
+    "inst_exact": 0.9,
+    "detect": 1.0,
+    "locus_exact": 0.9
+   },
+   "rashomon_no_observer_loci": {
+    "inst_exact": 0.95,
+    "detect": 1.0,
+    "locus_exact": 0.95
+   },
+   "rashomon_coarse_loci": {
+    "inst_exact": 0.95,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "rashomon_two_tier": {
+    "inst_exact": 0.9,
+    "detect": 1.0,
+    "locus_exact": 0.9
+   },
+   "rashomon_binomial": {
+    "inst_exact": 0.625,
+    "detect": 1.0,
+    "locus_exact": 0.625
+   },
+   "rashomon_family_phi": {
+    "inst_exact": 0.925,
+    "detect": 1.0,
+    "locus_exact": 0.925
+   },
+   "rashomon_global_dispersion": {
+    "inst_exact": 0.875,
+    "detect": 1.0,
+    "locus_exact": 0.875
+   },
+   "k8s_probe": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "lb_health": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "server_metrics": {
+    "inst_exact": 0.325,
+    "detect": 0.75,
+    "locus_exact": null
+   },
+   "envoy_outlier": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "peer_outlier": {
+    "inst_exact": 0.6,
+    "detect": 0.6,
+    "locus_exact": null
+   },
+   "panorama": {
+    "inst_exact": 0.175,
+    "detect": 0.325,
+    "locus_exact": null
+   },
+   "vote007": {
+    "inst_exact": 0.0,
+    "detect": 0.85,
+    "locus_exact": 0.0
+   },
+   "deepview": {
+    "inst_exact": 0.65,
+    "detect": 0.65,
+    "locus_exact": 0.65
+   },
+   "flock": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "flock_raw": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   }
+  },
+  "handler_hang": {
+   "rashomon": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_cal": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_mh": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_client": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_metrics": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_hac": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_pairs": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "binomial_persist": {
+    "inst_exact": 0.9,
+    "detect": 0.975,
+    "locus_exact": 0.9
+   },
+   "rashomon_no_observer_loci": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_coarse_loci": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "rashomon_two_tier": {
+    "inst_exact": 0.9,
+    "detect": 1.0,
+    "locus_exact": 0.9
+   },
+   "rashomon_binomial": {
+    "inst_exact": 0.75,
+    "detect": 1.0,
+    "locus_exact": 0.75
+   },
+   "rashomon_family_phi": {
+    "inst_exact": 0.9,
+    "detect": 0.975,
+    "locus_exact": 0.9
+   },
+   "rashomon_global_dispersion": {
+    "inst_exact": 0.825,
+    "detect": 0.975,
+    "locus_exact": 0.825
+   },
+   "k8s_probe": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "lb_health": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "server_metrics": {
+    "inst_exact": 0.0,
+    "detect": 0.875,
+    "locus_exact": null
+   },
+   "envoy_outlier": {
+    "inst_exact": 0.15,
+    "detect": 0.15,
+    "locus_exact": null
+   },
+   "peer_outlier": {
+    "inst_exact": 0.875,
+    "detect": 0.975,
+    "locus_exact": null
+   },
+   "panorama": {
+    "inst_exact": 0.15,
+    "detect": 0.4,
+    "locus_exact": null
+   },
+   "vote007": {
+    "inst_exact": 0.0,
+    "detect": 0.7,
+    "locus_exact": 0.0
+   },
+   "deepview": {
+    "inst_exact": 0.775,
+    "detect": 0.775,
+    "locus_exact": 0.725
+   },
+   "flock": {
+    "inst_exact": 0.975,
+    "detect": 0.975,
+    "locus_exact": 0.95
+   },
+   "flock_raw": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   }
+  },
+  "health_broken": {
+   "rashomon": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_cal": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_mh": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_client": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_metrics": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_hac": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_pairs": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "binomial_persist": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_no_observer_loci": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_coarse_loci": {
+    "inst_exact": 0.15,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "rashomon_two_tier": {
+    "inst_exact": 0.8,
+    "detect": 1.0,
+    "locus_exact": 0.8
+   },
+   "rashomon_binomial": {
+    "inst_exact": 0.525,
+    "detect": 1.0,
+    "locus_exact": 0.525
+   },
+   "rashomon_family_phi": {
+    "inst_exact": 0.95,
+    "detect": 1.0,
+    "locus_exact": 0.95
+   },
+   "rashomon_global_dispersion": {
+    "inst_exact": 0.8,
+    "detect": 0.9,
+    "locus_exact": 0.8
+   },
+   "k8s_probe": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "lb_health": {
+    "inst_exact": 0.05,
+    "detect": 0.05,
+    "locus_exact": null
+   },
+   "server_metrics": {
+    "inst_exact": 0.0,
+    "detect": 0.05,
+    "locus_exact": null
+   },
+   "envoy_outlier": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "peer_outlier": {
+    "inst_exact": 0.0,
+    "detect": 0.125,
+    "locus_exact": null
+   },
+   "panorama": {
+    "inst_exact": 0.0,
+    "detect": 0.025,
+    "locus_exact": null
+   },
+   "vote007": {
+    "inst_exact": 0.05,
+    "detect": 0.1,
+    "locus_exact": 0.0
+   },
+   "deepview": {
+    "inst_exact": 0.025,
+    "detect": 0.025,
+    "locus_exact": 0.025
+   },
+   "flock": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "flock_raw": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   }
+  },
+  "host_contention": {
+   "rashomon": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_cal": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_mh": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_client": {
+    "inst_exact": 0.75,
+    "detect": 1.0,
+    "locus_exact": 0.675
+   },
+   "rashomon_metrics": {
+    "inst_exact": 0.55,
+    "detect": 0.825,
+    "locus_exact": 0.15
+   },
+   "rashomon_hac": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_pairs": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "binomial_persist": {
+    "inst_exact": 0.925,
+    "detect": 1.0,
+    "locus_exact": 0.925
+   },
+   "rashomon_no_observer_loci": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_coarse_loci": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "rashomon_two_tier": {
+    "inst_exact": 0.9,
+    "detect": 1.0,
+    "locus_exact": 0.9
+   },
+   "rashomon_binomial": {
+    "inst_exact": 0.725,
+    "detect": 1.0,
+    "locus_exact": 0.725
+   },
+   "rashomon_family_phi": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_global_dispersion": {
+    "inst_exact": 0.95,
+    "detect": 1.0,
+    "locus_exact": 0.95
+   },
+   "k8s_probe": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "lb_health": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "server_metrics": {
+    "inst_exact": 0.1,
+    "detect": 0.85,
+    "locus_exact": null
+   },
+   "envoy_outlier": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "peer_outlier": {
+    "inst_exact": 0.575,
+    "detect": 0.825,
+    "locus_exact": null
+   },
+   "panorama": {
+    "inst_exact": 0.325,
+    "detect": 0.45,
+    "locus_exact": null
+   },
+   "vote007": {
+    "inst_exact": 0.0,
+    "detect": 0.875,
+    "locus_exact": 0.0
+   },
+   "deepview": {
+    "inst_exact": 0.625,
+    "detect": 0.625,
+    "locus_exact": 0.625
+   },
+   "flock": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "flock_raw": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   }
+  },
+  "intermittent": {
+   "rashomon": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_cal": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_mh": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_client": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 0.95
+   },
+   "rashomon_metrics": {
+    "inst_exact": 0.95,
+    "detect": 1.0,
+    "locus_exact": 0.875
+   },
+   "rashomon_hac": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_pairs": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "binomial_persist": {
+    "inst_exact": 0.925,
+    "detect": 1.0,
+    "locus_exact": 0.9
+   },
+   "rashomon_no_observer_loci": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_coarse_loci": {
+    "inst_exact": 0.675,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "rashomon_two_tier": {
+    "inst_exact": 0.925,
+    "detect": 1.0,
+    "locus_exact": 0.925
+   },
+   "rashomon_binomial": {
+    "inst_exact": 0.65,
+    "detect": 1.0,
+    "locus_exact": 0.625
+   },
+   "rashomon_family_phi": {
+    "inst_exact": 0.925,
+    "detect": 1.0,
+    "locus_exact": 0.925
+   },
+   "rashomon_global_dispersion": {
+    "inst_exact": 0.875,
+    "detect": 1.0,
+    "locus_exact": 0.875
+   },
+   "k8s_probe": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "lb_health": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "server_metrics": {
+    "inst_exact": 0.525,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "envoy_outlier": {
+    "inst_exact": 0.65,
+    "detect": 0.65,
+    "locus_exact": null
+   },
+   "peer_outlier": {
+    "inst_exact": 0.95,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "panorama": {
+    "inst_exact": 0.05,
+    "detect": 0.15,
+    "locus_exact": null
+   },
+   "vote007": {
+    "inst_exact": 0.0,
+    "detect": 0.625,
+    "locus_exact": 0.0
+   },
+   "deepview": {
+    "inst_exact": 0.7,
+    "detect": 0.7,
+    "locus_exact": 0.7
+   },
+   "flock": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "flock_raw": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   }
+  },
+  "multi_2": {
+   "rashomon": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_cal": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_mh": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 0.95
+   },
+   "rashomon_client": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_metrics": {
+    "inst_exact": 0.85,
+    "detect": 1.0,
+    "locus_exact": 0.475
+   },
+   "rashomon_hac": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_pairs": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "binomial_persist": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_no_observer_loci": {
+    "inst_exact": 0.85,
+    "detect": 1.0,
+    "locus_exact": 0.825
+   },
+   "rashomon_coarse_loci": {
+    "inst_exact": 0.675,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "rashomon_two_tier": {
+    "inst_exact": 0.9,
+    "detect": 1.0,
+    "locus_exact": 0.9
+   },
+   "rashomon_binomial": {
+    "inst_exact": 0.775,
+    "detect": 1.0,
+    "locus_exact": 0.725
+   },
+   "rashomon_family_phi": {
+    "inst_exact": 0.925,
+    "detect": 1.0,
+    "locus_exact": 0.925
+   },
+   "rashomon_global_dispersion": {
+    "inst_exact": 0.875,
+    "detect": 1.0,
+    "locus_exact": 0.875
+   },
+   "k8s_probe": {
+    "inst_exact": 0.05,
+    "detect": 0.2,
+    "locus_exact": null
+   },
+   "lb_health": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "server_metrics": {
+    "inst_exact": 0.125,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "envoy_outlier": {
+    "inst_exact": 0.025,
+    "detect": 0.15,
+    "locus_exact": null
+   },
+   "peer_outlier": {
+    "inst_exact": 0.425,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "panorama": {
+    "inst_exact": 0.05,
+    "detect": 0.5,
+    "locus_exact": null
+   },
+   "vote007": {
+    "inst_exact": 0.0,
+    "detect": 0.925,
+    "locus_exact": 0.0
+   },
+   "deepview": {
+    "inst_exact": 0.375,
+    "detect": 0.65,
+    "locus_exact": 0.325
+   },
+   "flock": {
+    "inst_exact": 0.95,
+    "detect": 1.0,
+    "locus_exact": 0.95
+   },
+   "flock_raw": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   }
+  },
+  "multi_3": {
+   "rashomon": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_cal": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_mh": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.825
+   },
+   "rashomon_client": {
+    "inst_exact": 0.85,
+    "detect": 1.0,
+    "locus_exact": 0.875
+   },
+   "rashomon_metrics": {
+    "inst_exact": 0.625,
+    "detect": 1.0,
+    "locus_exact": 0.3
+   },
+   "rashomon_hac": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_pairs": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "binomial_persist": {
+    "inst_exact": 0.95,
+    "detect": 1.0,
+    "locus_exact": 0.925
+   },
+   "rashomon_no_observer_loci": {
+    "inst_exact": 0.825,
+    "detect": 1.0,
+    "locus_exact": 0.675
+   },
+   "rashomon_coarse_loci": {
+    "inst_exact": 0.525,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "rashomon_two_tier": {
+    "inst_exact": 0.95,
+    "detect": 1.0,
+    "locus_exact": 0.875
+   },
+   "rashomon_binomial": {
+    "inst_exact": 0.75,
+    "detect": 1.0,
+    "locus_exact": 0.7
+   },
+   "rashomon_family_phi": {
+    "inst_exact": 0.95,
+    "detect": 1.0,
+    "locus_exact": 0.875
+   },
+   "rashomon_global_dispersion": {
+    "inst_exact": 0.9,
+    "detect": 1.0,
+    "locus_exact": 0.825
+   },
+   "k8s_probe": {
+    "inst_exact": 0.0,
+    "detect": 0.225,
+    "locus_exact": null
+   },
+   "lb_health": {
+    "inst_exact": 0.0,
+    "detect": 0.025,
+    "locus_exact": null
+   },
+   "server_metrics": {
+    "inst_exact": 0.075,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "envoy_outlier": {
+    "inst_exact": 0.0,
+    "detect": 0.225,
+    "locus_exact": null
+   },
+   "peer_outlier": {
+    "inst_exact": 0.15,
+    "detect": 0.95,
+    "locus_exact": null
+   },
+   "panorama": {
+    "inst_exact": 0.0,
+    "detect": 0.7,
+    "locus_exact": null
+   },
+   "vote007": {
+    "inst_exact": 0.0,
+    "detect": 1.0,
+    "locus_exact": 0.0
+   },
+   "deepview": {
+    "inst_exact": 0.1,
+    "detect": 0.7,
+    "locus_exact": 0.025
+   },
+   "flock": {
+    "inst_exact": 0.875,
+    "detect": 1.0,
+    "locus_exact": 0.775
+   },
+   "flock_raw": {
+    "inst_exact": 0.875,
+    "detect": 1.0,
+    "locus_exact": 0.775
+   }
+  },
+  "nic_loss": {
+   "rashomon": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_cal": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_mh": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_client": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_metrics": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 0.5
+   },
+   "rashomon_hac": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_pairs": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "binomial_persist": {
+    "inst_exact": 0.875,
+    "detect": 1.0,
+    "locus_exact": 0.875
+   },
+   "rashomon_no_observer_loci": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_coarse_loci": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "rashomon_two_tier": {
+    "inst_exact": 0.925,
+    "detect": 1.0,
+    "locus_exact": 0.925
+   },
+   "rashomon_binomial": {
+    "inst_exact": 0.625,
+    "detect": 1.0,
+    "locus_exact": 0.625
+   },
+   "rashomon_family_phi": {
+    "inst_exact": 0.95,
+    "detect": 1.0,
+    "locus_exact": 0.95
+   },
+   "rashomon_global_dispersion": {
+    "inst_exact": 0.925,
+    "detect": 1.0,
+    "locus_exact": 0.925
+   },
+   "k8s_probe": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "lb_health": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "server_metrics": {
+    "inst_exact": 0.05,
+    "detect": 0.875,
+    "locus_exact": null
+   },
+   "envoy_outlier": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "peer_outlier": {
+    "inst_exact": 0.8,
+    "detect": 0.85,
+    "locus_exact": null
+   },
+   "panorama": {
+    "inst_exact": 0.125,
+    "detect": 0.375,
+    "locus_exact": null
+   },
+   "vote007": {
+    "inst_exact": 0.0,
+    "detect": 1.0,
+    "locus_exact": 0.0
+   },
+   "deepview": {
+    "inst_exact": 0.95,
+    "detect": 0.975,
+    "locus_exact": 0.85
+   },
+   "flock": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "flock_raw": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   }
+  },
+  "observer_fault": {
+   "rashomon": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_cal": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_mh": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_client": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_metrics": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 0.725
+   },
+   "rashomon_hac": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_pairs": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "binomial_persist": {
+    "inst_exact": 0.825,
+    "detect": 1.0,
+    "locus_exact": 0.825
+   },
+   "rashomon_no_observer_loci": {
+    "inst_exact": 0.325,
+    "detect": 1.0,
+    "locus_exact": 0.0
+   },
+   "rashomon_coarse_loci": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "rashomon_two_tier": {
+    "inst_exact": 0.825,
+    "detect": 1.0,
+    "locus_exact": 0.825
+   },
+   "rashomon_binomial": {
+    "inst_exact": 0.625,
+    "detect": 1.0,
+    "locus_exact": 0.625
+   },
+   "rashomon_family_phi": {
+    "inst_exact": 0.925,
+    "detect": 1.0,
+    "locus_exact": 0.925
+   },
+   "rashomon_global_dispersion": {
+    "inst_exact": 0.8,
+    "detect": 1.0,
+    "locus_exact": 0.8
+   },
+   "k8s_probe": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "lb_health": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "server_metrics": {
+    "inst_exact": 0.325,
+    "detect": 0.725,
+    "locus_exact": null
+   },
+   "envoy_outlier": {
+    "inst_exact": 0.2,
+    "detect": 0.2,
+    "locus_exact": null
+   },
+   "peer_outlier": {
+    "inst_exact": 0.625,
+    "detect": 0.625,
+    "locus_exact": null
+   },
+   "panorama": {
+    "inst_exact": 0.125,
+    "detect": 0.325,
+    "locus_exact": null
+   },
+   "vote007": {
+    "inst_exact": 0.0,
+    "detect": 0.925,
+    "locus_exact": 0.0
+   },
+   "deepview": {
+    "inst_exact": 0.525,
+    "detect": 0.525,
+    "locus_exact": 0.525
+   },
+   "flock": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "flock_raw": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   }
+  },
+  "proc_flap": {
+   "rashomon": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 0.625
+   },
+   "rashomon_cal": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 0.625
+   },
+   "rashomon_mh": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 0.65
+   },
+   "rashomon_client": {
+    "inst_exact": 0.95,
+    "detect": 1.0,
+    "locus_exact": 0.525
+   },
+   "rashomon_metrics": {
+    "inst_exact": 0.775,
+    "detect": 1.0,
+    "locus_exact": 0.525
+   },
+   "rashomon_hac": {
+    "inst_exact": 0.9,
+    "detect": 0.925,
+    "locus_exact": 0.625
+   },
+   "rashomon_pairs": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 0.625
+   },
+   "binomial_persist": {
+    "inst_exact": 0.925,
+    "detect": 0.975,
+    "locus_exact": 0.2
+   },
+   "rashomon_no_observer_loci": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 0.625
+   },
+   "rashomon_coarse_loci": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "rashomon_two_tier": {
+    "inst_exact": 0.925,
+    "detect": 1.0,
+    "locus_exact": 0.55
+   },
+   "rashomon_binomial": {
+    "inst_exact": 0.775,
+    "detect": 1.0,
+    "locus_exact": 0.5
+   },
+   "rashomon_family_phi": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 0.625
+   },
+   "rashomon_global_dispersion": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.625
+   },
+   "k8s_probe": {
+    "inst_exact": 0.025,
+    "detect": 0.025,
+    "locus_exact": null
+   },
+   "lb_health": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "server_metrics": {
+    "inst_exact": 0.6,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "envoy_outlier": {
+    "inst_exact": 0.8,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "peer_outlier": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "panorama": {
+    "inst_exact": 0.175,
+    "detect": 0.375,
+    "locus_exact": null
+   },
+   "vote007": {
+    "inst_exact": 0.0,
+    "detect": 0.8,
+    "locus_exact": 0.0
+   },
+   "deepview": {
+    "inst_exact": 0.875,
+    "detect": 0.875,
+    "locus_exact": 0.525
+   },
+   "flock": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 0.65
+   },
+   "flock_raw": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 0.65
+   }
+  },
+  "shard_fault": {
+   "rashomon": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_cal": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_mh": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_client": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_metrics": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 0.175
+   },
+   "rashomon_hac": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_pairs": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "binomial_persist": {
+    "inst_exact": 0.9,
+    "detect": 1.0,
+    "locus_exact": 0.9
+   },
+   "rashomon_no_observer_loci": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_coarse_loci": {
+    "inst_exact": 0.05,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "rashomon_two_tier": {
+    "inst_exact": 0.925,
+    "detect": 1.0,
+    "locus_exact": 0.925
+   },
+   "rashomon_binomial": {
+    "inst_exact": 0.7,
+    "detect": 1.0,
+    "locus_exact": 0.7
+   },
+   "rashomon_family_phi": {
+    "inst_exact": 0.95,
+    "detect": 1.0,
+    "locus_exact": 0.95
+   },
+   "rashomon_global_dispersion": {
+    "inst_exact": 0.95,
+    "detect": 1.0,
+    "locus_exact": 0.95
+   },
+   "k8s_probe": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "lb_health": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "server_metrics": {
+    "inst_exact": 0.525,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "envoy_outlier": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "peer_outlier": {
+    "inst_exact": 0.925,
+    "detect": 0.975,
+    "locus_exact": null
+   },
+   "panorama": {
+    "inst_exact": 0.0,
+    "detect": 0.25,
+    "locus_exact": null
+   },
+   "vote007": {
+    "inst_exact": 0.0,
+    "detect": 0.4,
+    "locus_exact": 0.0
+   },
+   "deepview": {
+    "inst_exact": 0.875,
+    "detect": 0.9,
+    "locus_exact": 0.875
+   },
+   "flock": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "flock_raw": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   }
+  },
+  "tor_loss": {
+   "rashomon": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_cal": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_mh": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_client": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_metrics": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.775
+   },
+   "rashomon_hac": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_pairs": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "binomial_persist": {
+    "inst_exact": 0.925,
+    "detect": 1.0,
+    "locus_exact": 0.925
+   },
+   "rashomon_no_observer_loci": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_coarse_loci": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": null
+   },
+   "rashomon_two_tier": {
+    "inst_exact": 0.925,
+    "detect": 1.0,
+    "locus_exact": 0.925
+   },
+   "rashomon_binomial": {
+    "inst_exact": 0.75,
+    "detect": 1.0,
+    "locus_exact": 0.75
+   },
+   "rashomon_family_phi": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_global_dispersion": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "k8s_probe": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "lb_health": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "server_metrics": {
+    "inst_exact": 0.0,
+    "detect": 0.925,
+    "locus_exact": null
+   },
+   "envoy_outlier": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "peer_outlier": {
+    "inst_exact": 0.35,
+    "detect": 0.975,
+    "locus_exact": null
+   },
+   "panorama": {
+    "inst_exact": 0.0,
+    "detect": 0.35,
+    "locus_exact": null
+   },
+   "vote007": {
+    "inst_exact": 0.0,
+    "detect": 1.0,
+    "locus_exact": 0.0
+   },
+   "deepview": {
+    "inst_exact": 0.9,
+    "detect": 1.0,
+    "locus_exact": 0.8
+   },
+   "flock": {
+    "inst_exact": 0.875,
+    "detect": 0.95,
+    "locus_exact": 0.875
+   },
+   "flock_raw": {
+    "inst_exact": 0.875,
+    "detect": 0.95,
+    "locus_exact": 0.875
+   }
+  },
+  "zlink_loss": {
+   "rashomon": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_cal": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.975
+   },
+   "rashomon_mh": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_client": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_metrics": {
+    "inst_exact": 0.975,
+    "detect": 1.0,
+    "locus_exact": 0.85
+   },
+   "rashomon_hac": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_pairs": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "binomial_persist": {
+    "inst_exact": 0.925,
+    "detect": 1.0,
+    "locus_exact": 0.925
+   },
+   "rashomon_no_observer_loci": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_coarse_loci": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "rashomon_two_tier": {
+    "inst_exact": 0.9,
+    "detect": 1.0,
+    "locus_exact": 0.9
+   },
+   "rashomon_binomial": {
+    "inst_exact": 0.7,
+    "detect": 1.0,
+    "locus_exact": 0.7
+   },
+   "rashomon_family_phi": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "rashomon_global_dispersion": {
+    "inst_exact": 1.0,
+    "detect": 1.0,
+    "locus_exact": 1.0
+   },
+   "k8s_probe": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "lb_health": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "server_metrics": {
+    "inst_exact": 0.0,
+    "detect": 0.8,
+    "locus_exact": null
+   },
+   "envoy_outlier": {
+    "inst_exact": 0.0,
+    "detect": 0.0,
+    "locus_exact": null
+   },
+   "peer_outlier": {
+    "inst_exact": 0.0,
+    "detect": 0.725,
+    "locus_exact": null
+   },
+   "panorama": {
+    "inst_exact": 0.0,
+    "detect": 0.15,
+    "locus_exact": null
+   },
+   "vote007": {
+    "inst_exact": 0.0,
+    "detect": 1.0,
+    "locus_exact": 0.0
+   },
+   "deepview": {
+    "inst_exact": 0.9,
+    "detect": 1.0,
+    "locus_exact": 0.9
+   },
+   "flock": {
+    "inst_exact": 0.8,
+    "detect": 0.8,
+    "locus_exact": 0.8
+   },
+   "flock_raw": {
+    "inst_exact": 0.8,
+    "detect": 0.8,
+    "locus_exact": 0.8
+   }
+  }
+ },
+ "identifiability": {
+  "rashomon": {
+   "identifiable": 0.9916550764951322,
+   "non_identifiable": 1.0,
+   "locus_identifiable": 0.9694019471488178
+  },
+  "rashomon_cal": {
+   "identifiable": 0.9833101529902643,
+   "non_identifiable": 1.0,
+   "locus_identifiable": 0.96105702364395
+  },
+  "rashomon_mh": {
+   "identifiable": 0.9944367176634215,
+   "non_identifiable": 1.0,
+   "locus_identifiable": 0.9652294853963839
+  },
+  "rashomon_client": {
+   "identifiable": 0.9207232267037552,
+   "non_identifiable": 1.0,
+   "locus_identifiable": 0.9304589707927677
+  },
+  "rashomon_metrics": {
+   "identifiable": 0.8358831710709318,
+   "non_identifiable": 0.0,
+   "locus_identifiable": 0.6536856745479833
+  },
+  "rashomon_hac": {
+   "identifiable": 0.9874826147426982,
+   "non_identifiable": 1.0,
+   "locus_identifiable": 0.9707927677329624
+  },
+  "rashomon_pairs": {
+   "identifiable": 0.9944367176634215,
+   "non_identifiable": 1.0,
+   "locus_identifiable": 0.972183588317107
+  },
+  "binomial_persist": {
+   "identifiable": 0.913769123783032,
+   "non_identifiable": 1.0,
+   "locus_identifiable": 0.8706536856745479
+  },
+  "rashomon_no_observer_loci": {
+   "identifiable": 0.8817802503477051,
+   "non_identifiable": 1.0,
+   "locus_identifiable": 0.8331015299026425
+  },
+  "rashomon_coarse_loci": {
+   "identifiable": 0.6995827538247567,
+   "non_identifiable": 0.0,
+   "locus_identifiable": NaN
+  },
+  "rashomon_two_tier": {
+   "identifiable": 0.8915159944367177,
+   "non_identifiable": 1.0,
+   "locus_identifiable": 0.866481223922114
+  },
+  "rashomon_binomial": {
+   "identifiable": 0.6731571627260083,
+   "non_identifiable": 1.0,
+   "locus_identifiable": 0.6481223922114048
+  },
+  "rashomon_family_phi": {
+   "identifiable": 0.9429763560500696,
+   "non_identifiable": 1.0,
+   "locus_identifiable": 0.9193324061196105
+  },
+  "rashomon_global_dispersion": {
+   "identifiable": 0.9026425591098748,
+   "non_identifiable": 1.0,
+   "locus_identifiable": 0.8803894297635605
+  },
+  "k8s_probe": {
+   "identifiable": 0.11543810848400557,
+   "non_identifiable": 0.0,
+   "locus_identifiable": NaN
+  },
+  "lb_health": {
+   "identifiable": 0.011126564673157162,
+   "non_identifiable": 0.0,
+   "locus_identifiable": NaN
+  },
+  "server_metrics": {
+   "identifiable": 0.2336578581363004,
+   "non_identifiable": 0.0,
+   "locus_identifiable": NaN
+  },
+  "envoy_outlier": {
+   "identifiable": 0.14325452016689846,
+   "non_identifiable": 0.0,
+   "locus_identifiable": NaN
+  },
+  "peer_outlier": {
+   "identifiable": 0.5006954102920723,
+   "non_identifiable": 1.0,
+   "locus_identifiable": NaN
+  },
+  "panorama": {
+   "identifiable": 0.10570236439499305,
+   "non_identifiable": 0.0,
+   "locus_identifiable": NaN
+  },
+  "vote007": {
+   "identifiable": 0.012517385257301807,
+   "non_identifiable": 0.0,
+   "locus_identifiable": 0.009735744089012517
+  },
+  "deepview": {
+   "identifiable": 0.650904033379694,
+   "non_identifiable": 0.0,
+   "locus_identifiable": 0.5465924895688457
+  },
+  "flock": {
+   "identifiable": 0.9568845618915159,
+   "non_identifiable": 0.0,
+   "locus_identifiable": 0.9290681502086231
+  },
+  "flock_raw": {
+   "identifiable": 0.96105702364395,
+   "non_identifiable": 0.0,
+   "locus_identifiable": 0.9318497913769124
+  }
+ }
+}

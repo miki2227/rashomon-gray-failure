@@ -1,0 +1,191 @@
+{
+ "rashomon": {
+  "false_alarms": 119,
+  "windows": 10080,
+  "fpr": 0.011805555555555555,
+  "fpr_upper95": 0.014107908000271277,
+  "per_day": 34.0
+ },
+ "rashomon_cal": {
+  "false_alarms": 494,
+  "windows": 10080,
+  "fpr": 0.04900793650793651,
+  "fpr_upper95": 0.05339696119396632,
+  "per_day": 141.14285714285714
+ },
+ "rashomon_client": {
+  "false_alarms": 358,
+  "windows": 10080,
+  "fpr": 0.035515873015873015,
+  "fpr_upper95": 0.039309607047362374,
+  "per_day": 102.28571428571428
+ },
+ "rashomon_metrics": {
+  "false_alarms": 293,
+  "windows": 10080,
+  "fpr": 0.02906746031746032,
+  "fpr_upper95": 0.03253077193744476,
+  "per_day": 83.71428571428572
+ },
+ "rashomon_hac": {
+  "false_alarms": 150,
+  "windows": 10080,
+  "fpr": 0.01488095238095238,
+  "fpr_upper95": 0.017436194381423017,
+  "per_day": 42.857142857142854
+ },
+ "rashomon_pairs": {
+  "false_alarms": 109,
+  "windows": 10080,
+  "fpr": 0.010813492063492063,
+  "fpr_upper95": 0.013027108843699337,
+  "per_day": 31.142857142857142
+ },
+ "binomial_persist": {
+  "false_alarms": 1556,
+  "windows": 10080,
+  "fpr": 0.15436507936507937,
+  "fpr_upper95": 0.16154993085890904,
+  "per_day": 444.5714285714286
+ },
+ "rashomon_no_observer_loci": {
+  "false_alarms": 126,
+  "windows": 10080,
+  "fpr": 0.0125,
+  "fpr_upper95": 0.014862195175697104,
+  "per_day": 36.0
+ },
+ "rashomon_coarse_loci": {
+  "false_alarms": 135,
+  "windows": 10080,
+  "fpr": 0.013392857142857142,
+  "fpr_upper95": 0.015829516370925868,
+  "per_day": 38.57142857142857
+ },
+ "rashomon_two_tier": {
+  "false_alarms": 2417,
+  "windows": 10080,
+  "fpr": 0.23978174603174604,
+  "fpr_upper95": 0.2482148323700936,
+  "per_day": 690.5714285714286
+ },
+ "rashomon_binomial": {
+  "false_alarms": 8301,
+  "windows": 10080,
+  "fpr": 0.8235119047619047,
+  "fpr_upper95": 0.8308307538831645,
+  "per_day": 2371.714285714286
+ },
+ "rashomon_family_phi": {
+  "false_alarms": 1450,
+  "windows": 10080,
+  "fpr": 0.14384920634920634,
+  "fpr_upper95": 0.1508359373340012,
+  "per_day": 414.2857142857143
+ },
+ "rashomon_global_dispersion": {
+  "false_alarms": 2019,
+  "windows": 10080,
+  "fpr": 0.20029761904761906,
+  "fpr_upper95": 0.2082243225262207,
+  "per_day": 576.8571428571429
+ },
+ "k8s_probe": {
+  "false_alarms": 0,
+  "windows": 10080,
+  "fpr": 0.0,
+  "fpr_upper95": 0.0003809659207657526,
+  "per_day": 0.0
+ },
+ "lb_health": {
+  "false_alarms": 0,
+  "windows": 10080,
+  "fpr": 0.0,
+  "fpr_upper95": 0.0003809659207657526,
+  "per_day": 0.0
+ },
+ "server_metrics": {
+  "false_alarms": 581,
+  "windows": 10080,
+  "fpr": 0.05763888888888889,
+  "fpr_upper95": 0.06235946700933253,
+  "per_day": 166.0
+ },
+ "envoy_outlier": {
+  "false_alarms": 5,
+  "windows": 10080,
+  "fpr": 0.000496031746031746,
+  "fpr_upper95": 0.0011607614605532262,
+  "per_day": 1.4285714285714284
+ },
+ "peer_outlier": {
+  "false_alarms": 513,
+  "windows": 10080,
+  "fpr": 0.05089285714285714,
+  "fpr_upper95": 0.05535708387171301,
+  "per_day": 146.57142857142858
+ },
+ "panorama": {
+  "false_alarms": 512,
+  "windows": 10080,
+  "fpr": 0.050793650793650794,
+  "fpr_upper95": 0.05525396088723974,
+  "per_day": 146.28571428571428
+ },
+ "vote007": {
+  "false_alarms": 529,
+  "windows": 10080,
+  "fpr": 0.05248015873015873,
+  "fpr_upper95": 0.057006446396260825,
+  "per_day": 151.14285714285714
+ },
+ "deepview": {
+  "false_alarms": 5688,
+  "windows": 10080,
+  "fpr": 0.5642857142857143,
+  "fpr_upper95": 0.5739394300650748,
+  "per_day": 1625.142857142857
+ },
+ "flock_pb0.03": {
+  "false_alarms": 342,
+  "windows": 10080,
+  "fpr": 0.033928571428571426,
+  "fpr_upper95": 0.03764429324382078,
+  "per_day": 97.71428571428571
+ },
+ "flockraw_pb0.03": {
+  "false_alarms": 1350,
+  "windows": 10080,
+  "fpr": 0.13392857142857142,
+  "fpr_upper95": 0.14071696723914953,
+  "per_day": 385.7142857142857
+ },
+ "flock_pb0.1": {
+  "false_alarms": 49,
+  "windows": 10080,
+  "fpr": 0.004861111111111111,
+  "fpr_upper95": 0.00642032486314817,
+  "per_day": 14.0
+ },
+ "flockraw_pb0.1": {
+  "false_alarms": 384,
+  "windows": 10080,
+  "fpr": 0.0380952380952381,
+  "fpr_upper95": 0.04201167290243695,
+  "per_day": 109.71428571428572
+ },
+ "flock_pb0.3": {
+  "false_alarms": 0,
+  "windows": 10080,
+  "fpr": 0.0,
+  "fpr_upper95": 0.0003809659207657526,
+  "per_day": 0.0
+ },
+ "flockraw_pb0.3": {
+  "false_alarms": 0,
+  "windows": 10080,
+  "fpr": 0.0,
+  "fpr_upper95": 0.0003809659207657526,
+  "per_day": 0.0
+ }
+}

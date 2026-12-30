@@ -1,0 +1,68 @@
+[
+ {
+  "alpha": 1e-08,
+  "fpr": 0.0,
+  "fpr_upper95": 0.006361933328210577,
+  "n_healthy": 600,
+  "false_alarms": 0,
+  "false_alarms_per_day": 0.0,
+  "detect": 0.8641176470588235,
+  "inst_exact": 0.8188235294117647,
+  "locus_exact": 0.8170588235294117
+ },
+ {
+  "alpha": 1e-06,
+  "fpr": 0.0,
+  "fpr_upper95": 0.006361933328210577,
+  "n_healthy": 600,
+  "false_alarms": 0,
+  "false_alarms_per_day": 0.0,
+  "detect": 0.9541176470588235,
+  "inst_exact": 0.928235294117647,
+  "locus_exact": 0.9252941176470588
+ },
+ {
+  "alpha": 0.0001,
+  "fpr": 0.0,
+  "fpr_upper95": 0.006361933328210577,
+  "n_healthy": 600,
+  "false_alarms": 0,
+  "false_alarms_per_day": 0.0,
+  "detect": 0.9888235294117647,
+  "inst_exact": 0.9811764705882353,
+  "locus_exact": 0.9776470588235294
+ },
+ {
+  "alpha": 0.001,
+  "fpr": 0.0,
+  "fpr_upper95": 0.006361933328210577,
+  "n_healthy": 600,
+  "false_alarms": 0,
+  "false_alarms_per_day": 0.0,
+  "detect": 0.9964705882352941,
+  "inst_exact": 0.9923529411764705,
+  "locus_exact": 0.9894117647058823
+ },
+ {
+  "alpha": 0.01,
+  "fpr": 0.011666666666666667,
+  "fpr_upper95": 0.023884309997529277,
+  "n_healthy": 600,
+  "false_alarms": 7,
+  "false_alarms_per_day": 33.6,
+  "detect": 0.9976470588235294,
+  "inst_exact": 0.9888235294117647,
+  "locus_exact": 0.9858823529411764
+ },
+ {
+  "alpha": 0.05,
+  "fpr": 0.04,
+  "fpr_upper95": 0.058828142691794656,
+  "n_healthy": 600,
+  "false_alarms": 24,
+  "false_alarms_per_day": 115.2,
+  "detect": 0.9976470588235294,
+  "inst_exact": 0.9705882352941176,
+  "locus_exact": 0.9658823529411765
+ }
+]

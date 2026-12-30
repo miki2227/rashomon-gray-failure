@@ -1,0 +1,12 @@
+apiVersion: install.istio.io/v1alpha1
+kind: IstioOperator
+spec:
+  profile: minimal
+  meshConfig:
+    enableTracing: false
+    accessLogFile: /dev/stdout
+    accessLogEncoding: JSON
+    accessLogFormat: |
+      {"t":"%START_TIME(%s.%3f)%","d":"%DURATION%","c":"%RESPONSE_CODE%","g":"%GRPC_STATUS_NUMBER%","f":"%RESPONSE_FLAGS%","p":"%REQ(:PATH)%","uc":"%UPSTREAM_CLUSTER%","uh":"%UPSTREAM_HOST%","dr":"%DOWNSTREAM_REMOTE_ADDRESS%","dl":"%DOWNSTREAM_LOCAL_ADDRESS%","rid":"%REQ(X-REQUEST-ID)%","tp":"%REQ(TRACEPARENT)%","pod":"%ENVIRONMENT(POD_NAME)%","ut":"%RESP(X-ENVOY-UPSTREAM-SERVICE-TIME)%","rq":"%REQUEST_DURATION%","rs":"%RESPONSE_DURATION%","tx":"%RESPONSE_TX_DURATION%","at":"%UPSTREAM_REQUEST_ATTEMPT_COUNT%"}
+    defaultConfig:
+      holdApplicationUntilProxyStarts: true
