@@ -37,7 +37,8 @@ This is well below the simulator result, and level with Flock. The errors came f
 into tests: DNS lookups and Redis calls that no log shows, requests the caller had already abandoned,
 and container deaths missing from the evidence. [SOLUTION.md §5.14](docs/SOLUTION.md#514-a-real-cluster)
 explains each one and its fix. The fixed version scores 89.9% on the same windows, which is optimistic
-because the fixes were made on them. A second run with a new seed is the real test of the fixes.
+because the fixes were made on them. A second run with a new seed is the real test of the fixes; its
+[analysis plan](results/real_run2/PLAN.md) was published before any test window was analyzed.
 
 **Simulator.** 1,700 fault windows across 17 fault families and 300 healthy windows, on seeds never used
 during development. All detectors see identical telemetry.
