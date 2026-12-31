@@ -13,6 +13,8 @@ Algorithm (per evaluation window)
    estimated intensity q >= q_min.  A weaker class is accepted only if it covers
    a group that the residual test (step 4) reports as anomalous.  If every
    candidate on the shortlist is rejected, the search continues down the list.
+   An anomalous group with repeated failures can also put a class on the
+   list when the null score underestimates its fitted likelihood gain.
 2. Pruning.  After each acceptance, drop any active class whose drop-one
    likelihood-ratio falls below the threshold (it became redundant).
 3. Alternatives.  For every finding, swap it with each overlapping class and
@@ -400,10 +402,21 @@ class Rashomon:
             score = score / sd
             if active:
                 score[active] = 0.0
-            order = [c for c in np.argsort(-score) if score[c] > 0.2 * thr]
+            fired = self._fired(s)[0] if self.name_weak else ()
+            eligible = score > 0.2 * thr
+            if self.binned and len(fired):
+                # At a tiny baseline the robust null score can be as small as
+                # the number of bad bins, even for a large likelihood gain.
+                # Reconsider only repeated excesses separated by a full bin:
+                # a single burst can straddle a boundary. Still require the LRT.
+                excess = d.kb[fired] > d.nb[fired] * -np.expm1(-s[fired, None])
+                first = excess.argmax(axis=1)
+                last = d.n_bins - 1 - excess[:, ::-1].argmax(axis=1)
+                repeated = fired[excess.any(axis=1) & (last - first > 1)]
+                eligible[self.R[repeated].nonzero()[1]] = True
+            order = [c for c in np.argsort(-score) if eligible[c] and score[c] > 0]
             if not order:
                 break
-            fired = self._fired(s)[0] if self.name_weak else ()
             # significance uses the dispersion-scaled statistic; the CHOICE among significant
             # candidates is by likelihood (dispersion noise must not rank near-equivalent explanations)
             best = None

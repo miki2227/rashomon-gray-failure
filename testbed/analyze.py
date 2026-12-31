@@ -146,10 +146,12 @@ class Window:
                         self.children[x][e[TR]].append(e)
 
         served = {x: {e[TR] for e in rows if e[TR]} for x, rows in self.inb.items()}
+        self.propagated = defaultdict(set)
         for x, rows in self.out.items():
             if self.app[x] != "loadgen":
-                self.orphans[x] = sorted(((e[T_IDX], float(e[D] or 0.0)) for e in rows
-                                          if e[TR] not in served.get(x, ())), key=lambda c: c[0])
+                lost = [e for e in rows if e[TR] not in served.get(x, ())]
+                self.orphans[x] = sorted((e[T_IDX], float(e[D] or 0.0)) for e in lost)
+                self.propagated[x] = self.orphan_parents(self.inb.get(x, ()), lost)
         self.deaths = defaultdict(list)
         if "container_deaths" in rec:
             for ts, pod in rec["container_deaths"]:
@@ -159,6 +161,23 @@ class Window:
             for pod, r in rec.get("restarts", {}).items():
                 if pod in self.short and r > 0:
                     self.deaths[self.short[pod]] = [self.t0 + (i + 0.5) * (self.t1 - self.t0) / r for i in range(r)]
+
+    @staticmethod
+    def orphan_parents(inbound, lost):
+        """Infer propagation only when one request on this pod can contain the failed call.
+        Include successful requests in the ambiguity check. Envoy times have millisecond resolution."""
+        failed = sorted((e[T_IDX], e[T_IDX] + (e[D] or 0) / 1000) for e in lost if srv_err(e))
+        if not failed:
+            return set()
+        parents = defaultdict(list)
+        for i, e in enumerate(inbound):
+            end = e[T_IDX] + ((e[D] or 0) + 1) / 1000
+            j = bisect.bisect_left(failed, (e[T_IDX],))
+            while j < len(failed) and failed[j][0] <= end:
+                if failed[j][1] <= end:
+                    parents[j].append(i)
+                j += 1
+        return {ids[0] for ids in parents.values() if len(ids) == 1}
 
     def orphan_ms(self, x, t, dur_ms):
         """Time overlap of a request with calls of the same pod that lost their trace context.  They may or may
@@ -183,14 +202,14 @@ class Window:
         """Yields (x, ep, bad, t, self_ms, err, total_ms) for valid (uncensored) server tests."""
         for x, rows in self.inb.items():
             svc = self.app[x]
-            for e in rows:
+            for i, e in enumerate(rows):
                 if not self.in_window(e):
                     continue
                 ep = ep_of(e[P], svc)
                 kids = self.children[x].get(e[TR], []) if e[TR] else []
                 kids = [k for k in kids if e[T_IDX] - 0.005 <= k[T_IDX] <= e[T_IDX] + (e[D] or 0) / 1000.0 + 0.005]
                 err = srv_err(e)
-                if is_err(e) and any(is_err(k) for k in kids):
+                if is_err(e) and (i in self.propagated[x] or any(is_err(k) for k in kids)):
                     continue  # censored: a failed child explains it
                 d = float(e[D] or 0.0)
                 self_ms = max(0.0, app_ms(e) - sum(float(k[D] or 0.0) for k in kids) - self.orphan_ms(x, e[T_IDX], d))
@@ -210,7 +229,9 @@ class Window:
                 uh = (e[UH] or "-").split(":")[0]
                 bpod = self.ip2pod.get(uh)
                 b = self.short.get(bpod) if bpod else None
-                err = is_err(e)
+                # A downstream disconnect at the outbound proxy is a caller
+                # cancellation. A matched attempt can still supply latency.
+                err = is_err(e) and not cancelled(e)
                 if b is None:
                     if err and dst_svc:
                         yield a, None, dst_svc, True, e[T_IDX], None, True
