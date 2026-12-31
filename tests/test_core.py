@@ -451,3 +451,32 @@ def test_naming_weak_faults_adds_no_alarms():
     for q in [0.0] * 40 + [0.0003, 0.001, 0.003] * 5:
         d = _nic_and_client(rng, nic_q=q, client_q=0.0, per=3, n_bin=30)
         assert alarms(d) == alarms(d, name_weak=False)
+
+
+def _sparse_route(bins):
+    # A little-used route in a large mesh. Other routes from the same caller are healthy.
+    peers = [f"path{i}" for i in range(100)]
+    ev = Evidence(["caller", "route"] + peers, n_bins=30)
+    bad = np.zeros(30)
+    bad[bins] = 1
+    ev.add(["caller", "route"], 30, bad.sum(), 1e-5, "rare", nb=np.ones(30), kb=bad)
+    for peer in peers:
+        ev.add(["caller", peer], 3000, 0, 1e-5, peer, nb=np.full(30, 100), kb=np.zeros(30))
+    return ev.build()
+
+
+def test_sparse_repeated_failures_reach_the_likelihood_test():
+    d = _sparse_route([4, 19])
+    diag = Rashomon().diagnose(d)
+    assert diag.flagged() == {"route"}
+    assert diag.findings[0].p_value < 0.01
+    assert not diag.unexplained
+
+
+def test_sparse_rescue_preserves_burst_and_significance_gates():
+    # One burst straddling a bin edge is not independent corroboration.
+    assert not Rashomon().diagnose(_sparse_route([4, 5])).findings
+    # Even a significant group cannot bypass a stricter class-level threshold.
+    diag = Rashomon(alpha=1e-12).diagnose(_sparse_route([4, 19]))
+    assert not diag.findings and diag.unexplained
+    assert not Rashomon().diagnose(_sparse_route([4])).alarm
