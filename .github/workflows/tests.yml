@@ -16,3 +16,4 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m pytest -q tests
       - run: python examples/quickstart.py
+      - run: python experiments/atlas.py
