@@ -89,3 +89,13 @@ the list and is marked as not testable. The only outage left out is one whose me
 are large ones, because small ones do not make the news. The panel always contains the affected country, together with
 four others, so this measures naming the culprit among about 20 to 90 networks and countries, not searching the whole Internet.
 Volunteers' probes are not a random sample of users.
+
+## Added while the test measurements were downloading, before any result
+
+- **One outage will be left out:** `us-starlink-2023-09-12`. RIPE has no list of connected probes for the day before it (the file for
+  11 September 2023 does not exist), so the download fails every time. That leaves 62. The frozen code would have stopped at the missing file, so
+  it now leaves such an outage out and names it in the report. As an extra, not part of the main result, the outage will also be
+  analyzed with the list from two days before.
+- **"At least a third" is not exact in the code.** Because of rounding, a probe that lost exactly a third of its rounds counts as
+  failed for some numbers of rounds and not for others (5 of 15 does not). The main result uses the code as frozen. A second
+  table will count exactly a third as failed everywhere.

@@ -126,11 +126,11 @@ def rounds_of(target, t0, rounds, ids):
     return {p: (seen[p], ok[p]) for p in seen}
 
 
-def fetch(r, every, out, pool):
+def fetch(r, every, out, pool, back=1):
     path = out / f"{r['id']}.json.gz"
     if path.exists():
         return f"{r['id']} already there"
-    day = r["t0"] - timedelta(days=1)
+    day = r["t0"] - timedelta(days=back)
     who = panel(r, json.loads(bz2.decompress(get(DIRECTORY.format(day))))["objects"], every)
     ids = sorted(who)
     start, rounds = window(r)
@@ -310,7 +310,7 @@ MAIN = {"Rashomon": "rashomon", "Flock": "flock 1e-06 0.3", "Majority of probes"
 
 
 def study_file(path, r):
-    return study(load(path, r), r)  # a missing file stops the analysis: nothing is dropped silently
+    return study(load(path, r), r)
 
 
 def name(sets):
@@ -363,6 +363,7 @@ def main():
     ap.add_argument("--split", choices=("dev", "test", "all"), required=True)
     ap.add_argument("--data", type=Path, default=ROOT / "data/incidents")
     ap.add_argument("--out", type=Path, default=ROOT / "results/incidents")
+    ap.add_argument("--back", type=int, default=1, help="use the probe list from this many days before the outage")
     args = ap.parse_args()
     todo, every = incidents(args.split)
     if args.what == "fetch":
@@ -371,16 +372,20 @@ def main():
         with ThreadPoolExecutor(8) as pool:  # at most eight requests at a time
             for r in todo:
                 try:
-                    said = fetch(r, every, args.data, pool)
+                    said = fetch(r, every, args.data, pool, args.back)
                 except Exception as e:  # one unreachable incident must not lose the others
                     failed += 1
                     said = f"{r['id']} FAILED: {e!r}"
                 print(time.strftime("%H:%M:%S"), said, flush=True)
         sys.exit(bool(failed))
+    absent = [r["id"] for r in todo if not (args.data / f"{r['id']}.json.gz").exists()]
+    todo = [r for r in todo if r["id"] not in absent]
     with ProcessPoolExecutor() as pool:
         rows = list(pool.map(study_file, [args.data] * len(todo), todo))
     args.out.mkdir(parents=True, exist_ok=True)
     text = report(todo, rows, args.split)
+    if absent:  # the plan leaves these out and lists them
+        text += f"\nLeft out because the measurements could not be downloaded: {', '.join(absent)}.\n"
     (args.out / f"{args.split}.md").write_text(text, encoding="utf-8", newline="\n")
     with open(args.out / f"{args.split}.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
