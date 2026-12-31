@@ -1,6 +1,6 @@
 """Real-cluster report: overall table, measurable faults only, per family, paired comparison with Flock.
 
-    python testbed/report.py --records results/real/eval_records.jsonl
+    python testbed/report.py --records results/real/eval_records.jsonl [--older other/eval_records.jsonl]
 
 A fault *had an effect* when the calls that could have met it failed more often than at baseline, by a plain
 one-sided test at the true locus (alpha = 0.01, independent trials, no burst correction; `truth_z` in
@@ -38,8 +38,15 @@ def wilson(k, n, z=1.96):
     return max(0.0, (c - h) / d), min(1.0, (c + h) / d)
 
 
+def mcnemar(a, b):
+    """Windows only a gets right, windows only b gets right, exact two-sided p."""
+    x, y = sum(a[i] and not b[i] for i in a), sum(b[i] and not a[i] for i in a)
+    return x, y, float(stats.binomtest(x, x + y, 0.5).pvalue) if x + y else 1.0
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--older", help="records of an older version on the same windows")
     ap.add_argument("--records", default=os.path.join(ROOT, "results", "real", "eval_records.jsonl"))
     a = ap.parse_args()
     R = load(a.records)
@@ -70,14 +77,33 @@ def main():
                  f"({100 * ci[0]:.0f}–{100 * ci[1]:.0f}) | {100 * em / len(meas):.1f}% | {locus} |")
         out["detectors"][n] = dict(false_alarms=fa, detected=det, exact=e, exact_measurable=em,
                                    exact_locus=None if lo[0] is None else int(sum(lo)))
-    b = sum(ex["rashomon_shared"][r["id"]] and not ex["flock"][r["id"]] for r in F)
-    c = sum(ex["flock"][r["id"]] and not ex["rashomon_shared"][r["id"]] for r in F)
-    p = stats.binomtest(b, b + c, 0.5).pvalue if b + c else 1.0
+    lx = {n: {r["id"]: bool(score(r, n, ops[n])["locus_exact"]) for r in F} for n in ("rashomon_shared", "flock")}
+    b, c, p = mcnemar(ex["rashomon_shared"], ex["flock"])
+    b2, c2, p2 = mcnemar(lx["rashomon_shared"], lx["flock"])
+    lo, hi = min(p, p2), max(p, p2)
+    holm = {lo: min(1.0, 2 * lo), hi: min(1.0, max(2 * lo, hi))}
     L += ["", f"Paired against Flock (exact pods): Rashomon alone right in {b} windows, Flock alone in {c}; "
-              f"exact McNemar p = {p:.3g}.", "",
-          "| fault | windows | had an effect | Rashomon | Flock | peer outlier | server metrics | k8s probes |",
+              f"exact McNemar p = {p:.3g} (Holm over both comparisons: {holm[p]:.3g}).", "",
+          f"Paired against Flock (exact fault): Rashomon alone right in {b2} windows, Flock alone in {c2}; "
+          f"exact McNemar p = {p2:.3g} (Holm over both comparisons: {holm[p2]:.3g}).", ""]
+    out["mcnemar_locus"] = dict(rashomon_only=b2, flock_only=c2, p=p2, p_holm=holm[p2])
+    if a.older:
+        O = {r["id"]: r for r in load(a.older)}
+        both = [r for r in F if r["id"] in O]
+        for k, t in (("inst_exact", "exact pods"), ("locus_exact", "exact fault")):
+            new, old = ({r["id"]: bool(score(s, "rashomon_shared", None)[k]) for r in both for s in [f(r)]}
+                        for f in (lambda r: r, lambda r: O[r["id"]]))
+            x, y, q = mcnemar(new, old)
+            L += [f"Paired against the older version ({t}, {len(both)} windows): {100 * sum(new.values()) / len(both):.1f}% "
+                  f"against {100 * sum(old.values()) / len(both):.1f}%; this version alone right in {x}, the older alone "
+                  f"in {y}; exact McNemar p = {q:.3g}.", ""]
+            out[f"older_{k}"] = dict(new=sum(new.values()), old=sum(old.values()), new_only=x, old_only=y, p=q)
+        fa = sum(score(O[r["id"]], "rashomon_shared", None)["alarm"] for r in H if r["id"] in O)
+        L += [f"False alarms of the older version: {fa} of {len(H)}.", ""]
+        out["older_false_alarms"] = fa
+    L += ["| fault | windows | had an effect | Rashomon | Flock | peer outlier | server metrics | k8s probes |",
           "|---|---|---|---|---|---|---|---|"]
-    out["mcnemar"] = dict(rashomon_only=b, flock_only=c, p=p)
+    out["mcnemar"] = dict(rashomon_only=b, flock_only=c, p=p, p_holm=holm[p])
     by = defaultdict(list)
     for r in F:
         by[r["family"]].append(r)

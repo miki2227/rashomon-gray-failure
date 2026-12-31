@@ -42,7 +42,40 @@ ssh ubuntu@$IP 'cd pops && tar czf - --exclude="*.jsonl" results' | tar xzf -
 The exact experiment commands are in [SOLUTION.md §9](SOLUTION.md#9-reproducing) and in each script's
 docstring.
 
+## A cluster run without a connection
+
+[`testbed/unattended.sh`](../testbed/unattended.sh) takes a machine from empty to the final report by itself. The
+user-data below starts it as a system service at boot, so no SSH session has to stay open, or exist at all:
+
+```bash
+#!/bin/bash
+shutdown -h +420                                            # guard: power off after 7 h whatever happens
+echo '@reboot root sleep 5; shutdown -h +90' > /etc/cron.d/guard   # and 90 min after any later boot
+systemctl disable --now unattended-upgrades apt-daily.timer apt-daily-upgrade.timer
+apt-get update -y && apt-get install -y -o DPkg::Lock::Timeout=300 python3-venv python3-pip docker.io git
+usermod -aG docker ubuntu; mkdir -p /data && chown ubuntu:ubuntu /data
+sudo -u ubuntu git clone -q https://github.com/miki2227/rashomon-gray-failure /home/ubuntu/repo
+sudo -u ubuntu git -C /home/ubuntu/repo checkout -q run3-frozen
+sudo -u ubuntu python3 -m venv /home/ubuntu/venv
+sudo -u ubuntu /home/ubuntu/venv/bin/pip install -q numpy scipy scikit-learn matplotlib pytest
+systemd-run --unit=run3 --uid=ubuntu --setenv=HOME=/home/ubuntu --setenv=USER=ubuntu \
+  bash /home/ubuntu/repo/testbed/unattended.sh run3 run2-frozen --calib 20 --healthy 30 --healthy-test 50 \
+  --per-family 18 --train-per-family 1 --seed 13
+```
+
+Launch with `--instance-initiated-shutdown-behavior stop`. When the run ends the machine powers off, which stops the
+hourly charge and keeps the disk. Progress and the report can be read without logging in, also after it stopped:
+
+```bash
+aws ec2 get-console-output --latest --output text --instance-id <id> | grep -A60 '\[run3\]'
+```
+
+To fetch the raw windows, change the stopped machine to a small type (`aws ec2 modify-instance-attribute
+--instance-type t3.medium`), start it, copy `/data/run3`, and terminate it.
+
 ## Lessons from these runs
+
+- **A guard should stop the machine, not terminate it.** A stopped machine costs only its disk, and nothing is lost.
 
 - **Copy results off the machine while the run is going.** The shutdown guard terminated two instances
   before their results had been fetched. The simulator runs were repeated from their seeds with

@@ -262,8 +262,10 @@ def run_window(job, streams, out_dir, rng):
     after = FX.pods()
     rec["pods"] = pods
     rec["restarts"] = {n: after[n]["restarts"] - pods[n]["restarts"] for n in pods if n in after}
-    with gzip.open(os.path.join(out_dir, f"w{job['id']:04d}.json.gz"), "wt") as fh:
+    path = os.path.join(out_dir, f"w{job['id']:04d}.json.gz")
+    with gzip.open(path + ".part", "wt") as fh:
         json.dump(rec, fh)
+    os.replace(path + ".part", path)  # a file with the final name is always complete
     # recovery before the next window
     if fs:
         time.sleep(8.0)
@@ -314,7 +316,8 @@ def main():
         job["short"] = short
         if os.path.exists(os.path.join(out_dir, f"w{job['id']:04d}.json.gz")):
             continue
-        rec = run_window(job, streams, out_dir, rng)
+        # one generator per window: a restarted run draws the same faults for the windows that are left
+        rec = run_window(job, streams, out_dir, random.Random(f"{a.seed}:{job['id']}"))
         n = sum(len(v) for v in rec["logs"].values())
         print(f"[{i + 1}/{len(jobs)}] w{job['id']:04d} {job['family']:<14} {job['split']:<5} truth={rec['truth']} "
               f"entries={n} probes_failed={len(rec['probe_failures'])} deaths={len(rec['container_deaths'])} "
