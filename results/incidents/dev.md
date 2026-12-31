@@ -30,6 +30,11 @@
 Every setting (exactly right on visible outages, quiet windows with a name):
 
 - rashomon: 10, 1
+- rashomon 0.001: 10, 1
+- rashomon 0.05: 9, 1
+- rashomon 0.1: 9, 1
+- rashomon 0.2: 9, 1
+- rashomon 0.3: 9, 1
 - flock 1e-08 0.1: 6, 0
 - flock 1e-08 0.2: 9, 0
 - flock 1e-08 0.3: 10, 0

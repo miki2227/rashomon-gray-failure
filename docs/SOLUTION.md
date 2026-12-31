@@ -968,6 +968,31 @@ The two runs disagree about the size of the lead (4 points, then 10). The versio
 their 429 faults it gets 93.7% against Flock's 86.9%. Every miss is in
 [results/real_run3](../results/real_run3/README.md).
 
+### 5.19 Sixty-two real outages
+
+All faults so far were injected, apart from the single outage of §5.16. This study asks whether the method names the culprit in outages that happened by
+themselves. The answer key is 79 outages of a network or a country from Cloudflare's quarterly reports. The evidence is something else:
+RIPE Atlas probes that ping three root servers every four minutes. The 16 outages before July 2023 set the analysis. Plan, answer key and
+code were published before the measurements of the 63 later ones were downloaded; one of them could not be downloaded.
+
+Each probe gives one test per hour (cut off or not) and one per root server. Possible causes are networks, countries, the platform, the
+root servers and the paths from a network or country to a root server. On the 39 outages that left a visible mark:
+
+| Method | Exactly right | Right one named | Quiet windows with a name |
+|---|---|---|---|
+| Rashomon | 22 of 39 (56%, 41–71) | 25 | 5 of 123 |
+| Flock, same graph | 20 of 39 (51%, 36–66) | 21 | 1 of 123 |
+| Majority of probes | 1 of 39 (3%, 0–13) | 10 | 51 of 123 |
+
+- **Against the majority rule** the lead is clear: 21 outages against 0, Holm-adjusted p = 1.9 × 10⁻⁶.
+- **Against Flock** it is not shown: 3 against 1, p = 0.63. This was expected, and written in the plan. Each probe counts once per outage,
+  so the in-window dispersion, the part that Flock lacks, has nothing to work on. Looser settings, tried afterwards, raise both methods to 28
+  of 39, at the price of more names on quiet days (9 for Flock, 12 for Rashomon).
+- **Misses are mostly silence** (12 of 17). With at least 30 points more probes in trouble than normal, 20 of 25 outages are named exactly;
+  with fewer, 2 of 14.
+
+Details, every miss and two announced checks: [`results/incidents/`](../results/incidents/README.md).
+
 ## 6. Deploying it
 
 The library is independent of the simulator: build an `Evidence` from any telemetry, call
@@ -1055,8 +1080,9 @@ separable from a bad replica and from a bad client.
 
 11. The large-sample results come from a simulator I wrote. The real-cluster study (§5.14, §5.18) uses a
     real mesh, a real application and faults injected with real mechanisms, but it is one small
-    cluster on one machine with synthetic load. The one real outage replayed (§5.16) was large and is
-    a single case. The method is **not** validated on production incidents in a service mesh;
+    cluster on one machine with synthetic load. The real outages (§5.16, §5.19) are outages of
+    networks and countries, large enough to be reported, and the evidence there has no bursts within a window. They show no advantage over
+    Flock. The method is **not** validated on production incidents in a service mesh;
     Kaleidoscope and Instana are.
 
 ## 8. Related work

@@ -293,6 +293,8 @@ def study(rec, r):
     for d in [0, *rec["control"]]:
         design = evidence(rec, d, base)
         say = {"rashomon": rashomon(design)}
+        for a in ALPHAS:
+            say[f"rashomon {a:g}"] = rashomon(design, a)
         for rho in FLOCK_RHO:
             for p_bad in FLOCK_BAD:
                 say[f"flock {rho:g} {p_bad:g}"] = flock(design, rho, p_bad)
@@ -305,8 +307,14 @@ def study(rec, r):
 
 FLOCK_RHO = (1e-8, 1e-7, 1e-6, 1e-5, 1e-4, 1e-3, 1e-2)
 FLOCK_BAD = (0.1, 0.2, 0.3, 0.4, 0.5, 0.8)
+ALPHAS = (0.001, 0.05, 0.1, 0.2, 0.3)  # added after the result, to compare with Flock's other settings
 SHARES = (0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9)
 MAIN = {"Rashomon": "rashomon", "Flock": "flock 1e-06 0.3", "Majority of probes": "majority 0.7"}  # best on the older half
+
+
+def set_lost(x):
+    global LOST
+    LOST = x
 
 
 def study_file(path, r):
@@ -364,6 +372,7 @@ def main():
     ap.add_argument("--data", type=Path, default=ROOT / "data/incidents")
     ap.add_argument("--out", type=Path, default=ROOT / "results/incidents")
     ap.add_argument("--back", type=int, default=1, help="use the probe list from this many days before the outage")
+    ap.add_argument("--lost", type=float, default=LOST, help="share of lost rounds that counts as failed")
     args = ap.parse_args()
     todo, every = incidents(args.split)
     if args.what == "fetch":
@@ -380,7 +389,7 @@ def main():
         sys.exit(bool(failed))
     absent = [r["id"] for r in todo if not (args.data / f"{r['id']}.json.gz").exists()]
     todo = [r for r in todo if r["id"] not in absent]
-    with ProcessPoolExecutor() as pool:
+    with ProcessPoolExecutor(initializer=set_lost, initargs=(args.lost,)) as pool:
         rows = list(pool.map(study_file, [args.data] * len(todo), todo))
     args.out.mkdir(parents=True, exist_ok=True)
     text = report(todo, rows, args.split)

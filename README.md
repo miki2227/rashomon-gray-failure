@@ -74,6 +74,21 @@ during development. All detectors see identical telemetry.
 - **Uneven shared faults.** When one overloaded host hurts its pods by different amounts, the exact host
   is named in 84.7% of windows, up from 10.0% without this step.
 
+**Real outages.** 62 Internet outages that really happened, from August 2023 to March 2026. The answer key comes from published reports, the
+evidence from volunteers' RIPE Atlas probes that disagree with each other. The [plan](results/incidents/PLAN.md) was published before the
+measurements were downloaded. 39 outages were visible on the probes.
+
+| Method | Network or country named exactly right | Quiet windows with a name |
+|---|---|---|
+| **Rashomon** | **22 of 39** (56%) | 5 of 123 |
+| Flock (on Rashomon's evidence graph) | 20 of 39 (51%) | 1 of 123 |
+| Majority of probes | 1 of 39 (3%) | 51 of 123 |
+
+- **It carries over from injected faults to real ones**, with a clear lead over a majority vote (p = 1.9 × 10⁻⁶). The two outages it
+  has over Flock are not a significant difference (p = 0.63).
+- **It rarely blames the wrong place.** Most misses are silence: two or three affected probes are too little evidence. When it named
+  something, the right place was among the names in 25 of 28 outages. [Details](results/incidents/README.md).
+
 ## What is new, and what is not
 
 Sparse inference over a component-to-observation graph is an established idea (Sherlock, Deepview,
@@ -85,9 +100,9 @@ negative results. It is not a new principle.
 
 ## Limits
 
-- It has been tried on one real outage, a [replay of the July 2025 Cloudflare DNS incident](results/atlas/README.md):
-  it named the failing path, and so did a simple threshold. It has not been validated on production incidents
-  inside a service mesh. The cluster study is one small cluster with injected faults and synthetic load.
+- The real outages above are outages of networks and countries. It has not been validated on production incidents inside a service
+  mesh. The cluster study is one small cluster with injected faults and synthetic load.
+- Flock and the other research methods are my reimplementations, not their authors' code.
 - Some faults cannot be told apart by any method on the same evidence: for example, a client lying
   about one server and a broken link between the two. The report lists the alternatives.
 - Components with a few dozen calls per window cannot be judged, and wrong answers returned with

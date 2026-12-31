@@ -1,0 +1,186 @@
+id,window,probes,in_trouble,normally,targets_lost,visible,truth,Rashomon,Flock,Majority of probes
+br-2023-08-15,0,74,0.12,0.02,I,1,CCBR,nothing,nothing,nothing
+br-2023-08-15,-1,74,,,,,nothing,nothing,nothing,nothing
+br-2023-08-15,-7,74,,,,,nothing,nothing,nothing,nothing
+iq-2023-08-21,0,7,0.00,0.03,-,0,CCIQ,nothing,nothing,nothing
+iq-2023-08-21,-1,7,,,,,nothing,nothing,nothing,nothing
+iq-2023-08-21,-7,7,,,,,nothing,AS51395,nothing,nothing
+ke-2023-08-25,0,19,0.16,0.01,all,1,CCKE,nothing,nothing,nothing
+ke-2023-08-25,-1,19,,,,,nothing,nothing,nothing,nothing
+ke-2023-08-25,-7,19,,,,,nothing,nothing,nothing,nothing
+iq-2023-09-17,0,6,0.00,0.00,-,0,CCIQ,nothing,nothing,nothing
+iq-2023-09-17,-1,6,,,,,nothing,nothing,nothing,nothing
+iq-2023-09-17,-7,6,,,,,nothing,nothing,nothing,nothing
+gb-sky-2023-09-19,0,9,0.00,0.00,-,0,AS5607,nothing,nothing,nothing
+gb-sky-2023-09-19,-1,9,,,,,nothing,nothing,nothing,nothing
+gb-sky-2023-09-19,-7,9,,,,,nothing,nothing,nothing,nothing
+ke-2023-11-11,0,19,0.16,0.01,all,1,CCKE,nothing,nothing,nothing
+ke-2023-11-11,-1,19,,,,,nothing,nothing,nothing,nothing
+ke-2023-11-11,-7,19,,,,,nothing,nothing,nothing,nothing
+pa-2023-12-24,0,31,0.26,0.00,all,1,CCPA,CCPA,CCPA,nothing
+pa-2023-12-24,-1,31,,,,,nothing,nothing,nothing,nothing
+pa-2023-12-24,-7,31,,,,,nothing,nothing,nothing,nothing
+es-orange-2024-01-03,0,10,0.20,0.00,L,1,AS12479,nothing,nothing,nothing
+es-orange-2024-01-03,-1,10,,,,,nothing,AS20011,nothing,nothing
+es-orange-2024-01-03,-7,10,,,,,nothing,nothing,nothing,nothing
+gb-plusnet-2024-01-15,0,10,0.00,0.02,-,0,AS6871,nothing,nothing,nothing
+gb-plusnet-2024-01-15,-1,10,,,,,nothing,nothing,nothing,nothing
+gb-plusnet-2024-01-15,-7,10,,,,,nothing,nothing,nothing,nothing
+ph-sky-2024-03-18,0,6,0.00,0.05,-,0,AS23944,nothing,nothing,nothing
+ph-sky-2024-03-18,-1,6,,,,,nothing,nothing,nothing,nothing
+ph-sky-2024-03-18,-7,6,,,,,nothing,nothing,nothing,nothing
+ke-2024-05-02,0,17,0.29,0.07,I,1,CCKE,nothing,nothing,nothing
+ke-2024-05-02,-1,17,,,,,nothing,nothing,nothing,nothing
+ke-2024-05-02,-7,17,,,,,nothing,nothing,nothing,nothing
+us-starlink-2024-05-29,0,10,0.40,0.00,L,1,AS14593,AS14593,nothing,nothing
+us-starlink-2024-05-29,-1,10,,,,,nothing,nothing,nothing,nothing
+us-starlink-2024-05-29,-7,10,,,,,nothing,nothing,nothing,nothing
+ec-2024-06-19,0,11,0.45,0.00,all,1,CCEC,CCEC,CCEC,nothing
+ec-2024-06-19,-1,11,,,,,nothing,nothing,nothing,nothing
+ec-2024-06-19,-7,11,,,,,nothing,nothing,nothing,nothing
+al-2024-06-21,0,19,0.11,0.03,-,0,CCAL,nothing,nothing,nothing
+al-2024-06-21,-1,19,,,,,nothing,nothing,nothing,nothing
+al-2024-06-21,-7,19,,,,,nothing,nothing,nothing,nothing
+ba-2024-06-21,0,13,0.69,0.07,all,1,CCBA,CCBA,CCBA,AS203953 + AS3292 + AS39642 + AS43557 + AS8670
+ba-2024-06-21,-1,13,,,,,nothing,nothing,nothing,AS203953 + AS3292 + AS39642 + AS43557
+ba-2024-06-21,-7,13,,,,,nothing,nothing,nothing,AS203953 + AS3292 + AS39642 + AS43557
+ke-2024-06-25,0,17,0.24,0.06,K,1,CCKE,nothing,nothing,AS36914
+ke-2024-06-25,-1,17,,,,,nothing,nothing,nothing,nothing
+ke-2024-06-25,-7,17,,,,,nothing,nothing,nothing,nothing
+ru-rostelecom-2024-08-21,0,8,1.00,0.01,K,1,AS12389,CCRU,CCRU,AS12389 + AS12714 + AS20485 + AS25515 + AS28812 + AS29124 + AS3216 + AS39087 + AS42610 + AS42668 + AS43966 + AS49828 + AS8402
+ru-rostelecom-2024-08-21,-1,8,,,,,nothing,nothing,nothing,nothing
+ru-rostelecom-2024-08-21,-7,8,,,,,nothing,nothing,nothing,nothing
+ve-2024-08-30,0,24,0.38,0.06,all,1,CCVE,CCVE,CCVE,nothing
+ve-2024-08-30,-1,24,,,,,nothing,nothing,nothing,nothing
+ve-2024-08-30,-7,24,,,,,nothing,nothing,nothing,nothing
+ke-2024-08-30,0,14,0.07,0.03,-,0,CCKE,nothing,nothing,nothing
+ke-2024-08-30,-1,14,,,,,nothing,nothing,nothing,nothing
+ke-2024-08-30,-7,14,,,,,nothing,nothing,nothing,nothing
+ec-2024-09-07,0,16,0.31,0.01,all,1,CCEC,CCEC,nothing,nothing
+ec-2024-09-07,-1,16,,,,,nothing,nothing,nothing,nothing
+ec-2024-09-07,-7,16,,,,,nothing,nothing,nothing,nothing
+ec-2024-09-19,0,16,0.12,0.01,all,1,CCEC,nothing,nothing,nothing
+ec-2024-09-19,-1,16,,,,,nothing,nothing,nothing,nothing
+ec-2024-09-19,-7,16,,,,,nothing,nothing,nothing,nothing
+kg-2024-09-25,0,9,0.00,0.04,-,0,CCKG,nothing,nothing,nothing
+kg-2024-09-25,-1,9,,,,,nothing,nothing,nothing,nothing
+kg-2024-09-25,-7,9,,,,,nothing,nothing,nothing,CCKG
+us-verizonw-2024-09-30,0,10,0.00,0.02,-,0,AS6167,nothing,nothing,AS18106
+us-verizonw-2024-09-30,-1,10,,,,,nothing,nothing,nothing,AS18106
+us-verizonw-2024-09-30,-7,10,,,,,nothing,nothing,nothing,AS18106
+us-verizon-2024-11-12,0,10,0.40,0.01,all,1,AS701,AS553 + AS701,nothing,nothing
+us-verizon-2024-11-12,-1,10,,,,,nothing,nothing,nothing,nothing
+us-verizon-2024-11-12,-7,10,,,,,nothing,nothing,nothing,nothing
+ch-salt-2024-12-03,0,0,0.00,0.00,-,0,AS15796,nothing,nothing,nothing
+ch-salt-2024-12-03,-1,0,,,,,nothing,nothing,nothing,nothing
+ch-salt-2024-12-03,-7,0,,,,,nothing,nothing,nothing,nothing
+ke-2024-12-17,0,15,0.13,0.00,all,1,CCKE,nothing,nothing,nothing
+ke-2024-12-17,-1,15,,,,,nothing,nothing,nothing,nothing
+ke-2024-12-17,-7,15,,,,,nothing,nothing,nothing,nothing
+ao-2025-01-06,0,12,0.08,0.02,-,0,CCAO,nothing,nothing,nothing
+ao-2025-01-06,-1,12,,,,,nothing,nothing,nothing,nothing
+ao-2025-01-06,-7,12,,,,,nothing,nothing,nothing,nothing
+cl-2025-02-25,0,58,0.48,0.01,all,1,CCCL,CCCL,CCCL,AS22047 + AS27901 + AS34927 + AS7418
+cl-2025-02-25,-1,58,,,,,nothing,nothing,nothing,AS34927
+cl-2025-02-25,-7,58,,,,,nothing,nothing,nothing,AS34927
+hn-2025-03-01,0,7,0.29,0.00,all,1,CCHN,nothing,nothing,nothing
+hn-2025-03-01,-1,7,,,,,nothing,nothing,nothing,nothing
+hn-2025-03-01,-7,7,,,,,nothing,nothing,nothing,nothing
+fr-bouygues-2025-03-11,0,9,0.89,0.00,all,1,AS5410,AS20766 + AS5410,AS5410,AS5410 + AS7922
+fr-bouygues-2025-03-11,-1,9,,,,,nothing,nothing,nothing,AS7922
+fr-bouygues-2025-03-11,-7,9,,,,,nothing,nothing,nothing,AS7922
+pa-2025-03-16,0,23,0.39,0.03,all,1,CCPA,CCPA,CCPA,AS18809 + AS378
+pa-2025-03-16,-1,23,,,,,nothing,nothing,nothing,AS378
+pa-2025-03-16,-7,23,,,,,nothing,nothing,nothing,AS378
+fi-telia-2025-04-01,0,9,1.00,0.00,all,1,AS1759,AS1759,AS1759,AS1759 + AS29355 + AS48503
+fi-telia-2025-04-01,-1,9,,,,,nothing,nothing,nothing,AS29355 + AS48503
+fi-telia-2025-04-01,-7,9,,,,,nothing,nothing,nothing,AS29355 + AS48503
+es-2025-04-28,0,106,0.64,0.01,all,1,CCES,CCES,CCES,AS11664 + AS12430 + AS12479 + AS15704 + AS200845 + AS3352 + AS35699 + AS57269 + AS766
+es-2025-04-28,-1,106,,,,,nothing,nothing,nothing,AS11664 + AS766
+es-2025-04-28,-7,106,,,,,nothing,nothing,nothing,AS11664 + AS766
+pt-2025-04-28,0,48,0.65,0.04,I,1,CCPT,CCPT,CCPT,AS12353 + AS2860 + AS3243
+pt-2025-04-28,-1,48,,,,,nothing,nothing,nothing,nothing
+pt-2025-04-28,-7,48,,,,,nothing,nothing,nothing,nothing
+ph-sky-2025-05-07,0,3,0.00,0.00,-,0,AS23944,AS8821,nothing,AS44395
+ph-sky-2025-05-07,-1,3,,,,,nothing,nothing,nothing,AS44395
+ph-sky-2025-05-07,-7,3,,,,,nothing,nothing,nothing,AS44395
+mk-2025-05-18,0,8,0.50,0.00,all,1,CCMK,CCMK,CCMK,nothing
+mk-2025-05-18,-1,8,,,,,nothing,nothing,nothing,nothing
+mk-2025-05-18,-7,8,,,,,nothing,nothing,nothing,nothing
+iq-2025-05-20,0,7,0.14,0.00,-,0,CCIQ,nothing,nothing,nothing
+iq-2025-05-20,-1,7,,,,,nothing,nothing,nothing,nothing
+iq-2025-05-20,-7,7,,,,,nothing,nothing,nothing,nothing
+ca-bell-2025-05-21,0,10,0.50,0.02,all,1,AS577,AS1403 + AS577,AS1403 + AS577,AS2614 + AS5603
+ca-bell-2025-05-21,-1,10,,,,,nothing,nothing,nothing,AS2614 + AS5603
+ca-bell-2025-05-21,-7,10,,,,,nothing,nothing,nothing,AS2614 + AS5603
+mv-2025-06-01,0,6,0.50,0.00,all,1,CCMV,CCMV,nothing,nothing
+mv-2025-06-01,-1,6,,,,,nothing,CCMV,CCMV,CCMV
+mv-2025-06-01,-7,6,,,,,nothing,nothing,nothing,nothing
+iq-2025-06-14,0,6,0.00,0.00,-,0,CCIQ,nothing,nothing,nothing
+iq-2025-06-14,-1,6,,,,,nothing,nothing,nothing,nothing
+iq-2025-06-14,-7,6,,,,,nothing,nothing,nothing,nothing
+ir-2025-06-18,0,41,0.85,0.11,L,1,CCIR,CCIR,CCIR,AS36914 + CCIR
+ir-2025-06-18,-7,41,,,,,nothing,nothing,nothing,AS25184 + AS36914 + AS59441
+us-lumen-2025-06-19,0,10,0.00,0.00,-,0,AS209,nothing,nothing,AS6167 + AS701 + AS7922
+us-lumen-2025-06-19,-1,10,,,,,nothing,nothing,nothing,AS6167 + AS701 + AS7922
+us-lumen-2025-06-19,-7,10,,,,,nothing,nothing,nothing,AS6167 + AS701 + AS7922
+cz-2025-07-04,0,159,0.18,0.01,all,1,CCCZ,CCCZ,CCCZ,AS13036 + AS45102
+cz-2025-07-04,-1,159,,,,,nothing,nothing,nothing,AS13036 + AS45102
+cz-2025-07-04,-7,159,,,,,nothing,nothing,nothing,AS13036
+ir-2025-07-05,0,47,0.87,0.11,L,1,CCIR,CCIR,CCIR,AS786 + CCIR
+ir-2025-07-05,-1,47,,,,,nothing,nothing,nothing,AS59441 + AS786
+ir-2025-07-05,-7,47,,,,,nothing,nothing,nothing,AS59441 + AS786
+do-claro-2025-07-07,0,5,0.00,0.02,-,0,AS6400,nothing,nothing,AS6167 + AS701 + AS7922
+do-claro-2025-07-07,-1,5,,,,,nothing,nothing,nothing,AS6167 + AS701 + AS7922
+do-claro-2025-07-07,-7,5,,,,,nothing,nothing,nothing,AS6167 + AS701 + AS7922
+us-starlink-2025-07-24,0,16,0.75,0.01,all,1,AS14593,AS14593,AS14593,AS14593 + AS27882 + AS7922
+us-starlink-2025-07-24,-1,16,,,,,nothing,nothing,nothing,AS27882 + AS7922
+us-starlink-2025-07-24,-7,16,,,,,nothing,nothing,nothing,AS27882 + AS7922
+co-claro-2025-08-06,0,6,1.00,0.17,L,1,AS10620/AS14080/AS26611,AS10620,AS10620,AS10620
+co-claro-2025-08-06,-1,6,,,,,nothing,nothing,nothing,nothing
+co-claro-2025-08-06,-7,6,,,,,nothing,nothing,nothing,nothing
+af-2025-09-29,0,8,0.25,0.00,all,1,CCAF,nothing,nothing,nothing
+af-2025-09-29,-1,8,,,,,nothing,nothing,nothing,nothing
+af-2025-09-29,-7,8,,,,,nothing,nothing,nothing,nothing
+gb-vodafone-2025-10-13,0,10,0.80,0.03,all,1,AS25135/AS5378,AS5378,AS5378,AS2108 + AS5378 + AS786
+gb-vodafone-2025-10-13,-1,10,,,,,nothing,nothing,nothing,AS2108 + AS786
+gb-vodafone-2025-10-13,-7,10,,,,,nothing,nothing,nothing,AS2108 + AS786
+it-fastweb-2025-10-22,0,9,0.11,0.00,-,0,AS12874,nothing,nothing,AS5603
+it-fastweb-2025-10-22,-1,9,,,,,nothing,nothing,nothing,AS5603
+it-fastweb-2025-10-22,-7,9,,,,,nothing,nothing,nothing,AS5603
+do-2025-11-11,0,12,0.17,0.00,all,1,CCDO,nothing,nothing,nothing
+do-2025-11-11,-1,12,,,,,nothing,nothing,nothing,nothing
+do-2025-11-11,-7,12,,,,,nothing,nothing,nothing,nothing
+ke-2025-12-09,0,17,0.06,0.01,-,0,CCKE,nothing,nothing,AS328977
+ke-2025-12-09,-1,17,,,,,nothing,nothing,nothing,AS328977
+ke-2025-12-09,-7,17,,,,,nothing,nothing,nothing,AS328977
+do-claro-2025-12-09,0,5,0.00,0.00,-,0,AS6400,nothing,nothing,nothing
+do-claro-2025-12-09,-1,5,,,,,nothing,nothing,nothing,nothing
+do-claro-2025-12-09,-7,5,,,,,nothing,nothing,nothing,nothing
+il-cellcom-2025-12-18,0,4,0.00,0.07,-,0,AS1680,nothing,nothing,AS378
+il-cellcom-2025-12-18,-1,4,,,,,nothing,nothing,nothing,AS378
+il-cellcom-2025-12-18,-7,4,,,,,nothing,nothing,nothing,AS378
+il-partner-2025-12-30,0,6,0.33,0.02,all,1,AS12400,CCIL,nothing,AS29355 + AS378 + AS42841 + AS48503 + AS6855
+il-partner-2025-12-30,-1,6,,,,,nothing,nothing,nothing,AS29355 + AS378 + AS42841 + AS48503 + AS6855
+il-partner-2025-12-30,-7,6,,,,,nothing,nothing,nothing,AS29355 + AS378 + AS42841 + AS48503 + AS6855
+ir-2026-01-08,0,61,0.92,0.08,L,1,CCIR,CCIR,CCIR,AS29355 + AS4771 + AS48503 + CCIR
+ir-2026-01-08,-1,61,,,,,nothing,nothing,nothing,AS29355 + AS4771 + AS48503 + AS59441
+ir-2026-01-08,-7,61,,,,,nothing,nothing,nothing,AS29355 + AS4771 + AS48503 + AS59441
+us-verizonw-2026-01-14,0,8,0.12,0.00,-,0,AS6167,nothing,nothing,AS27882 + AS42841 + AS6167 + AS6855 + AS701 + AS7922
+us-verizonw-2026-01-14,-1,8,,,,,nothing,nothing,nothing,AS27882 + AS42841 + AS6167 + AS6855 + AS701 + AS7922
+us-verizonw-2026-01-14,-7,8,,,,,nothing,nothing,nothing,AS27882 + AS42841 + AS6167 + AS6855 + AS701 + AS7922
+md-2026-01-31,0,32,0.09,0.02,-,0,CCMD,nothing,nothing,AS13036 + AS2108 + AS2852
+md-2026-01-31,-1,32,,,,,nothing,nothing,nothing,AS13036 + AS2108 + AS2852
+md-2026-01-31,-7,32,,,,,nothing,AS5391,nothing,AS13036 + AS13046 + AS2108 + AS2852 + AS5391 + AS7303
+py-2026-02-18,0,10,0.50,0.03,all,1,CCPY,CCPY,CCPY,nothing
+py-2026-02-18,-1,10,,,,,nothing,nothing,nothing,nothing
+py-2026-02-18,-7,10,,,,,nothing,nothing,nothing,nothing
+do-2026-02-23,0,11,0.18,0.02,all,1,CCDO,nothing,nothing,nothing
+do-2026-02-23,-1,11,,,,,nothing,nothing,nothing,nothing
+do-2026-02-23,-7,11,,,,,nothing,nothing,nothing,nothing
+ir-2026-02-28,0,47,0.83,0.03,all,1,CCIR,CCIR,CCIR,AS20879 + CCIR
+ir-2026-02-28,-1,47,,,,,nothing,nothing,nothing,AS20879
+ir-2026-02-28,-7,47,,,,,nothing,AS58303,nothing,AS20879
+gb-talktalk-2026-03-25,0,8,0.00,0.00,-,0,AS13285,nothing,nothing,AS786
+gb-talktalk-2026-03-25,-1,8,,,,,nothing,nothing,nothing,AS786
+gb-talktalk-2026-03-25,-7,8,,,,,nothing,nothing,nothing,AS786
