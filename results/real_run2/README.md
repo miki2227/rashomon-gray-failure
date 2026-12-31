@@ -11,7 +11,10 @@
 | More than 5 of 90 healthy windows raise an alarm | **Passed.** 0 of 90 (95% upper bound 4.0%) |
 
 No window was excluded: injection worked in all 195, and the analysis finished on all 328 non-calibration
-windows. In 4 fault windows the injected fault had no measurable effect on any call; they count as normal.
+windows. In 4 fault windows the injected fault had no measurable effect on any call. The scoring code counted
+them like all others, although the plan says they count as misses. Counted that way, the result is 91.3% (178 of 195)
+against 87.2% (170 of 195) for Flock. The plan also gives a 2% false-alarm target for setting the baselines' thresholds; the
+analysis used 5%.
 
 ## Reading the numbers
 

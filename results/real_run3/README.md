@@ -13,8 +13,10 @@ the machine. The plan, [PLAN.md](PLAN.md), was published before the run started.
 | The same, exact fault? | **Weakly.** 92.7% against 89.3%; 10 windows against 2; p = 0.039, which would not survive a correction for the two tests |
 | No more than 2 of 50 healthy windows with an alarm? | **Yes.** 1 of 50 (95% upper bound 10.5%) |
 
-Nothing was excluded: all 347 windows were recorded without an error. In 2 fault windows the injected fault had
-no measurable effect; they count as normal. Rashomon raised an alarm in 233 of 234 fault windows, and in one of
+Nothing was excluded: all 347 windows were recorded without an error. In 2 fault windows (slow server) the
+injected fault had no clearly measurable effect. The plan says such windows count as misses, but the scoring code counted
+them like all others, and both methods had named the right pod. Counted as misses, the result is 94.9% (222 of 234)
+against 85.0% (199 of 234), with the same p-values, because the same two windows change for both methods. Rashomon raised an alarm in 233 of 234 fault windows, and in one of
 them it named nothing.
 
 ## Reading the numbers
