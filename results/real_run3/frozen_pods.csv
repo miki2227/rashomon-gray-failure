@@ -1,0 +1,13 @@
+window,fault,split,pod,calls_served,calls_over_100ms,longest_ms,named_by_rashomon
+41,cpu_throttle,test,cartservice-1,1802,60,843,1
+79,bad_deploy,test,cartservice-1,1857,47,977,1
+116,srv_slow,test,cartservice-0,1730,24,850,0
+121,srv_5xx,test,cartservice-0,1758,42,993,0
+122,crash,test,cartservice-0,1787,34,659,1
+172,cpu_throttle,test,cartservice-1,1737,17,839,0
+202,healthy,test,cartservice-0,1761,48,791,1
+213,srv_5xx,test,cartservice-0,1783,45,991,0
+216,cpu_throttle,test,cartservice-1,1849,16,999,1
+218,cpu_throttle,test,cartservice-0,1740,53,958,1
+335,cpu_throttle,test,cartservice-0,1750,33,540,1
+336,srv_5xx,test,cartservice-0,1743,45,992,0

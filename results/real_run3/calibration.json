@@ -1,0 +1,120 @@
+{
+ "tau_self": {
+  "adservice/GetAds": 5.0,
+  "cartservice/GetCart": 8.0,
+  "cartservice/AddItem": 8.0,
+  "cartservice/EmptyCart": 8.0,
+  "checkoutservice/PlaceOrder": 64.00173950195312,
+  "currencyservice/GetSupportedCurrencies": 5.0,
+  "currencyservice/Convert": 5.0,
+  "emailservice/SendOrderConfirmation": 8.0,
+  "frontend/setCurrency": 5.0,
+  "frontend/cart": 48.0,
+  "frontend/product": 72.0,
+  "frontend/cart_checkout": 56.0,
+  "frontend/home": 96.0,
+  "paymentservice/Charge": 8.0,
+  "productcatalogservice/GetProduct": 5.0,
+  "productcatalogservice/ListProducts": 5.0,
+  "recommendationservice/ListRecommendations": 66.0,
+  "shippingservice/GetQuote": 5.0,
+  "shippingservice/ShipOrder": 5.0
+ },
+ "tau_net": {
+  "same": 5.0,
+  "cross": 8.0
+ },
+ "p_srv": {
+  "adservice/GetAds": 1.1979778134508949e-05,
+  "cartservice/GetCart": 8.788890841975743e-06,
+  "cartservice/AddItem": 4.433410179109771e-05,
+  "cartservice/EmptyCart": 0.00013344008540165466,
+  "checkoutservice/PlaceOrder": 0.00013344008540165466,
+  "currencyservice/GetSupportedCurrencies": 9.667609991035489e-05,
+  "currencyservice/Convert": 0.00010517074241398863,
+  "emailservice/SendOrderConfirmation": 0.00040032025620496394,
+  "frontend/setCurrency": 6.618133686300464e-05,
+  "frontend/cart": 2.2045855379188714e-05,
+  "frontend/product": 1.3177313936327219e-05,
+  "frontend/cart_checkout": 0.00013344008540165466,
+  "frontend/home": 0.00013171759747102212,
+  "paymentservice/Charge": 0.00013344008540165466,
+  "productcatalogservice/GetProduct": 1.4876878949811361e-06,
+  "productcatalogservice/ListProducts": 8.788736355486809e-06,
+  "recommendationservice/ListRecommendations": 0.009971563624037212,
+  "shippingservice/GetQuote": 3.2998944033790916e-05,
+  "shippingservice/ShipOrder": 0.00013344008540165466
+ },
+ "p_net": {
+  "same": 1.7970226928025646e-06,
+  "cross": 9.032101896560756e-07
+ },
+ "p_unrouted": 6.010930275613175e-07,
+ "p_probe": {
+  "Readiness": 0.00029394473838918284,
+  "Liveness": 0.00031625553447185326
+ },
+ "edges": [
+  [
+   "checkoutservice",
+   "cartservice"
+  ],
+  [
+   "checkoutservice",
+   "currencyservice"
+  ],
+  [
+   "checkoutservice",
+   "emailservice"
+  ],
+  [
+   "checkoutservice",
+   "paymentservice"
+  ],
+  [
+   "checkoutservice",
+   "productcatalogservice"
+  ],
+  [
+   "checkoutservice",
+   "shippingservice"
+  ],
+  [
+   "frontend",
+   "adservice"
+  ],
+  [
+   "frontend",
+   "cartservice"
+  ],
+  [
+   "frontend",
+   "checkoutservice"
+  ],
+  [
+   "frontend",
+   "currencyservice"
+  ],
+  [
+   "frontend",
+   "productcatalogservice"
+  ],
+  [
+   "frontend",
+   "recommendationservice"
+  ],
+  [
+   "frontend",
+   "shippingservice"
+  ],
+  [
+   "loadgen",
+   "frontend"
+  ],
+  [
+   "recommendationservice",
+   "productcatalogservice"
+  ]
+ ],
+ "n_pairs": 91
+}

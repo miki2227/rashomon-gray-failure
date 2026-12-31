@@ -205,7 +205,11 @@ def fig_shared(out):
 
 
 def fig_real(out):
-    run = "real_run2" if os.path.exists(os.path.join(ROOT, "results/real_run2/summary.json")) else "real_run1"
+    _fig_real(out, "real_run2", "real_run2.png", "second run, 195 faults")
+    _fig_real(out, "real_run3", "real.png", "third run, 234 faults")
+
+
+def _fig_real(out, run, name, which):
     s = load(f"results/{run}/summary.json")["overall"]
     order = [n for n in ("rashomon_shared", "flock", "deepview", "peer_outlier", "server_metrics", "panorama",
                          "envoy_outlier", "k8s_probe", "vote007") if n in s]
@@ -223,10 +227,10 @@ def fig_real(out):
     axes[0].set_yticks(y)
     axes[0].set_yticklabels([{"rashomon_shared": "Rashomon (this work)"}.get(n, NAMES.get(n, n)) for n in order],
                             fontsize=9, color=INK)
-    fig.suptitle("Real cluster: Kubernetes, Istio and Online Boutique with injected faults", fontsize=11, color=INK,
+    fig.suptitle(f"Real cluster ({which}): Kubernetes, Istio and Online Boutique with injected faults", fontsize=11, color=INK,
                  x=0.01, ha="left")
     fig.tight_layout()
-    fig.savefig(os.path.join(out, "real.png"), dpi=160)
+    fig.savefig(os.path.join(out, name), dpi=160)
     plt.close(fig)
 
 

@@ -22,33 +22,33 @@ failing. The evidence has one consistent explanation, and it is the client.
 
 ## Results
 
-**Real cluster** (Kubernetes, Istio, Online Boutique; 12 real fault mechanisms and pairs of them): 195 fault
-windows and 90 healthy windows. The code and the [analysis plan](results/real_run2/PLAN.md) were published
-before any test window was analyzed.
+**Real cluster** (Kubernetes, Istio, Online Boutique; 12 real fault mechanisms and pairs of them): 234 fault
+windows and 50 healthy windows. The code and the [analysis plan](results/real_run3/PLAN.md) were published
+before the run started.
 
-| Detector | False alarms | Detected | Pods to act on, exactly right |
-|---|---|---|---|
-| **Rashomon** | 0 of 90 | 99.0% | **91.8%** |
-| Flock (on Rashomon's evidence graph) | 6 of 90 | 99.0% | 88.2% |
-| Peer outlier detection | 7 of 90 | 73.8% | 42.6% |
-| Server-side metrics | 16 of 90 | 88.2% | 33.8% |
-| Envoy outlier detection | 0 of 90 | 13.3% | 10.8% |
-| Kubernetes probes and restarts | 0 of 90 | 8.2% | 7.7% |
+| Detector | False alarms | Detected | Pods to act on, exactly right | Exact fault |
+|---|---|---|---|---|
+| **Rashomon** | 1 of 50 | 99.6% | **95.7%** | **92.7%** |
+| Flock (on Rashomon's evidence graph) | 1 of 50 | 98.3% | 85.9% | 77.4% |
+| Peer outlier detection | 4 of 50 | 76.5% | 38.9% | – |
+| Server-side metrics | 1 of 50 | 85.0% | 36.3% | – |
+| Kubernetes probes and restarts | 0 of 50 | 9.4% | 9.4% | – |
+| Envoy outlier detection | 0 of 50 | 6.8% | 5.6% | – |
 
 ![Real cluster](docs/figures/real.png)
 
-- **The lead over Flock in finding the right pods is not statistically significant** (p = 0.25). Both read the
-  same evidence graph, and the graph is what separates them from the rest.
-- **An earlier run scored only 76.9%.** The errors came from how logs were turned into tests: DNS lookups and
-  Redis calls that no log shows, requests the caller had already abandoned, container deaths missing from
-  the evidence. The old version scores 75.9% on the new windows, so the gain comes from the fixes.
-- **The current code is newer than the tested version** (tag `run2-frozen`). The misses of both runs led to more fixes
-  ([§5.15](docs/SOLUTION.md#515-a-flaw-found-in-the-second-run-weak-faults-hiding-strong-ones),
-  [§5.17](docs/SOLUTION.md#517-quiet-routes-double-counting-and-abandoned-calls)). On the same windows it now
-  scores 95.9%, and 94.2% on the first run. Those numbers are optimistic, because the fixes were made on these
-  windows. False alarms did not rise on the real cluster, and rose by 1 in 20,160 simulated healthy windows.
-- [The outcome against the plan](results/real_run2/README.md) and
-  [SOLUTION.md §5.14](docs/SOLUTION.md#514-a-real-cluster) have the details, including every miss.
+- **The lead over Flock is significant** for the pods (p = 1.6 × 10⁻⁶) and for the exact fault (p = 5.7 × 10⁻¹⁰), both
+  planned and corrected for two tests. It comes mostly from faults that hit many pods at once: a busy host, a
+  lossy node, two faults together. The [run before this one](results/real_run2/README.md) had
+  91.8% against 88.2% and could not show it (p = 0.25), so the size of the lead is still uncertain.
+- **Evidence and inference both matter.** The two leaders read the same evidence graph. Deepview and 007 voting
+  read it too, and get 25% and 7%.
+- **The latest fixes did not measurably help** in finding the right pods: the previous version gets 95.3% on the same
+  windows. The big gain came earlier, from repairing how logs are turned into tests (76.9% in the first run).
+- **The one false alarm was a real slowdown nobody injected.** The logs show a cart pod freezing briefly by itself. It still counts
+  as a false alarm.
+- [The outcome against the plan](results/real_run3/README.md) and
+  [SOLUTION.md §5.18](docs/SOLUTION.md#518-third-run-the-comparison-with-flock) have the details, including every miss.
 
 **Simulator.** 1,700 fault windows across 17 fault families and 300 healthy windows, on seeds never used
 during development. All detectors see identical telemetry.

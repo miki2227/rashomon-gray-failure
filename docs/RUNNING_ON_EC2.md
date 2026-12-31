@@ -70,7 +70,10 @@ hourly charge and keeps the disk. Progress and the report can be read without lo
 aws ec2 get-console-output --latest --output text --instance-id <id> | grep -A60 '\[run3\]'
 ```
 
-To fetch the raw windows, change the stopped machine to a small type (`aws ec2 modify-instance-attribute
+(On Windows, set `PYTHONUTF8=1` first, or the CLI fails on non-Latin characters.)
+
+The third run took 5 hours from launch to power off: 7 min of setup, 9 min of rehearsal, 4 h 38 min of
+collection and 5 min of analysis. To fetch the raw windows, change the stopped machine to a small type (`aws ec2 modify-instance-attribute
 --instance-type t3.medium`), start it, copy `/data/run3`, and terminate it.
 
 ## Lessons from these runs

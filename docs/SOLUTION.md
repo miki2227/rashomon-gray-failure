@@ -44,7 +44,7 @@ known results, specialized here to service telemetry. What this work adds:
   its pods unevenly from several independent pod faults (§3 step 8, §5.13).
 - **An end-to-end, reproducible evaluation.** Nine production and research baselines run on
   identical telemetry, in simulation on held-out seeds and on a real Kubernetes + Istio cluster
-  (§5.14). The evaluation includes the negative results.
+  (§5.14, §5.18). The evaluation includes the negative results.
 
 The contribution is therefore *a careful integration with calibrated false-alarm control*. It
 is not a new principle.
@@ -76,10 +76,11 @@ is not a new principle.
 - *Simulator* (1,700 fault windows, 17 fault families, 300 healthy windows, seeds never used in
   development): 98.9% of faults localized to exactly the right instances at a 1.7% false-alarm rate. The
   best baseline, Flock on the same evidence graph, gets 93.7% (§5.2).
-- *Real Kubernetes and Istio cluster* (195 fault and 90 healthy windows, analysis plan and code published
-  first): 91.8% with no false alarms. Flock on the same evidence gets 88.2% with 6 false alarms; the
-  difference in localization is **not** statistically significant (p = 0.25). Every other detector gets at
-  most 43%. The first run gave 76.9%; the errors were traced to how logs became tests, and fixed (§5.14).
+- *Real Kubernetes and Istio cluster* (third run: 234 fault and 50 healthy windows, analysis plan and code
+  published before it started): 95.7% with 1 false alarm. Flock on the same evidence gets 85.9%, also with 1.
+  The difference is significant (p = 1.6 × 10⁻⁶ after correction, §5.18). Every other detector gets at most 39%.
+  The second run gave 91.8% against 88.2%, which was not significant. The first gave 76.9%; its errors were
+  traced to how logs became tests, and fixed (§5.14).
 
 Code: [`rashomon/`](../rashomon) (library), [`experiments/`](../experiments) (benchmark),
 [`tests/`](../tests). How the runs were executed:
@@ -802,7 +803,7 @@ were analyzed once.
 | Envoy outlier detection | 0 of 90 | 13.3% | 10.8% (7–16) | – |
 | Kubernetes probes and restarts | 0 of 90 | 8.2% | 7.7% (5–12) | – |
 
-![Real cluster, second run](figures/real.png)
+![Real cluster, second run](figures/real_run2.png)
 
 Against the three criteria in the plan:
 
@@ -867,7 +868,7 @@ Bonferroni level: it added one in 20,160 healthy windows.
 | Simulated healthy week, false alarms at α = 10⁻² | 241 of 20,160 | 242 of 20,160 |
 
 No real fault window whose pods were right became wrong. **The two real-cluster gains are optimistic**,
-because the flaw was found in these windows; the tested result remains the 91.8% of §5.14. There are two
+because the flaw was found in these windows; §5.18 tests the result on new ones. There are two
 costs. In three windows the pods stay right but the exact fault, right before, now has an extra or a
 different name. And in window 135, a CPU hog too mild to identify, the alarm used to name nothing and now
 names two pods on the affected host instead of the host.
@@ -916,14 +917,56 @@ Old and new version on the same windows:
 | Simulated healthy week, false alarms at α = 10⁻³ / 10⁻² | 23 / 242 of 20,160 | 23 / 242 of 20,160 |
 
 No real window got worse, in pods or in exact fault. **These gains are optimistic**: the errors were found in these
-windows. The tested result is still the 91.8% of §5.14, and whether the lead over Flock holds on new data
-needs a new run. The new rules change no diagnosis of the full method on the simulator, so it shows only
+windows. The test on new windows is §5.18. The new rules change no diagnosis of the full method on the simulator, so it shows only
 that they do no harm.
 
 **What is left.** Of the 17 misses in 351 faults, 8 left no measurable trace: 6 CPU limits set above what
 the pod used, and 2 paths with no failed call in the logs. 3 were CPU faults on a host or a cart pod that were
 mild or spread to its neighbour. The other 6 are failure rates of 3–8% on quiet routes and endpoints.
 [`results/quiet_routes/`](../results/quiet_routes) has every changed window.
+
+### 5.18 Third run: the comparison with Flock
+
+The second run left two questions open: is Rashomon better than Flock on a real cluster, and do the fixes of §5.15
+and §5.17 help on windows they were not made on? A third run answers them: new seed, 234 fault and 50 healthy
+test windows, code frozen (tag `run3-frozen`) and [plan](../results/real_run3/PLAN.md) published before it
+started. The plan named two comparisons with Flock, corrected together by Holm's method. The machine
+collected and analyzed everything by itself, once.
+
+| detector | false alarms | detected | exact pods (95% interval) | exact fault |
+|---|---|---|---|---|
+| **Rashomon** (pair loci, consolidation) | 1 of 50 | 99.6% | **95.7%** (92–98) | **92.7%** |
+| Rashomon, version of the second run | 1 of 50 | 99.6% | 95.3% | 89.3% |
+| Rashomon without consolidation | 1 of 50 | 99.6% | 89.7% (85–93) | 70.9% |
+| Rashomon without pair loci or consolidation | 1 of 50 | 99.6% | 82.9% (78–87) | 62.8% |
+| Flock (same evidence graph) | 1 of 50 | 98.3% | 85.9% (81–90) | 77.4% |
+| Peer outlier detection | 4 of 50 | 76.5% | 38.9% (33–45) | – |
+| Server-side metrics | 1 of 50 | 85.0% | 36.3% (30–43) | – |
+| Deepview (same evidence graph) | 1 of 50 | 43.6% | 25.2% (20–31) | 14.5% |
+| Panorama-style voting | 0 of 50 | 20.9% | 15.4% (11–21) | – |
+| Kubernetes probes and restarts | 0 of 50 | 9.4% | 9.4% (6–14) | – |
+| Envoy outlier detection | 0 of 50 | 6.8% | 5.6% (3–9) | – |
+
+![Real cluster, third run](figures/real.png)
+
+- **Rashomon beats Flock on both planned measures.** Exact pods: right alone in 24 windows against 1, adjusted
+  p = 1.6 × 10⁻⁶. Exact fault: 37 against 1, adjusted p = 5.7 × 10⁻¹⁰. No setting of Flock gets above
+  85.9%, even chosen in hindsight.
+- **The lead comes from faults that hit many pods.** Host CPU 16 against 9 of 18, node packet loss 18 against 12,
+  two faults 18 against 12. This is what consolidation (§3 step 8) is for: without it Rashomon gets
+  89.7%. On the other ten fault types the two are close (5 windows against 1, p = 0.22).
+- **The later fixes are not shown to help with the pods:** 95.7% against 95.3%, 4 windows against 3, p = 1. For the
+  exact fault the evidence is weak: 92.7% against 89.3%, p = 0.039, not corrected for the two tests.
+- **False alarms:** 1 of 50, within the planned limit of 2. The 95% upper bound is 10.5%.
+
+**An unplanned finding.** That false alarm, and 6 of the 10 misses, name a cart pod nobody had touched. The logs show
+it really was frozen: in at least 12 of the 347 windows one cart pod briefly took 0.1–1 s to answer 16–60 calls, with no
+injected fault that explains it. No pod of the other six back-end services did so. All of them count as errors in the table, as planned. Not held against either method,
+the scores are 98.3% and 89.7%.
+
+The two runs disagree about the size of the lead (4 points, then 10). The version of the second run was new to the windows of both; over
+their 429 faults it gets 93.7% against Flock's 86.9%. Every miss is in
+[results/real_run3](../results/real_run3/README.md).
 
 ## 6. Deploying it
 
@@ -1010,7 +1053,7 @@ separable from a bad replica and from a bad client.
 
 **Limits of the evidence**
 
-11. The large-sample results come from a simulator I wrote. The real-cluster study (§5.14) uses a
+11. The large-sample results come from a simulator I wrote. The real-cluster study (§5.14, §5.18) uses a
     real mesh, a real application and faults injected with real mechanisms, but it is one small
     cluster on one machine with synthetic load. The one real outage replayed (§5.16) was large and is
     a single case. The method is **not** validated on production incidents in a service mesh;
@@ -1112,6 +1155,8 @@ bash testbed/setup.sh
 python testbed/run.py --out /data/real --calib 20 --healthy 30 --healthy-test 90 --per-family 15 --train-per-family 1 --seed 12
 python testbed/analyze.py --data /data/real --out results/real
 python testbed/report.py --records results/real/eval_records.jsonl
+# the third run, all of the above without a connection (docs/RUNNING_ON_EC2.md)
+bash testbed/unattended.sh run3 run2-frozen --calib 20 --healthy 30 --healthy-test 50 --per-family 18 --train-per-family 1 --seed 13
 ```
 
 The simulator runs give identical numbers when repeated. The tables in §5.2–§5.13 are from the version at

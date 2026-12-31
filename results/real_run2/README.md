@@ -23,6 +23,8 @@ windows. In 4 fault windows the injected fault had no measurable effect on any c
   deaths and the mesh logged retry counts, which the fixed analysis needs. All three were in the published
   collection code. Leaving the CPU-limit faults out gives 91.7% (165 of 180), so they do not drive the result.
 
+A [third run](../real_run3/README.md) with more faults later showed the advantage over Flock.
+
 ## Not in the plan
 
 - **The old version on the same windows** gets 75.9% ([old_version_report.md](old_version_report.md)), close

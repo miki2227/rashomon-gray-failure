@@ -1,0 +1,111 @@
+{
+ "n_fault": 234,
+ "n_measurable": 232,
+ "n_healthy": 50,
+ "detectors": {
+  "rashomon_shared": {
+   "false_alarms": 1,
+   "detected": 233,
+   "exact": 224,
+   "exact_measurable": 222,
+   "exact_locus": 217
+  },
+  "rashomon": {
+   "false_alarms": 1,
+   "detected": 233,
+   "exact": 210,
+   "exact_measurable": 208,
+   "exact_locus": 166
+  },
+  "rashomon_nopairs": {
+   "false_alarms": 1,
+   "detected": 233,
+   "exact": 194,
+   "exact_measurable": 192,
+   "exact_locus": 147
+  },
+  "flock": {
+   "false_alarms": 1,
+   "detected": 230,
+   "exact": 201,
+   "exact_measurable": 199,
+   "exact_locus": 181
+  },
+  "deepview": {
+   "false_alarms": 1,
+   "detected": 102,
+   "exact": 59,
+   "exact_measurable": 59,
+   "exact_locus": 34
+  },
+  "vote007": {
+   "false_alarms": 2,
+   "detected": 178,
+   "exact": 16,
+   "exact_measurable": 16,
+   "exact_locus": 1
+  },
+  "peer_outlier": {
+   "false_alarms": 4,
+   "detected": 179,
+   "exact": 91,
+   "exact_measurable": 89,
+   "exact_locus": null
+  },
+  "server_metrics": {
+   "false_alarms": 1,
+   "detected": 199,
+   "exact": 85,
+   "exact_measurable": 85,
+   "exact_locus": null
+  },
+  "panorama": {
+   "false_alarms": 0,
+   "detected": 49,
+   "exact": 36,
+   "exact_measurable": 36,
+   "exact_locus": null
+  },
+  "k8s_probe": {
+   "false_alarms": 0,
+   "detected": 22,
+   "exact": 22,
+   "exact_measurable": 22,
+   "exact_locus": null
+  },
+  "envoy_outlier": {
+   "false_alarms": 0,
+   "detected": 16,
+   "exact": 13,
+   "exact_measurable": 13,
+   "exact_locus": null
+  }
+ },
+ "mcnemar_locus": {
+  "rashomon_only": 37,
+  "flock_only": 1,
+  "p": 2.837623469531536e-10,
+  "p_holm": 5.675246939063072e-10
+ },
+ "older_inst_exact": {
+  "new": 224,
+  "old": 223,
+  "new_only": 4,
+  "old_only": 3,
+  "p": 1.0
+ },
+ "older_locus_exact": {
+  "new": 217,
+  "old": 209,
+  "new_only": 10,
+  "old_only": 2,
+  "p": 0.03857421875
+ },
+ "older_false_alarms": 1,
+ "mcnemar": {
+  "rashomon_only": 24,
+  "flock_only": 1,
+  "p": 1.5497207641601562e-06,
+  "p_holm": 1.5497207641601562e-06
+ }
+}
