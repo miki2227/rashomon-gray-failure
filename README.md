@@ -43,8 +43,8 @@ before any test window was analyzed.
   Redis calls that no log shows, requests the caller had already abandoned, container deaths missing from
   the evidence. The old version scores 75.9% on the new windows, so the gain comes from the fixes.
 - **The current code is one fix newer than the tested version** (tag `run2-frozen`). The run exposed a flaw in the
-  search. The fix gives 93.3% on the same windows, which is optimistic for that reason, and leaves the simulator
-  results and false alarms unchanged ([§5.15](docs/SOLUTION.md#515-a-flaw-found-in-the-second-run-weak-faults-hiding-strong-ones)).
+  search. The fix gives 93.3% on the same windows, which is optimistic for that reason. It moves the simulator
+  results by at most 0.1 points and adds one false alarm in 20,160 healthy windows ([§5.15](docs/SOLUTION.md#515-a-flaw-found-in-the-second-run-weak-faults-hiding-strong-ones)).
 - [The outcome against the plan](results/real_run2/README.md) and
   [SOLUTION.md §5.14](docs/SOLUTION.md#514-a-real-cluster) have the details, including every miss.
 
