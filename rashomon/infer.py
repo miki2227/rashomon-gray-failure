@@ -10,7 +10,9 @@ Algorithm (per evaluation window)
    candidates, refit the convex likelihood exactly with each added, and accept
    the one with the largest likelihood-ratio (deviance) improvement if it
    exceeds the Bonferroni-calibrated boundary threshold c(alpha / C) and its
-   estimated intensity q >= q_min.
+   estimated intensity q >= q_min.  A weaker class is accepted only if it covers
+   a group that the residual test (step 4) reports as anomalous.  If every
+   candidate on the shortlist is rejected, the search continues down the list.
 2. Pruning.  After each acceptance, drop any active class whose drop-one
    likelihood-ratio falls below the threshold (it became redundant).
 3. Alternatives.  For every finding, swap it with each overlapping class and
@@ -113,6 +115,7 @@ class Finding:
     dispersion: float = 1.0  # cluster-robust dispersion used for this finding
     components: list = field(default_factory=list)  # shared-resource finding: [(member locus, intensity)]
     split: list = field(default_factory=list)  # independent faults that explain a shared finding equally well
+    weak: bool = False  # intensity below q_min: named only because it explains an otherwise unexplained anomaly
 
     @property
     def primary(self) -> str:
@@ -167,6 +170,8 @@ class Diagnosis:
                     f"      confidence {f.self_weight / tot:.0%}; plausible alternatives: "
                     + "; ".join(f"{m[0]} ({w / tot:.0%})" for m, w in alts)
                 )
+            if f.weak:
+                lines.append("      weak: below the minimum intensity, named because it explains a significant anomaly")
             if f.components:
                 lines.append("      most affected: " + ", ".join(f"{m} (q={q:.3f})" for m, q in f.components[:6]))
             if f.split:
@@ -202,6 +207,7 @@ class Rashomon:
         min_bins: int = 8,
         history: dict | None = None,
         hac_lag: int = 0,
+        name_weak: bool = True,
     ):
         self.alpha = alpha
         self.q_min = q_min
@@ -217,6 +223,9 @@ class Rashomon:
         self.history = history  # locus -> (phi, nu) null dispersion learned on healthy history (tier 2)
         # Newey-West (Bartlett) lags across adjacent time bins: covers bursts that straddle a bin edge
         self.hac_lag = int(hac_lag)
+        # A locus with intensity below q_min may be named only if it explains an anomaly that the residual test
+        # would otherwise report as unexplained.  It names an alarm the window raises anyway; it never adds one.
+        self.name_weak = name_weak
 
     # ------------------------------------------------------------------ fitting
     def _setup(self, design: Design):
@@ -391,17 +400,19 @@ class Rashomon:
             score = score / sd
             if active:
                 score[active] = 0.0
-            order = np.argsort(-score)[: self.top_m]
-            order = [c for c in order if score[c] > 0.2 * thr]
+            order = [c for c in np.argsort(-score) if score[c] > 0.2 * thr]
             if not order:
                 break
+            fired = self._fired(s)[0] if self.name_weak else ()
             # significance uses the dispersion-scaled statistic; the CHOICE among significant
             # candidates is by likelihood (dispersion noise must not rank near-equivalent explanations)
             best = None
-            for c in order:
+            for i, c in enumerate(order):
+                if i >= self.top_m and (best is not None or not self.name_weak):
+                    break  # look past the shortlist only while everything on it was rejected
                 th, Lnew = fit_set(active + [c])
                 q = 1.0 - np.exp(-th[c])
-                if q < self.q_min:
+                if q < self.q_min and not self._touches(c, fired):
                     continue
                 raw = 2.0 * (L - Lnew)
                 _z, ratio, _ph, _nu = self._test(raw, c, th, level)
@@ -416,14 +427,19 @@ class Rashomon:
             active, theta_map, L = self._prune(active, theta_map, L, level, fit_set)
             s = self._global_s(sorted(theta_map), [theta_map[a] for a in sorted(theta_map)])
 
-        # final cleanup: enforce q_min after joint refit
+        # final cleanup: enforce q_min after joint refit (a weaker fault stays only if it explains an anomaly)
         changed = True
         while changed and active:
             changed = False
             for a in list(active):
                 if 1.0 - np.exp(-theta_map[a]) < self.q_min:
-                    active.remove(a)
-                    theta_map, L = fit_set(active) if active else ({}, 0.0)
+                    rest = [x for x in active if x != a]
+                    th, Lr = fit_set(rest) if rest else ({}, 0.0)
+                    if self.name_weak:
+                        k_ = sorted(th)
+                        if self._touches(a, self._fired(self._global_s(k_, [th[x] for x in k_]))[0]):
+                            continue  # without it, its evidence would be an unexplained anomaly
+                    active, theta_map, L = rest, th, Lr
                     changed = True
                     break
         active = sorted(active)
@@ -450,7 +466,8 @@ class Rashomon:
                 bad=float((w * d.k[rows]).sum()),
                 dispersion=float(ph_a),
             )
-            f.alternatives = self._alternatives(a, active, L, fit_set, ph_a)
+            f.weak = f.intensity < self.q_min
+            f.alternatives = self._alternatives(a, active, L, fit_set, ph_a, 0.0 if f.weak else self.q_min)
             findings.append(f)
         findings.sort(key=lambda f: -f.deviance)
 
@@ -501,7 +518,7 @@ class Rashomon:
         nu = np.where(ok & (ph > self.dispersion), Tn - 1, 0)
         return np.maximum(self.dispersion, ph), nu
 
-    def _alternatives(self, a, active, L, fit_set, disp=None):
+    def _alternatives(self, a, active, L, fit_set, disp=None, q_min=0.0):
         d = self.d
         col = self.R[:, a].toarray().ravel()
         # overlap weight with every other class: sum_g n_g * w_ga * w_gc
@@ -514,7 +531,7 @@ class Rashomon:
         rest = [x for x in active if x != a]
         for c in cand:
             th, Lsw = fit_set(rest + [c])
-            if 1.0 - np.exp(-th[c]) < self.q_min:
+            if 1.0 - np.exp(-th[c]) < q_min:
                 continue
             delta = 2.0 * (Lsw - L) / (disp if disp is not None else self.dispersion)
             if delta <= lim:
@@ -524,12 +541,16 @@ class Rashomon:
                 out.append((members, float(np.exp(-0.5 * max(delta, -100.0)))))
         return out
 
-    def _residuals(self, s):
+    def _touches(self, c, groups) -> bool:
+        return len(groups) > 0 and bool(np.isin(self.rows_of[c], groups).any())
+
+    def _fired(self, s):
+        """Groups with a significant excess at hazard vector s (Bonferroni over groups), and their deviances."""
         d = self.d
         p = -np.expm1(-s)
         excess = d.k > d.n * p
         if not excess.any():
-            return []
+            return np.zeros(0, dtype=int), np.zeros(len(d.n))
         ph, nu = self._group_disp()
         dev = group_deviance(d.n, d.k, p) / ph
         G = len(d.n)
@@ -537,7 +558,12 @@ class Rashomon:
         crit = np.full(G, boundary_threshold(level))
         for v in np.unique(nu[nu > 0]):
             crit[nu == v] = self._crit(int(v), level)
-        idx = np.where(excess & (dev > crit))[0]
+        return np.where(excess & (dev > crit))[0], dev
+
+    def _residuals(self, s):
+        d = self.d
+        p = -np.expm1(-s)
+        idx, dev = self._fired(s)
         out = []
         for g in idx[np.argsort(-dev[idx])]:
             cols = self.d.A.indices[self.d.A.indptr[g]: self.d.A.indptr[g + 1]]

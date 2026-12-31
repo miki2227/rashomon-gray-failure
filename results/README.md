@@ -7,6 +7,7 @@ tracked (about 1 GB); each can be regenerated from its seed with the commands in
 |---|---|---|
 | `real_run1/` | Real cluster (Kubernetes, Istio, Online Boutique), first run: 156 fault and 30 healthy test windows. `report.md` is the one-shot test; `after_fixes_development.txt` rescoring after fixes made on these windows | 5.14 |
 | `real_run2/` | Real cluster, second run with a new seed: 195 fault and 90 healthy test windows. `PLAN.md` was published before the analysis; `README.md` gives the outcome against it; `old_version_report.md` is the first run's code on the same windows | 5.14 |
+| `weak_faults/` | Both real runs, both simulator benchmarks and the healthy week rescored after the search fix that followed the second run (development numbers for the real runs) | 5.15 |
 | `confirm_v4/` | Main benchmark on confirmation seeds: 1,700 fault and 300 healthy test windows | 5.2, 5.3, 5.5 |
 | `stress_v4/` | Same families under heavy garbage-collection bursts | 5.4 |
 | `dev/` | Development seeds | 5.2 |

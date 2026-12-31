@@ -409,3 +409,45 @@ def test_reach_absorbs_side_effects_of_a_convicted_nic_but_not_real_faults():
         assert run(0.06, 0.0, seed) == {"nic:a"}  # slow through the lossy NIC
         assert run(0.06, 0.10, seed) == {"nic:a", "x.srv"}  # errors the NIC cannot cause
         assert run(0.40, 0.0, seed) == {"nic:a", "x.srv"}  # far slower than the NIC could make it
+
+
+def _nic_and_client(rng, nic_q, client_q, hosts=3, per=8, T=30, n_bin=60, beta=1e-5):
+    """Clients on every host call servers on every host.  A wire test crosses both hosts' NICs; `cli` tests see
+    one client only and are far fewer, so every NIC, host and service locus outranks a client on the screen."""
+    pods = [f"p{h}-{i}" for h in range(hosts) for i in range(per)]
+    extra = [f"{x}{h}" for x in ("nic", "rack", "zone") for h in range(hosts)]
+    ev = Evidence([f"{p}.cli" for p in pods] + extra + ["wire", "mesh", "dns"], n_bins=T)
+    host = lambda p: int(p[1:].split("-")[0])  # noqa: E731
+
+    def add(cover, per_bin, q):
+        kb = rng.binomial(per_bin, 1 - (1 - beta) * (1 - q), size=T).astype(float)
+        ev.add(cover, float(per_bin * T), kb.sum(), beta, nb=np.full(T, float(per_bin)), kb=kb)
+
+    for a in pods:
+        for h in range(hosts):
+            hs = {host(a), h}
+            cover = [f"nic{x}" for x in hs] + [f"rack{x}" for x in hs] + [f"zone{x}" for x in hs]
+            add(cover[: len(hs)], n_bin, nic_q if 0 in hs else 0.0)
+            add(cover + ["wire"], n_bin, nic_q if 0 in hs else 0.0)
+            add(cover + ["wire", "mesh"], n_bin, nic_q if 0 in hs else 0.0)
+            add(cover + ["wire", "mesh", "dns"], n_bin, nic_q if 0 in hs else 0.0)
+        add([f"{a}.cli"], 1, client_q if a == "p1-0" else 0.0)
+    return ev.build()
+
+
+def test_weak_shared_fault_does_not_hide_a_strong_one():
+    rng = np.random.default_rng(3)
+    d = _nic_and_client(rng, nic_q=0.007, client_q=0.6)
+    old = Rashomon(alpha=0.01, name_weak=False).diagnose(d)
+    new = Rashomon(alpha=0.01).diagnose(d)
+    assert old.unexplained and new.flagged() == {"nic0", "p1-0.cli"}  # nothing left unexplained, both named
+    assert not new.unexplained
+    assert {f.primary: f.weak for f in new.findings} == {"nic0": True, "p1-0.cli": False}
+
+
+def test_naming_weak_faults_adds_no_alarms():
+    rng = np.random.default_rng(4)
+    alarms = lambda d, **kw: (lambda g: bool(g.findings or g.unexplained))(Rashomon(alpha=0.2, **kw).diagnose(d))  # noqa: E731
+    for q in [0.0] * 40 + [0.0003, 0.001, 0.003] * 5:
+        d = _nic_and_client(rng, nic_q=q, client_q=0.0, per=3, n_bin=30)
+        assert alarms(d) == alarms(d, name_weak=False)

@@ -274,11 +274,14 @@ Per evaluation window (default 30 s, one-second bins):
 0. **Classes.** Merge loci with identical columns into structural classes (Theorem 2). Report
    blind loci (zero columns) separately; nothing can be said about them.
 1. **Screen.** One sparse mat-vec gives every class's Rao score at the current model. Each score
-   is divided by a one-step robust dispersion, and the top `m = 8` candidates are kept.
+   is divided by a one-step robust dispersion, and the top `m = 8` candidates are kept. If all of
+   them are rejected in step 2, the search continues down the list.
 2. **Refit exactly.** For each candidate, refit the convex likelihood with it added (projected
    Newton on the few active columns, warm-started). Its significance is `LR/φ̂_c` against the
    Bonferroni boundary critical value at `α/C`. Use `F(1, T'−1)` when `φ̂_c > 1` (dispersion
-   estimated), else `χ²`. A candidate must also have intensity `q ≥ q_min = 0.01`.
+   estimated), else `χ²`. A candidate must also have intensity `q ≥ q_min = 0.01`. A weaker one is
+   accepted only if it covers a group that the residual test (step 6) finds anomalous: it then names
+   an alarm the window raises anyway, and is marked as weak (§5.15).
 3. **Choose by likelihood.** Among the *significant* candidates, accept the one with the largest
    likelihood gain. Dispersion decides significance, never ranking; otherwise noise in `φ̂`
    ranks near-equivalent explanations. Example: `X.srv` vs `X.proc`, which differ only by three
@@ -835,6 +838,44 @@ Exact pods out of 15:
 explain, with no component named. The 16 misses, and what differed between the runs, are in
 [results/real_run2](../results/real_run2/README.md).
 
+### 5.15 A flaw found in the second run: weak faults hiding strong ones
+
+In window 277 of the second run, one node lost 1.2% of its packets while one client failed 6% of its calls.
+The alarm fired and nothing was named, although the client's likelihood ratio was 950. The best-scoring
+candidate was the right network card, at intensity 0.9%, just under `q_min = 1%`, so it was rejected. The next
+seven on the shortlist were rejected for the same reason: they overlap the card. The client was ninth.
+
+Skipping weak candidates is not enough. In window 204, with the same packet loss alone, it would convict an
+innocent pod pair that happens to sit above 1%. The search now does two things (§3, steps 1 and 2):
+
+- If the whole shortlist is rejected, it continues down the list.
+- A locus below `q_min` may be named if it covers a group the residual test already finds anomalous. The
+  window raises an alarm either way; the change is that the alarm gets a name.
+
+The second rule cannot add an alarm. The first can, because more candidates are tested, though all at the same
+Bonferroni level: it added one in 20,160 healthy windows.
+
+| | before | after |
+|---|---|---|
+| Second real run, exact pods (195 faults) | 91.8% | 93.3% |
+| First real run, exact pods (156 faults) | 90.4% | 92.3% |
+| Real healthy test windows with an alarm | 0 of 120 | 0 of 120 |
+| Simulator, exact instances / false alarms | 98.8% / 1.7% | 98.8% / 1.7% |
+| Simulator with heavy bursts | 84.4% / 1.7% | 84.4% / 1.7% |
+| Simulated healthy week, false alarms at α = 10⁻³ | 23 of 20,160 | 23 of 20,160 |
+| Simulated healthy week, false alarms at α = 10⁻² | 241 of 20,160 | 242 of 20,160 |
+
+No real fault window whose pods were right became wrong. **The two real-cluster gains are optimistic**,
+because the flaw was found in these windows; the tested result remains the 91.8% of §5.14. There are two
+costs. In three windows the pods stay right but the exact fault, right before, now has an extra or a
+different name. And in window 135, a CPU hog too mild to identify, the alarm used to name nothing and now
+names two pods on the affected host instead of the host.
+
+The tables in §5.2–§5.13 come from the version before this change (tag `run2-frozen`). With it, Rashomon
+without consolidation moves from 98.9% to 98.8% on the main benchmark. An ablation that ignores
+burstiness gets worse (34.1% to 17.2%), because its longer search finds more false candidates.
+[`results/weak_faults/`](../results/weak_faults) has the full tables.
+
 ## 6. Deploying it
 
 The library is independent of the simulator: build an `Evidence` from any telemetry, call
@@ -1005,6 +1046,12 @@ python experiments/run_eval.py --per-family 100 --healthy 300 --train-per-family
 python experiments/evaluate.py --records results/confirm_v4/eval_records.jsonl --out results/confirm_v4
 python experiments/alpha_curve.py --records results/confirm_v4/eval_records.jsonl
 
+# false alarms in a simulated healthy week (§5.12)
+python experiments/run_eval.py --per-family 0 --healthy 10080 --train-per-family 0 \
+    --seed-offset 60000000 --out results/healthy_week/eval_records.jsonl
+python experiments/healthy_fpr.py --records results/healthy_week/eval_records.jsonl
+python experiments/alpha_curve.py --records results/healthy_week/eval_records.jsonl
+
 # studies: each script's docstring has its exact command
 python experiments/exp_shared.py; python experiments/exp_oov.py; python experiments/healthy_fpr.py
 python experiments/exp_limits.py; python experiments/exp_planning.py --budget 60; python experiments/exp_scale.py
@@ -1017,7 +1064,8 @@ python testbed/analyze.py --data /data/real --out results/real
 python testbed/report.py --records results/real/eval_records.jsonl
 ```
 
-The simulator runs give identical numbers when repeated. A real cluster does not: the seed fixes which
+The simulator runs give identical numbers when repeated. The tables in §5.2–§5.13 are from the version at
+tag `run2-frozen`; §5.15 lists what the later change moves. A real cluster does not: the seed fixes which
 faults are injected and in what order, not the traffic. Machine setup:
 [RUNNING_ON_EC2.md](RUNNING_ON_EC2.md). What each results directory holds:
 [results/README.md](../results/README.md).
