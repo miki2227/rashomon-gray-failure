@@ -42,9 +42,11 @@ before any test window was analyzed.
 - **An earlier run scored only 76.9%.** The errors came from how logs were turned into tests: DNS lookups and
   Redis calls that no log shows, requests the caller had already abandoned, container deaths missing from
   the evidence. The old version scores 75.9% on the new windows, so the gain comes from the fixes.
-- **The current code is one fix newer than the tested version** (tag `run2-frozen`). The run exposed a flaw in the
-  search. The fix gives 93.3% on the same windows, which is optimistic for that reason. It moves the simulator
-  results by at most 0.1 points and adds one false alarm in 20,160 healthy windows ([§5.15](docs/SOLUTION.md#515-a-flaw-found-in-the-second-run-weak-faults-hiding-strong-ones)).
+- **The current code is newer than the tested version** (tag `run2-frozen`). The misses of both runs led to more fixes
+  ([§5.15](docs/SOLUTION.md#515-a-flaw-found-in-the-second-run-weak-faults-hiding-strong-ones),
+  [§5.17](docs/SOLUTION.md#517-quiet-routes-double-counting-and-abandoned-calls)). On the same windows it now
+  scores 95.9%, and 94.2% on the first run. Those numbers are optimistic, because the fixes were made on these
+  windows. False alarms did not rise on the real cluster, and rose by 1 in 20,160 simulated healthy windows.
 - [The outcome against the plan](results/real_run2/README.md) and
   [SOLUTION.md §5.14](docs/SOLUTION.md#514-a-real-cluster) have the details, including every miss.
 
@@ -83,8 +85,9 @@ negative results. It is not a new principle.
 
 ## Limits
 
-- It has not been validated on production incidents. The cluster study is one small cluster with
-  injected faults and synthetic load.
+- It has been tried on one real outage, a [replay of the July 2025 Cloudflare DNS incident](results/atlas/README.md):
+  it named the failing path, and so did a simple threshold. It has not been validated on production incidents
+  inside a service mesh. The cluster study is one small cluster with injected faults and synthetic load.
 - Some faults cannot be told apart by any method on the same evidence: for example, a client lying
   about one server and a broken link between the two. The report lists the alternatives.
 - Components with a few dozen calls per window cannot be judged, and wrong answers returned with

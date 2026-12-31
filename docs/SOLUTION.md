@@ -275,7 +275,8 @@ Per evaluation window (default 30 s, one-second bins):
    blind loci (zero columns) separately; nothing can be said about them.
 1. **Screen.** One sparse mat-vec gives every class's Rao score at the current model. Each score
    is divided by a one-step robust dispersion, and the top `m = 8` candidates are kept. If all of
-   them are rejected in step 2, the search continues down the list.
+   them are rejected in step 2, the search continues down the list. A class also gets a place on it if
+   it covers an anomalous group whose failures recur in separate bins, whatever its score (§5.17).
 2. **Refit exactly.** For each candidate, refit the convex likelihood with it added (projected
    Newton on the few active columns, warm-started). Its significance is `LR/φ̂_c` against the
    Bonferroni boundary critical value at `α/C`. Use `F(1, T'−1)` when `φ̂_c > 1` (dispersion
@@ -876,6 +877,54 @@ without consolidation moves from 98.9% to 98.8% on the main benchmark. An ablati
 burstiness gets worse (34.1% to 17.2%), because its longer search finds more false candidates.
 [`results/weak_faults/`](../results/weak_faults) has the full tables.
 
+### 5.16 One real outage, replayed
+
+On 14 July 2025 Cloudflare's resolver 1.1.1.1 was unreachable for about an hour. RIPE Atlas probes were querying
+it, and Quad9, once an hour. With the method fixed before the incident observations were fetched
+([plan](../results/atlas/PLAN.md)), each query got two possible causes: its probe or the path to its resolver.
+
+In the outage hour 106 of 230 probes timed out on Cloudflare and 21 on Quad9. Rashomon named the Cloudflare path,
+blamed no probe, and raised nothing in the 48 hours around it. A majority vote missed the outage (46%). A
+threshold at the highest rate seen in calibration caught it and raised one other alarm, on Quad9.
+
+This is one large, documented outage that a simple threshold also finds. It tests separating a failing path
+from failing observers on public data. It does not test burst handling, detection delay or naming an internal
+cause. Details: [`results/atlas/`](../results/atlas/README.md).
+
+### 5.17 Quiet routes, double counting and abandoned calls
+
+The remaining misses of both real runs showed three more errors. Each was first written as a failing test.
+
+1. **Quiet routes.** A route that carries one call a second and fails in two or more separate seconds raised an
+   alarm with nothing named. With a tiny healthy failure rate its robust score is about the number of bad
+   seconds, however unlikely those failures are, so it never reached the shortlist. It now gets a place. It
+   must still pass the same likelihood test, and failures in adjacent seconds count as one burst.
+2. **One failure counted twice.** Checkout drops the trace context on some calls. When such a call failed, the
+   caller was blamed, and so was its own endpoint for returning an error. The failed call is now
+   matched to its parent by time, only when exactly one request on the pod can contain it.
+3. **Abandoned calls.** When the calling program hangs up first, the network path is no longer blamed.
+
+Old and new version on the same windows:
+
+| | before | after |
+|---|---|---|
+| Second real run, exact pods / exact fault (195 faults) | 93.3% / 86.2% | 95.9% / 92.8% |
+| First real run, exact pods / exact fault (156 faults) | 92.3% / 88.5% | 94.2% / 91.0% |
+| Flock on the same evidence, exact pods, second / first run | 88.2% / 84.0% | 88.7% / 84.0% |
+| Real healthy test windows with an alarm | 0 of 120 | 0 of 120 |
+| Simulator, both benchmarks (4,940 windows) | | no diagnosis changed |
+| Simulated healthy week, false alarms at α = 10⁻³ / 10⁻² | 23 / 242 of 20,160 | 23 / 242 of 20,160 |
+
+No real window got worse, in pods or in exact fault. **These gains are optimistic**: the errors were found in these
+windows. The tested result is still the 91.8% of §5.14, and whether the lead over Flock holds on new data
+needs a new run. The new rules change no diagnosis of the full method on the simulator, so it shows only
+that they do no harm.
+
+**What is left.** Of the 17 misses in 351 faults, 8 left no measurable trace: 6 CPU limits set above what
+the pod used, and 2 paths with no failed call in the logs. 3 were CPU faults on a host or a cart pod that were
+mild or spread to its neighbour. The other 6 are failure rates of 3–8% on quiet routes and endpoints.
+[`results/quiet_routes/`](../results/quiet_routes) has every changed window.
+
 ## 6. Deploying it
 
 The library is independent of the simulator: build an `Evidence` from any telemetry, call
@@ -963,7 +1012,8 @@ separable from a bad replica and from a bad client.
 
 11. The large-sample results come from a simulator I wrote. The real-cluster study (§5.14) uses a
     real mesh, a real application and faults injected with real mechanisms, but it is one small
-    cluster on one machine with synthetic load. It is **not** validated on production incidents;
+    cluster on one machine with synthetic load. The one real outage replayed (§5.16) was large and is
+    a single case. The method is **not** validated on production incidents in a service mesh;
     Kaleidoscope and Instana are.
 
 ## 8. Related work
@@ -1065,7 +1115,7 @@ python testbed/report.py --records results/real/eval_records.jsonl
 ```
 
 The simulator runs give identical numbers when repeated. The tables in §5.2–§5.13 are from the version at
-tag `run2-frozen`; §5.15 lists what the later change moves. A real cluster does not: the seed fixes which
+tag `run2-frozen`; §5.15 and §5.17 list what the later changes move. A real cluster does not: the seed fixes which
 faults are injected and in what order, not the traffic. Machine setup:
 [RUNNING_ON_EC2.md](RUNNING_ON_EC2.md). What each results directory holds:
 [results/README.md](../results/README.md).

@@ -1,0 +1,25 @@
+real2 328 {('inst_exact', 'same'): 203, ('locus_exact', 'same'): 194, ('locus_exact', 'better'): 14, ('inst_exact', 'better'): 5} healthy alarms old/new [0, 0]
+   ('client_fault', 24) train ['checkoutservice-1.cli'] ['checkoutservice-1.cli', 'checkoutservice-1.ep:PlaceOrder', 'checkoutservice-1.srv'] ['checkoutservice-1.cli'] pods True True fault False True alarm True True
+   ('client_fault', 42) test ['checkoutservice-0.cli'] ['checkoutservice-0.cli', 'checkoutservice-0.ep:PlaceOrder', 'checkoutservice-0.srv'] ['checkoutservice-0.cli'] pods True True fault False True alarm True True
+   ('pair_fault', 23) test ['pair:checkoutservice-1->emailservice-1'] [] ['pair:checkoutservice-1->emailservice-1'] pods False True fault False True alarm True True
+   ('client_fault', 47) test ['checkoutservice-1.cli'] ['checkoutservice-1.cli', 'checkoutservice-1.ep:PlaceOrder', 'checkoutservice-1.srv'] ['checkoutservice-1.cli'] pods True True fault False True alarm True True
+   ('client_fault', 26) test ['checkoutservice-1.cli'] ['checkoutservice-1.cli', 'checkoutservice-1.ep:PlaceOrder', 'checkoutservice-1.srv'] ['checkoutservice-1.cli'] pods True True fault False True alarm True True
+   ('client_fault', 52) test ['checkoutservice-0.cli'] ['checkoutservice-0.cli', 'checkoutservice-0.ep:PlaceOrder', 'checkoutservice-0.srv'] ['checkoutservice-0.cli'] pods True True fault False True alarm True True
+   ('client_fault', 98) test ['checkoutservice-1.cli'] ['checkoutservice-1.cli', 'checkoutservice-1.ep:PlaceOrder', 'checkoutservice-1.srv'] ['checkoutservice-1.cli'] pods True True fault False True alarm True True
+   ('client_fault', 136) test ['checkoutservice-0.cli'] ['checkoutservice-0.cli', 'checkoutservice-0.ep:PlaceOrder', 'checkoutservice-0.srv'] ['checkoutservice-0.cli'] pods True True fault False True alarm True True
+   ('client_fault', 172) test ['checkoutservice-0.cli'] ['checkoutservice-0.cli', 'checkoutservice-0.ep:PlaceOrder', 'checkoutservice-0.srv'] ['checkoutservice-0.cli'] pods True True fault False True alarm True True
+   ('pair_fault', 190) test ['pair:frontend-2->checkoutservice-0'] [] ['pair:frontend-2->checkoutservice-0'] pods False True fault False True alarm True True
+   ('crash', 282) test ['emailservice-1.proc'] ['emailservice-1.proc', 'svc:emailservice.ep:SendOrderConfirmation'] ['emailservice-1.proc'] pods False True fault False True alarm True True
+   ('crash', 283) test ['frontend-0.proc'] ['frontend-0.proc', 'pair:frontend-0->recommendationservice-1'] ['frontend-0.proc'] pods False True fault False True alarm True True
+   ('multi_2', 277) test ['checkoutservice-0.cli', 'nic:node-a'] ['checkoutservice-0.cli', 'checkoutservice-0.ep:PlaceOrder', 'checkoutservice-0.srv', 'nic:node-a'] ['checkoutservice-0.cli', 'nic:node-a'] pods True True fault False True alarm True True
+   ('multi_2', 306) test ['recommendationservice-1.srv', 'adservice-1.ep:GetAds'] ['adservice-1.ep:GetAds', 'adservice-1.srv'] ['adservice-1.ep:GetAds', 'adservice-1.srv', 'recommendationservice-1.ep:ListRecommendations', 'recommendationservice-1.srv'] pods False True fault False True alarm True True
+real 229 {('inst_exact', 'same'): 166, ('locus_exact', 'same'): 165, ('inst_exact', 'better'): 3, ('locus_exact', 'better'): 4} healthy alarms old/new [0, 0]
+   ('multi_2', 136) test ['nic:node-b', 'checkoutservice-1.srv'] ['nic:node-b'] ['checkoutservice-1.ep:PlaceOrder', 'checkoutservice-1.srv', 'nic:node-b'] pods False True fault False True alarm True True
+   ('multi_2', 162) test ['checkoutservice-1.cli', 'recommendationservice-0.srv'] ['checkoutservice-1.cli', 'checkoutservice-1.ep:PlaceOrder', 'checkoutservice-1.srv', 'recommendationservice-0.proc'] ['checkoutservice-1.cli', 'recommendationservice-0.proc'] pods True True fault False False alarm True True
+   ('ep_5xx', 187) test ['cartservice-0.ep:EmptyCart'] [] ['cartservice-0.ep:EmptyCart'] pods False True fault False True alarm True True
+   ('pair_fault', 184) test ['pair:frontend-2->checkoutservice-0'] [] ['pair:frontend-2->checkoutservice-0'] pods False True fault False True alarm True True
+   ('client_fault', 210) test ['checkoutservice-1.cli'] ['checkoutservice-1.cli', 'checkoutservice-1.ep:PlaceOrder', 'checkoutservice-1.srv'] ['checkoutservice-1.cli'] pods True True fault False True alarm True True
+confirm 2470 {('inst_exact', 'same'): 1870, ('locus_exact', 'same'): 1870} healthy alarms old/new [7, 7]
+   changed outputs 0
+stress 2470 {('inst_exact', 'same'): 1870, ('locus_exact', 'same'): 1870} healthy alarms old/new [9, 9]
+   changed outputs 0
