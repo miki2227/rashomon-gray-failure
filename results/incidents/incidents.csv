@@ -1,0 +1,80 @@
+id,split,kind,truth,country,start,end,severity,cause,report,skip,note
+kz-2022-01-05,dev,country,KZ,KZ,2022-01-05T10:30,2022-01-11T00:00,severe,shutdown,q1-2022,,several short restorations inside the interval
+ir-2022-03-04,dev,country,IR,IR,2022-03-04T06:40,2022-03-04T10:30,mild,fire,q1-2022,,traffic -20%
+kz-2022-01-25,dev,country,KZ,KZ,2022-01-25T06:00,2022-01-25T12:00,mild,power,q1-2022,2022-01-05..2022-01-12,report prints January 24; the grid failure was on January 25; end not stated ("multi-hour")
+ch-swisscom-2022-05-03,dev,network,3303,CH,2022-05-03T20:23,2022-05-03T20:53,severe,maintenance,q2-2022,,
+ca-rogers-2022-07-08,dev,network,812,CA,2022-07-08T08:45,2022-07-08T23:45,severe,maintenance,q3-2022,,end is a lower bound
+ir-shatel-2022-07-25,dev,network,31549,IR,2022-07-25T03:45,2022-07-25T05:00,unstated,unknown,q3-2022,,
+ua-2022-11-23,dev,country,UA,UA,2022-11-23T12:00,2022-11-24T21:45,mild,power,q4-2022,,traffic nearly -50%
+ke-2022-11-24,dev,country,KE,KE,2022-11-24T12:00,2022-11-24T17:50,unstated,power,q4-2022,,
+us-starlink-2022-11-30,dev,network,14593,US,2022-11-30T20:50,2022-11-30T21:30,severe,unknown,q4-2022,,
+ua-2022-12-16,dev,country,UA,UA,2022-12-16T07:15,2022-12-16T22:00,mild,power,q4-2022,2022-11-23..2022-11-25,traffic -13%
+it-tim-2023-02-05,dev,network,3269;16232,IT,2023-02-05T10:45,2023-02-05T16:15,unstated,interconnection,q1-2023,,
+ar-2023-03-01,dev,country,AR,AR,2023-03-01T19:30,2023-03-01T22:30,mild,power,q1-2023,,traffic -33%
+ke-2023-03-04,dev,country,KE,KE,2023-03-04T14:25,2023-03-04T21:00,unstated,power,q1-2023,,start is "approximately an hour" before 15:25
+gb-virgin-2023-04-04,dev,network,5089,GB,2023-04-04T00:30,2023-04-04T07:00,severe,routing,q2-2023,,start and end from ThousandEyes (report rounds to the hour)
+us-starlink-2023-04-07,dev,network,14593,US,2023-04-07T23:55,2023-04-08T01:55,unstated,certificate,q2-2023,,
+iq-2023-06-01,dev,country,IQ,IQ,2023-06-01T01:00,2023-06-01T05:00,unstated,shutdown,q2-2023,,exam shutdown; Kurdistan region on other days
+br-2023-08-15,test,country,BR,BR,2023-08-15T11:30,2023-08-15T14:30,mild,power,q3-2023,,
+iq-2023-08-21,test,country,IQ,IQ,2023-08-21T01:00,2023-08-21T05:00,unstated,shutdown,q3-2023,2023-07-04..2023-08-13,exam shutdown
+ke-2023-08-25,test,country,KE,KE,2023-08-25T18:45,2023-08-27T00:00,unstated,power,q3-2023,,
+us-starlink-2023-09-12,test,network,14593,US,2023-09-12T23:15,2023-09-13T00:45,severe,unknown,q3-2023,,
+iq-2023-09-17,test,country,IQ,IQ,2023-09-17T01:00,2023-09-17T04:00,unstated,shutdown,q3-2023,2023-08-21..2023-09-04,exam shutdown
+gb-sky-2023-09-19,test,network,5607,GB,2023-09-19T21:00,2023-09-20T01:00,mild,unknown,q3-2023,,
+ke-2023-11-11,test,country,KE,KE,2023-11-11T17:00,2023-11-12T00:00,unstated,power,q4-2023,,
+pa-2023-12-24,test,country,PA,PA,2023-12-24T16:45,2023-12-24T20:00,unstated,power,q4-2023,,
+es-orange-2024-01-03,test,network,12479,ES,2024-01-03T14:45,2024-01-03T17:45,severe,routing,q1-2024,,report's local and UTC times disagree; the interval agrees with Kentik and Spanish press
+gb-plusnet-2024-01-15,test,network,6871,GB,2024-01-15T16:00,2024-01-15T18:00,unstated,dns,q1-2024,,
+ph-sky-2024-03-18,test,network,23944,PH,2024-03-18T12:00,2024-03-18T13:00,unstated,fibre,q1-2024,,
+ke-2024-05-02,test,country,KE,KE,2024-05-02T14:45,2024-05-02T18:30,unstated,power,q2-2024,,
+us-starlink-2024-05-29,test,network,14593,US,2024-05-29T01:25,2024-05-29T02:10,mild,unknown,q2-2024,,times from ThousandEyes; the report only gives the operator's posts
+ec-2024-06-19,test,country,EC,EC,2024-06-19T20:00,2024-06-19T23:41,severe,power,q2-2024,,
+al-2024-06-21,test,country,AL,AL,2024-06-21T10:00,2024-06-21T14:00,unstated,power,q2-2024,,end is a lower bound ("next several hours")
+ba-2024-06-21,test,country,BA,BA,2024-06-21T10:00,2024-06-21T14:00,unstated,power,q2-2024,,end is a lower bound ("next several hours")
+ke-2024-06-25,test,country,KE,KE,2024-06-25T13:30,2024-06-25T16:30,unstated,shutdown,q2-2024,,end is a lower bound ("a matter of hours")
+ru-rostelecom-2024-08-21,test,network,12389,RU,2024-08-21T10:45,2024-08-21T11:30,mild,ddos,q3-2024,,
+ve-2024-08-30,test,country,VE,VE,2024-08-30T08:45,2024-08-31T04:00,severe,power,q3-2024,,
+ke-2024-08-30,test,country,KE,KE,2024-08-30T18:27,2024-08-30T20:30,severe,power,q3-2024,,
+ec-2024-09-07,test,country,EC,EC,2024-09-07T14:00,2024-09-07T17:30,unstated,power,q3-2024,,
+ec-2024-09-19,test,country,EC,EC,2024-09-19T02:30,2024-09-19T11:00,severe,power,q3-2024,2024-09-07..2024-09-07,planned overnight blackout
+kg-2024-09-25,test,country,KG,KG,2024-09-25T09:45,2024-09-25T10:45,severe,fibre,q3-2024,,
+us-verizonw-2024-09-30,test,network,6167,US,2024-09-30T15:00,2024-09-30T23:15,mild,unknown,q3-2024,,traffic -9% at most; end from press
+us-verizon-2024-11-12,test,network,701,US,2024-11-12T05:30,2024-11-12T08:20,mild,unknown,q4-2024,,end from the outages mailing list
+ch-salt-2024-12-03,test,network,15796,CH,2024-12-03T00:25,2024-12-03T03:20,severe,maintenance,q4-2024,,
+ke-2024-12-17,test,country,KE,KE,2024-12-17T21:05,2024-12-18T04:35,severe,power,q4-2024,,
+ao-2025-01-06,test,country,AO,AO,2025-01-06T13:45,2025-01-06T21:00,unstated,power,q1-2025,,
+cl-2025-02-25,test,country,CL,CL,2025-02-25T18:15,2025-02-26T06:00,severe,power,q1-2025,,
+hn-2025-03-01,test,country,HN,HN,2025-03-01T15:22,2025-03-01T17:22,severe,power,q1-2025,,
+fr-bouygues-2025-03-11,test,network,5410,FR,2025-03-11T04:00,2025-03-11T05:45,unstated,unknown,q1-2025,,
+pa-2025-03-16,test,country,PA,PA,2025-03-16T04:40,2025-03-16T08:00,severe,power,q1-2025,,end = 75% of supply restored
+fi-telia-2025-04-01,test,network,1759,FI,2025-04-01T06:30,2025-04-01T07:15,severe,unknown,q2-2025,,
+es-2025-04-28,test,country,ES,ES,2025-04-28T10:34,2025-04-29T00:00,severe,power,q2-2025,,
+pt-2025-04-28,test,country,PT,PT,2025-04-28T10:34,2025-04-29T00:00,severe,power,q2-2025,,
+ph-sky-2025-05-07,test,network,23944,PH,2025-05-07T19:15,2025-05-08T03:00,severe,unknown,q2-2025,,
+mk-2025-05-18,test,country,MK,MK,2025-05-18T03:00,2025-05-18T04:45,severe,power,q2-2025,,
+iq-2025-05-20,test,country,IQ,IQ,2025-05-20T03:00,2025-05-20T05:00,unstated,shutdown,q2-2025,,exam shutdown
+ca-bell-2025-05-21,test,network,577,CA,2025-05-21T13:15,2025-05-21T15:00,severe,maintenance,q2-2025,,
+mv-2025-06-01,test,country,MV,MV,2025-06-01T07:30,2025-06-01T13:00,severe,power,q2-2025,,
+iq-2025-06-14,test,country,IQ,IQ,2025-06-14T03:00,2025-06-14T05:00,unstated,shutdown,q2-2025,2025-05-20..2025-06-04,exam shutdown
+ir-2025-06-18,test,country,IR,IR,2025-06-18T12:50,2025-06-25T05:00,severe,shutdown,q2-2025,2025-06-13..2025-06-17,longest of three shutdowns within a week
+us-lumen-2025-06-19,test,network,209,US,2025-06-19T21:45,2025-06-20T00:00,severe,dns,q2-2025,,the report suspects DNS; the operator said routing
+cz-2025-07-04,test,country,CZ,CZ,2025-07-04T10:00,2025-07-04T16:00,mild,power,q3-2025,,traffic -32%
+ir-2025-07-05,test,country,IR,IR,2025-07-05T21:00,2025-07-05T23:00,severe,unknown,q3-2025,2025-06-13..2025-06-26,end from NetBlocks (about two hours); Filter.watch gives 21:00-00:00
+do-claro-2025-07-07,test,network,6400,DO,2025-07-07T16:00,2025-07-07T18:00,severe,fibre,q3-2025,,
+us-starlink-2025-07-24,test,network,14593,US,2025-07-24T19:15,2025-07-24T21:40,severe,software,q3-2025,,
+co-claro-2025-08-06,test,network,10620;14080;26611,CO,2025-08-06T16:45,2025-08-06T17:20,severe,unknown,q3-2025,,the operator denied it
+af-2025-09-29,test,country,AF,AF,2025-09-29T12:30,2025-10-01T11:45,severe,shutdown,q3-2025,,
+gb-vodafone-2025-10-13,test,network,5378;25135,GB,2025-10-13T14:00,2025-10-13T16:00,severe,software,q4-2025,,report prints October 23; ISPreview and other press date it October 13
+it-fastweb-2025-10-22,test,network,12874,IT,2025-10-22T08:30,2025-10-22T11:00,severe,dns,q4-2025,,
+do-2025-11-11,test,country,DO,DO,2025-11-11T17:15,2025-11-12T06:00,mild,power,q4-2025,,traffic nearly -50%
+ke-2025-12-09,test,country,KE,KE,2025-12-09T16:15,2025-12-09T20:00,mild,power,q4-2025,,traffic -18%
+do-claro-2025-12-09,test,network,6400,DO,2025-12-09T16:15,2025-12-09T18:30,severe,fibre,q4-2025,,traffic -77% at the lowest point
+il-cellcom-2025-12-18,test,network,1680,IL,2025-12-18T07:30,2025-12-18T09:00,severe,unknown,q4-2025,,
+il-partner-2025-12-30,test,network,12400,IL,2025-12-30T12:00,2025-12-30T13:00,severe,dns,q4-2025,,the report suspects DNS; the operator gave no cause
+ir-2026-01-08,test,country,IR,IR,2026-01-08T16:30,2026-01-21T00:00,severe,shutdown,q1-2026,,
+us-verizonw-2026-01-14,test,network,6167,US,2026-01-14T17:30,2026-01-15T03:15,mild,software,q1-2026,,
+md-2026-01-31,test,country,MD,MD,2026-01-31T08:42,2026-01-31T12:00,mild,power,q1-2026,,traffic -46%
+py-2026-02-18,test,country,PY,PY,2026-02-18T18:15,2026-02-18T21:30,severe,power,q1-2026,,
+do-2026-02-23,test,country,DO,DO,2026-02-23T14:50,2026-02-24T04:00,unstated,power,q1-2026,,
+ir-2026-02-28,test,country,IR,IR,2026-02-28T07:00,2026-05-26T00:00,severe,shutdown,q1-2026,2026-01-08..2026-01-31,
+gb-talktalk-2026-03-25,test,network,13285,GB,2026-03-25T07:00,2026-03-25T08:15,severe,unknown,q1-2026,,

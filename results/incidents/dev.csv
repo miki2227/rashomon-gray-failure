@@ -1,0 +1,49 @@
+id,window,probes,in_trouble,normally,targets_lost,visible,truth,Rashomon,Flock,Majority of probes
+kz-2022-01-05,0,44,0.84,0.00,I,1,CCKZ,CCKZ,CCKZ,CCKZ
+kz-2022-01-05,-1,44,,,,,nothing,nothing,nothing,nothing
+kz-2022-01-05,-7,44,,,,,nothing,nothing,nothing,nothing
+ir-2022-03-04,0,80,0.45,0.02,I,1,CCIR,CCIR,CCIR,AS202468 + AS206065 + AS39308 + AS39650 + AS42337 + AS59441
+ir-2022-03-04,-1,80,,,,,nothing,nothing,nothing,AS39308
+ir-2022-03-04,-7,80,,,,,nothing,nothing,nothing,AS39308
+kz-2022-01-25,0,44,0.02,0.00,-,0,CCKZ,nothing,nothing,nothing
+kz-2022-01-25,-1,44,,,,,nothing,nothing,nothing,nothing
+kz-2022-01-25,-7,44,,,,,nothing,nothing,nothing,nothing
+ch-swisscom-2022-05-03,0,10,0.90,0.00,all,1,AS3303,AS3303,AS3303,AS3303
+ch-swisscom-2022-05-03,-1,10,,,,,nothing,nothing,nothing,nothing
+ch-swisscom-2022-05-03,-7,10,,,,,nothing,nothing,nothing,nothing
+ca-rogers-2022-07-08,0,10,1.00,0.00,all,1,AS812,AS40788 + AS5645 + AS812,AS812,AS812
+ca-rogers-2022-07-08,-1,10,,,,,nothing,nothing,nothing,nothing
+ca-rogers-2022-07-08,-7,10,,,,,nothing,nothing,nothing,nothing
+ir-shatel-2022-07-25,0,2,0.00,0.00,-,0,AS31549,CCIR,nothing,AS39308 + AS39650 + AS42337 + AS59441
+ir-shatel-2022-07-25,-1,2,,,,,nothing,nothing,nothing,AS39308
+ir-shatel-2022-07-25,-7,2,,,,,nothing,nothing,nothing,AS39308
+ua-2022-11-23,0,67,0.52,0.10,K,1,CCUA,CCUA,CCUA,AS13188 + AS34605 + AS39608
+ua-2022-11-23,-1,67,,,,,nothing,nothing,nothing,nothing
+ua-2022-11-23,-7,67,,,,,nothing,AS13188,nothing,AS34605
+ke-2022-11-24,0,16,0.12,0.02,all,1,CCKE,nothing,nothing,nothing
+ke-2022-11-24,-1,16,,,,,nothing,nothing,nothing,nothing
+ke-2022-11-24,-7,16,,,,,nothing,nothing,nothing,nothing
+us-starlink-2022-11-30,0,9,0.78,0.01,all,1,AS14593,AS14593,AS14593,AS14593 + AS21246
+us-starlink-2022-11-30,-1,9,,,,,nothing,nothing,nothing,AS21246
+us-starlink-2022-11-30,-7,9,,,,,nothing,nothing,nothing,AS21246
+ua-2022-12-16,0,60,0.28,0.09,all,1,CCUA,CCUA,CCUA,AS13188
+ua-2022-12-16,-1,60,,,,,nothing,nothing,nothing,nothing
+ua-2022-12-16,-7,60,,,,,nothing,nothing,nothing,nothing
+it-tim-2023-02-05,0,10,0.60,0.00,K,1,AS16232/AS3269,AS3269,AS3269,AS3269
+it-tim-2023-02-05,-1,10,,,,,nothing,nothing,nothing,AS3269
+it-tim-2023-02-05,-7,10,,,,,nothing,nothing,nothing,AS3269
+ar-2023-03-01,0,38,0.34,0.02,all,1,CCAR,CCAR,CCAR,nothing
+ar-2023-03-01,-1,38,,,,,nothing,nothing,nothing,nothing
+ar-2023-03-01,-7,38,,,,,nothing,nothing,nothing,nothing
+ke-2023-03-04,0,18,0.22,0.06,all,1,CCKE,nothing,nothing,nothing
+ke-2023-03-04,-1,18,,,,,nothing,nothing,nothing,nothing
+ke-2023-03-04,-7,18,,,,,nothing,nothing,nothing,nothing
+gb-virgin-2023-04-04,0,9,1.00,0.00,L,1,AS5089,AS5089,AS5089,AS5089
+gb-virgin-2023-04-04,-1,9,,,,,nothing,nothing,nothing,nothing
+gb-virgin-2023-04-04,-7,9,,,,,nothing,nothing,nothing,nothing
+us-starlink-2023-04-07,0,10,0.70,0.03,all,1,AS14593,AS14593,AS14593,AS14593
+us-starlink-2023-04-07,-1,10,,,,,nothing,nothing,nothing,nothing
+us-starlink-2023-04-07,-7,10,,,,,nothing,nothing,nothing,nothing
+iq-2023-06-01,0,6,0.00,0.00,-,0,CCIQ,nothing,nothing,nothing
+iq-2023-06-01,-1,6,,,,,nothing,nothing,nothing,nothing
+iq-2023-06-01,-7,6,,,,,nothing,nothing,nothing,nothing
