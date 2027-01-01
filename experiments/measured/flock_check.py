@@ -47,7 +47,11 @@ def compare(job):
         same_rate = Design(d.A, d.n, d.k, np.full(len(d.n), -np.log1p(-pg)), d.loci, d.labels)
         rho = float(1 / (1 + np.exp(-prior)))
         ours = {sig[x] for f in flock(same_rate, pb, rho) for x in f}
-        res.append(ours == {sig[x] for x in said})
+        gain = d.k * np.log(pb / pg) + (d.n - d.k) * np.log((1 - pb) / (1 - pg))
+        at = {l: j for j, l in enumerate(d.loci)}
+        value = lambda H: prior * len(H) + (gain[np.asarray(d.csc[:, [at[x] for x in H]].sum(1)).ravel() > 0].sum() if H else 0.0)  # log posterior
+        a, b = value({min(x for x in sig if sig[x] == c) for c in ours}), value(said)
+        res.append("same" if ours == {sig[x] for x in said} else "equal" if abs(a - b) < 1e-6 * max(abs(a), 1) else "ours" if a > b else "theirs")
     return res
 
 
@@ -80,7 +84,8 @@ def main():
     for name in a.sets:
         with ProcessPoolExecutor(a.jobs) as pool:
             r = np.array(list(pool.map(compare, [(a.bridge, d) for d in designs(name) if len(d.n)])))
-        print(f"{name:13s} {len(r)} windows, same answer per setting:", *(f"{x}/{len(r)}" for x in r.sum(0)), flush=True)
+        print(f"{name:13s} {len(r)} windows, same answer per setting:", *(f"{x}/{len(r)}" for x in (r == "same").sum(0)),
+              "| different answers with the higher posterior: ours", (r == "ours").sum(), "theirs", (r == "theirs").sum(), "equal", (r == "equal").sum(), flush=True)
 
 
 if __name__ == "__main__":

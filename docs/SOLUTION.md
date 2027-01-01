@@ -993,6 +993,34 @@ root servers and the paths from a network or country to a root server. On the 39
 
 Details, every miss and two announced checks: [`results/incidents/`](../results/incidents/README.md).
 
+### 5.20 The correction on other localizers, on measured data only
+
+A reviewer asked whether the in-window correction is justified under dependence, estimated baselines and adaptive search, and whether
+other systems can use it. This study answers with measured data only, from four sources: the outages of §5.19 at the level of single
+four-minute rounds, two applications measured by the authors of RCAEval, the hardware traces of the Flock authors with their own code, and
+the third cluster run. Plan and code were published (tag `measured-frozen`) before the test windows were scored.
+
+**The correction** ([`confirm`](../experiments/measured/clustered.py)) takes the names that a localizer gives and the counts per cluster of
+trials. Three changes against §3:
+
+1. *Several groupings.* The dispersion is computed for clusters of time at two or three widths, and for clusters of observers. The largest
+   p-value counts. It is valid if the clusters of at least one grouping are independent (intersection–union argument).
+2. *Estimated baselines.* A baseline error is the same in all time bins, so time bins cannot see it. Clusters of observers can. With few
+   observers, the variance of the baseline is added: one plus window trials over calibration trials.
+3. *A gate.* Nothing is named unless a remaining component also passes its single test against the healthy state. A healthy window then
+   gets a name only if one of C fixed tests fails at α/C. This bounds the chance by α for any search.
+
+**Results** ([all tables](../results/measured/README.md)):
+
+- The corrected tests stay at or below their nominal level on all four sources (levels 5%, 1%, 0.1%; 173,042 tests in quiet windows).
+  Counted as independent, up to 38 times too many reject.
+- Quiet windows with a name, of 1,037: Flock 101 → 20, Deepview 312 → 23, 007 38 → 1, Rashomon's search 519 → 41.
+- Exact answers, of 552: Flock 424 → 385, Deepview 216 → 219, 007 186 → 295, Rashomon's search 338 → 399. The loss of the tuned Flock on the
+  applications (121 → 99) is significant. Most of it is silence.
+- A much stricter prior than in the planned grid (10⁻³⁰ to 10⁻⁴⁵) brings Flock alone to a similar trade-off. It has to be found with labelled faults.
+- With the same later steps (direct evidence, consolidation), Flock reaches 211 exact pod sets on the cluster instead of 198. A part of
+  the lead in §5.18 therefore came from these steps, not from the statistics.
+
 ## 6. Deploying it
 
 The library is independent of the simulator: build an `Evidence` from any telemetry, call
@@ -1080,7 +1108,7 @@ separable from a bad replica and from a bad client.
 
 11. The large-sample results come from a simulator I wrote. The real-cluster study (§5.14, §5.18) uses a
     real mesh, a real application and faults injected with real mechanisms, but it is one small
-    cluster on one machine with synthetic load. The real outages (§5.16, §5.19) are outages of
+    cluster on one machine with synthetic load. The study of §5.20 adds two applications and a hardware testbed measured by others. The real outages (§5.16, §5.19) are outages of
     networks and countries, large enough to be reported, and the evidence there has no bursts within a window. They show no advantage over
     Flock. The method is **not** validated on production incidents in a service mesh;
     Kaleidoscope and Instana are.

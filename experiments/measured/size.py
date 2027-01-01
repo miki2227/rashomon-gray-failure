@@ -72,7 +72,7 @@ def main():
             rows = [r for r in pool.map(one, list(quiet(name, a.split)), chunksize=4) if r]
         for t in rows[0]:
             x = np.sum([r[t] for r in rows], 0)
-            print(f"| {name} | {t} | {len(rows)} | {x[0]} | " + " | ".join(f"{100 * k / x[0]:.2f}%" for k in x[1:4]) + f" | {x[4]} |", flush=True)
+            print(f"| {name} | {t} | {len(rows)} | {x[0]} | " + " | ".join(f"{k} ({100 * k / x[0]:.2f}%)" for k in x[1:4]) + f" | {x[4]} |", flush=True)
 
 
 if __name__ == "__main__":

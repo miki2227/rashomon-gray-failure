@@ -41,6 +41,8 @@ before the run started.
   planned and corrected for two tests. It comes mostly from faults that hit many pods at once: a busy host, a
   lossy node, two faults together. The [run before this one](results/real_run2/README.md) had
   91.8% against 88.2% and could not show it (p = 0.25), so the size of the lead is still uncertain.
+- **Part of the lead comes from two later steps**, direct evidence and consolidation. They work on any localizer: with them, a tuned Flock reaches
+  90.2% exact pods on the same windows ([study below](results/measured/README.md)).
 - **Evidence and inference both matter.** The two leaders read the same evidence graph. Deepview and 007 voting
   read it too, and get 25% and 7%.
 - **The latest fixes did not measurably help** in finding the right pods: the previous version gets 95.3% on the same
@@ -89,6 +91,22 @@ measurements were downloaded. 39 outages were visible on the probes.
 - **It rarely blames the wrong place.** Most misses are silence: two or three affected probes are too little evidence. When it named
   something, the right place was among the names in 25 of 28 outages. [Details](results/incidents/README.md).
 
+**The correction also works on other systems, on measured data only.** Localizers count every failure as fresh evidence, but real failures come in
+bursts and from few observers. [`confirm`](experiments/measured/clustered.py) checks the names that any localizer gives, with error control that
+holds for any search. Four sources, three of them measured by others: the outages above round by round, two applications (RCAEval), the
+Flock authors' hardware testbed with their own code, and our cluster. The [plan](results/measured/PLAN.md) was published first.
+
+| | Quiet windows with a name, of 1,037 | Exact answers, of 552 |
+|---|---|---|
+| Flock | 101 → **20** | **424** → 385 |
+| Deepview | 312 → **23** | 216 → **219** |
+| 007 | 38 → **1** | 186 → **295** |
+| Rashomon's own search | 519 → **41** | 338 → **399** |
+
+- **The tests keep their level on all four sources.** Without the correction, up to 38 times too many reject.
+- **It has a price for a well-tuned Flock**: fewer exact answers on the two applications (121 → 99 of 162, p = 1.9 × 10⁻⁴), mostly because it stays silent.
+- **No tuning on labelled faults is needed.** A much stricter prior can do a similar job, if someone finds it. [Details](results/measured/README.md).
+
 ## What is new, and what is not
 
 Sparse inference over a component-to-observation graph is an established idea (Sherlock, Deepview,
@@ -102,7 +120,8 @@ negative results. It is not a new principle.
 
 - The real outages above are outages of networks and countries. It has not been validated on production incidents inside a service
   mesh. The cluster study is one small cluster with injected faults and synthetic load.
-- Flock and the other research methods are my reimplementations, not their authors' code.
+- Deepview, 007 and the other research methods are my reimplementations. Flock ran in its authors' code on their testbed; elsewhere it is a version
+  that [gives the same answers](results/measured/flock_check.txt) in most comparisons.
 - Some faults cannot be told apart by any method on the same evidence: for example, a client lying
   about one server and a broken link between the two. The report lists the alternatives.
 - Components with a few dozen calls per window cannot be judged, and wrong answers returned with

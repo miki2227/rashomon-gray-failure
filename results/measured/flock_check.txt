@@ -1,0 +1,4 @@
+outages       208 windows, same answer per setting: 208/208 208/208 208/208 185/208 | different answers with the higher posterior: ours 23 theirs 0 equal 0
+applications  154 windows, same answer per setting: 151/154 152/154 154/154 127/154 | different answers with the higher posterior: ours 30 theirs 2 equal 0
+hardware      53 windows, same answer per setting: 53/53 53/53 53/53 51/53 | different answers with the higher posterior: ours 2 theirs 0 equal 0
+cluster       82 windows, same answer per setting: 82/82 82/82 82/82 80/82 | different answers with the higher posterior: ours 2 theirs 0 equal 0

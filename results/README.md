@@ -12,6 +12,7 @@ tracked (about 1 GB); each can be regenerated from its seed with the commands in
 | `quiet_routes/` | Both real runs, both simulator benchmarks and the healthy week rescored after the fixes for quiet routes, double counting and abandoned calls (development numbers for the real runs). `changed_windows.txt` lists every real window whose diagnosis changed | 5.17 |
 | `atlas/` | Replay of a real DNS outage from public RIPE Atlas measurements, with the plan written first | 5.16 |
 | `incidents/` | 62 real Internet outages from published reports, on public RIPE Atlas pings, with the plan written first | 5.19 |
+| `measured/` | One correction on four localizers, on four sources of measured data, with the plan written first | 5.20 |
 | `confirm_v4/` | Main benchmark on confirmation seeds: 1,700 fault and 300 healthy test windows | 5.2, 5.3, 5.5 |
 | `stress_v4/` | Same families under heavy garbage-collection bursts | 5.4 |
 | `dev/` | Development seeds | 5.2 |

@@ -1,0 +1,596 @@
+[
+ {
+  "data": "outages",
+  "system": "Flock",
+  "source": "own",
+  "measure": "healthy windows",
+  "with": 76,
+  "without": 4,
+  "p": 2.7577887293885173e-18
+ },
+ {
+  "data": "outages",
+  "system": "Flock",
+  "source": "own",
+  "measure": "exact",
+  "with": 4,
+  "without": 10,
+  "p": 0.1795654296875
+ },
+ {
+  "data": "outages",
+  "system": "Flock",
+  "source": "other",
+  "measure": "healthy windows",
+  "with": 164,
+  "without": 0,
+  "p": 8.552847072295026e-50
+ },
+ {
+  "data": "outages",
+  "system": "Flock",
+  "source": "other",
+  "measure": "exact",
+  "with": 5,
+  "without": 11,
+  "p": 0.210113525390625
+ },
+ {
+  "data": "outages",
+  "system": "Deepview",
+  "source": "own",
+  "measure": "healthy windows",
+  "with": 221,
+  "without": 0,
+  "p": 5.934729841099874e-67
+ },
+ {
+  "data": "outages",
+  "system": "Deepview",
+  "source": "own",
+  "measure": "exact",
+  "with": 1,
+  "without": 11,
+  "p": 0.00634765625
+ },
+ {
+  "data": "outages",
+  "system": "Deepview",
+  "source": "other",
+  "measure": "healthy windows",
+  "with": 220,
+  "without": 0,
+  "p": 1.1869459682199748e-66
+ },
+ {
+  "data": "outages",
+  "system": "Deepview",
+  "source": "other",
+  "measure": "exact",
+  "with": 4,
+  "without": 11,
+  "p": 0.11846923828124999
+ },
+ {
+  "data": "outages",
+  "system": "007",
+  "source": "own",
+  "measure": "healthy windows",
+  "with": 0,
+  "without": 1,
+  "p": 1.0
+ },
+ {
+  "data": "outages",
+  "system": "007",
+  "source": "own",
+  "measure": "exact",
+  "with": 0,
+  "without": 0,
+  "p": 1.0
+ },
+ {
+  "data": "outages",
+  "system": "007",
+  "source": "other",
+  "measure": "healthy windows",
+  "with": 17,
+  "without": 3,
+  "p": 0.0025768280029296875
+ },
+ {
+  "data": "outages",
+  "system": "007",
+  "source": "other",
+  "measure": "exact",
+  "with": 0,
+  "without": 0,
+  "p": 1.0
+ },
+ {
+  "data": "outages",
+  "system": "Rashomon",
+  "source": "-",
+  "measure": "healthy windows",
+  "with": 369,
+  "without": 0,
+  "p": 1.663265562503184e-111
+ },
+ {
+  "data": "outages",
+  "system": "Rashomon",
+  "source": "-",
+  "measure": "exact",
+  "with": 11,
+  "without": 6,
+  "p": 0.332305908203125
+ },
+ {
+  "data": "applications",
+  "system": "Flock",
+  "source": "own",
+  "measure": "healthy windows",
+  "with": 6,
+  "without": 1,
+  "p": 0.125
+ },
+ {
+  "data": "applications",
+  "system": "Flock",
+  "source": "own",
+  "measure": "exact",
+  "with": 3,
+  "without": 25,
+  "p": 2.744048833847046e-05
+ },
+ {
+  "data": "applications",
+  "system": "Flock",
+  "source": "other",
+  "measure": "healthy windows",
+  "with": 14,
+  "without": 0,
+  "p": 0.0001220703125
+ },
+ {
+  "data": "applications",
+  "system": "Flock",
+  "source": "other",
+  "measure": "exact",
+  "with": 21,
+  "without": 25,
+  "p": 0.6587380770236564
+ },
+ {
+  "data": "applications",
+  "system": "Deepview",
+  "source": "own",
+  "measure": "healthy windows",
+  "with": 66,
+  "without": 0,
+  "p": 2.710505431213761e-20
+ },
+ {
+  "data": "applications",
+  "system": "Deepview",
+  "source": "own",
+  "measure": "exact",
+  "with": 34,
+  "without": 18,
+  "p": 0.03648340000835981
+ },
+ {
+  "data": "applications",
+  "system": "Deepview",
+  "source": "other",
+  "measure": "healthy windows",
+  "with": 66,
+  "without": 0,
+  "p": 2.710505431213761e-20
+ },
+ {
+  "data": "applications",
+  "system": "Deepview",
+  "source": "other",
+  "measure": "exact",
+  "with": 5,
+  "without": 19,
+  "p": 0.006610751152038574
+ },
+ {
+  "data": "applications",
+  "system": "007",
+  "source": "own",
+  "measure": "healthy windows",
+  "with": 0,
+  "without": 0,
+  "p": 1.0
+ },
+ {
+  "data": "applications",
+  "system": "007",
+  "source": "own",
+  "measure": "exact",
+  "with": 50,
+  "without": 19,
+  "p": 0.00024439701657757496
+ },
+ {
+  "data": "applications",
+  "system": "007",
+  "source": "other",
+  "measure": "healthy windows",
+  "with": 86,
+  "without": 0,
+  "p": 2.5849394142282115e-26
+ },
+ {
+  "data": "applications",
+  "system": "007",
+  "source": "other",
+  "measure": "exact",
+  "with": 36,
+  "without": 40,
+  "p": 0.7310088822226056
+ },
+ {
+  "data": "applications",
+  "system": "Rashomon",
+  "source": "-",
+  "measure": "healthy windows",
+  "with": 97,
+  "without": 0,
+  "p": 1.262177448353619e-29
+ },
+ {
+  "data": "applications",
+  "system": "Rashomon",
+  "source": "-",
+  "measure": "exact",
+  "with": 53,
+  "without": 12,
+  "p": 2.7862343424643344e-07
+ },
+ {
+  "data": "hardware",
+  "system": "Deepview",
+  "source": "own",
+  "measure": "healthy windows",
+  "with": 1,
+  "without": 0,
+  "p": 1.0
+ },
+ {
+  "data": "hardware",
+  "system": "Deepview",
+  "source": "own",
+  "measure": "exact",
+  "with": 0,
+  "without": 0,
+  "p": 1.0
+ },
+ {
+  "data": "hardware",
+  "system": "007",
+  "source": "own",
+  "measure": "healthy windows",
+  "with": 38,
+  "without": 0,
+  "p": 7.275957614183426e-12
+ },
+ {
+  "data": "hardware",
+  "system": "007",
+  "source": "own",
+  "measure": "exact",
+  "with": 5,
+  "without": 1,
+  "p": 0.21875
+ },
+ {
+  "data": "hardware",
+  "system": "Rashomon",
+  "source": "-",
+  "measure": "healthy windows",
+  "with": 9,
+  "without": 0,
+  "p": 0.00390625
+ },
+ {
+  "data": "hardware",
+  "system": "Rashomon",
+  "source": "-",
+  "measure": "exact",
+  "with": 14,
+  "without": 1,
+  "p": 0.0009765625
+ },
+ {
+  "data": "hardware",
+  "system": "authors' code",
+  "source": "published",
+  "measure": "healthy windows",
+  "with": 5,
+  "without": 0,
+  "p": 0.0625
+ },
+ {
+  "data": "hardware",
+  "system": "authors' code",
+  "source": "published",
+  "measure": "exact",
+  "with": 7,
+  "without": 0,
+  "p": 0.015625
+ },
+ {
+  "data": "hardware",
+  "system": "authors' code",
+  "source": "tuned",
+  "measure": "healthy windows",
+  "with": 3,
+  "without": 0,
+  "p": 0.25
+ },
+ {
+  "data": "hardware",
+  "system": "authors' code",
+  "source": "tuned",
+  "measure": "exact",
+  "with": 2,
+  "without": 0,
+  "p": 0.5
+ },
+ {
+  "data": "cluster",
+  "system": "Flock",
+  "source": "own",
+  "measure": "healthy windows",
+  "with": 1,
+  "without": 0,
+  "p": 1.0
+ },
+ {
+  "data": "cluster",
+  "system": "Flock",
+  "source": "own",
+  "measure": "exact",
+  "with": 11,
+  "without": 24,
+  "p": 0.040959591511636986
+ },
+ {
+  "data": "cluster",
+  "system": "Flock",
+  "source": "other",
+  "measure": "healthy windows",
+  "with": 1,
+  "without": 0,
+  "p": 1.0
+ },
+ {
+  "data": "cluster",
+  "system": "Flock",
+  "source": "other",
+  "measure": "exact",
+  "with": 11,
+  "without": 50,
+  "p": 4.588831219506234e-07
+ },
+ {
+  "data": "cluster",
+  "system": "Flock + later steps",
+  "source": "own",
+  "measure": "healthy windows",
+  "with": 1,
+  "without": 0,
+  "p": 1.0
+ },
+ {
+  "data": "cluster",
+  "system": "Flock + later steps",
+  "source": "own",
+  "measure": "exact",
+  "with": 12,
+  "without": 12,
+  "p": 1.0
+ },
+ {
+  "data": "cluster",
+  "system": "Flock + later steps",
+  "source": "other",
+  "measure": "healthy windows",
+  "with": 1,
+  "without": 0,
+  "p": 1.0
+ },
+ {
+  "data": "cluster",
+  "system": "Flock + later steps",
+  "source": "other",
+  "measure": "exact",
+  "with": 12,
+  "without": 37,
+  "p": 0.0004697573180081349
+ },
+ {
+  "data": "cluster",
+  "system": "Deepview",
+  "source": "own",
+  "measure": "healthy windows",
+  "with": 1,
+  "without": 0,
+  "p": 1.0
+ },
+ {
+  "data": "cluster",
+  "system": "Deepview",
+  "source": "own",
+  "measure": "exact",
+  "with": 7,
+  "without": 10,
+  "p": 0.629058837890625
+ },
+ {
+  "data": "cluster",
+  "system": "Deepview",
+  "source": "other",
+  "measure": "healthy windows",
+  "with": 1,
+  "without": 0,
+  "p": 1.0
+ },
+ {
+  "data": "cluster",
+  "system": "Deepview",
+  "source": "other",
+  "measure": "exact",
+  "with": 17,
+  "without": 10,
+  "p": 0.24778856337070465
+ },
+ {
+  "data": "cluster",
+  "system": "Deepview + later steps",
+  "source": "own",
+  "measure": "healthy windows",
+  "with": 1,
+  "without": 0,
+  "p": 1.0
+ },
+ {
+  "data": "cluster",
+  "system": "Deepview + later steps",
+  "source": "own",
+  "measure": "exact",
+  "with": 2,
+  "without": 2,
+  "p": 1.0
+ },
+ {
+  "data": "cluster",
+  "system": "Deepview + later steps",
+  "source": "other",
+  "measure": "healthy windows",
+  "with": 1,
+  "without": 0,
+  "p": 1.0
+ },
+ {
+  "data": "cluster",
+  "system": "Deepview + later steps",
+  "source": "other",
+  "measure": "exact",
+  "with": 7,
+  "without": 2,
+  "p": 0.1796875
+ },
+ {
+  "data": "cluster",
+  "system": "007",
+  "source": "own",
+  "measure": "healthy windows",
+  "with": 0,
+  "without": 0,
+  "p": 1.0
+ },
+ {
+  "data": "cluster",
+  "system": "007",
+  "source": "own",
+  "measure": "exact",
+  "with": 74,
+  "without": 0,
+  "p": 1.0587911840678754e-22
+ },
+ {
+  "data": "cluster",
+  "system": "007",
+  "source": "other",
+  "measure": "healthy windows",
+  "with": 0,
+  "without": 0,
+  "p": 1.0
+ },
+ {
+  "data": "cluster",
+  "system": "007",
+  "source": "other",
+  "measure": "exact",
+  "with": 103,
+  "without": 0,
+  "p": 1.9721522630525295e-31
+ },
+ {
+  "data": "cluster",
+  "system": "007 + later steps",
+  "source": "own",
+  "measure": "healthy windows",
+  "with": 0,
+  "without": 0,
+  "p": 1.0
+ },
+ {
+  "data": "cluster",
+  "system": "007 + later steps",
+  "source": "own",
+  "measure": "exact",
+  "with": 69,
+  "without": 0,
+  "p": 3.3881317890172014e-21
+ },
+ {
+  "data": "cluster",
+  "system": "007 + later steps",
+  "source": "other",
+  "measure": "healthy windows",
+  "with": 0,
+  "without": 0,
+  "p": 1.0
+ },
+ {
+  "data": "cluster",
+  "system": "007 + later steps",
+  "source": "other",
+  "measure": "exact",
+  "with": 98,
+  "without": 0,
+  "p": 6.310887241768095e-30
+ },
+ {
+  "data": "cluster",
+  "system": "Rashomon",
+  "source": "-",
+  "measure": "healthy windows",
+  "with": 3,
+  "without": 0,
+  "p": 0.25
+ },
+ {
+  "data": "cluster",
+  "system": "Rashomon",
+  "source": "-",
+  "measure": "exact",
+  "with": 19,
+  "without": 17,
+  "p": 0.8679394004284404
+ },
+ {
+  "data": "cluster",
+  "system": "Rashomon + later steps",
+  "source": "-",
+  "measure": "healthy windows",
+  "with": 3,
+  "without": 0,
+  "p": 0.25
+ },
+ {
+  "data": "cluster",
+  "system": "Rashomon + later steps",
+  "source": "-",
+  "measure": "exact",
+  "with": 20,
+  "without": 9,
+  "p": 0.06142834573984146
+ }
+]

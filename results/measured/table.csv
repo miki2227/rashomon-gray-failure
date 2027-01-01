@@ -1,0 +1,100 @@
+data,system,source,correction,parameters,exact,right,faults,named,healthy
+outages,Flock,own,alone,"(0.03, 1e-12)",22,28,39,88,738
+outages,Flock,own,time,"(0.03, 1e-12)",21,27,39,70,738
+outages,Flock,own,corrected,"(0.3, 1e-12)",16,17,39,16,738
+outages,Flock,other,alone,"(0.3, 1e-12)",22,34,39,177,738
+outages,Flock,other,time,"(0.03, 1e-09)",15,27,39,237,738
+outages,Flock,other,corrected,"(0.03, 0.0001)",16,16,39,13,738
+outages,Deepview,own,alone,"(1e-06,)",19,21,39,244,738
+outages,Deepview,own,time,"(1e-06,)",16,18,39,95,738
+outages,Deepview,own,corrected,"(1e-06,)",9,9,39,23,738
+outages,Deepview,other,alone,"(1e-06,)",19,21,39,244,738
+outages,Deepview,other,time,"(0.01,)",18,22,39,99,738
+outages,Deepview,other,corrected,"(0.05,)",12,13,39,24,738
+outages,007,own,alone,"(0.5,)",0,0,39,0,738
+outages,007,own,time,"(0.5,)",0,0,39,0,738
+outages,007,own,corrected,"(0.3,)",0,0,39,1,738
+outages,007,other,alone,"(0.3,)",0,0,39,18,738
+outages,007,other,time,"(0.01,)",0,0,39,38,738
+outages,007,other,corrected,"(0.01,)",0,0,39,4,738
+outages,Rashomon,-,alone,(),12,35,39,407,738
+outages,Rashomon,-,time,(),12,34,39,407,738
+outages,Rashomon,-,corrected,(),17,18,39,38,738
+applications,Flock,own,alone,"(0.3, 1e-12)",121,154,162,8,162
+applications,Flock,own,time,"(0.3, 1e-12)",122,154,162,8,162
+applications,Flock,own,corrected,"(0.1, 0.0001)",99,131,162,3,162
+applications,Flock,other,alone,"(0.03, 1e-12)",105,154,162,15,162
+applications,Flock,other,time,"(0.03, 1e-12)",108,154,162,9,162
+applications,Flock,other,corrected,"(0.3, 1e-12)",101,132,162,1,162
+applications,Deepview,own,alone,"(1e-06,)",77,84,162,66,162
+applications,Deepview,own,time,"(0.01,)",116,121,162,6,162
+applications,Deepview,own,corrected,"(0.05,)",93,101,162,0,162
+applications,Deepview,other,alone,"(1e-06,)",77,84,162,66,162
+applications,Deepview,other,time,"(1e-06,)",84,84,162,4,162
+applications,Deepview,other,corrected,"(1e-06,)",63,63,162,0,162
+applications,007,own,alone,"(0.3,)",56,56,162,0,162
+applications,007,own,time,"(0.1,)",107,109,162,6,162
+applications,007,own,corrected,"(0.03,)",87,112,162,0,162
+applications,007,other,alone,"(0.2,)",81,81,162,87,162
+applications,007,other,time,"(0.003,)",89,149,162,7,162
+applications,007,other,corrected,"(0.003,)",77,120,162,1,162
+applications,Rashomon,-,alone,(),54,159,162,100,162
+applications,Rashomon,-,time,(),95,160,162,17,162
+applications,Rashomon,-,corrected,(),95,135,162,3,162
+hardware,Deepview,own,alone,"(1e-06,)",61,64,117,1,87
+hardware,Deepview,own,flow,"(1e-06,)",61,64,117,0,87
+hardware,Deepview,own,corrected,"(1e-06,)",61,64,117,0,87
+hardware,007,own,alone,"(0.03,)",82,116,117,38,87
+hardware,007,own,flow,"(0.003,)",85,116,117,0,87
+hardware,007,own,corrected,"(0.003,)",86,116,117,0,87
+hardware,Rashomon,-,alone,(),73,116,117,9,87
+hardware,Rashomon,-,flow,(),86,115,117,0,87
+hardware,Rashomon,-,corrected,(),86,115,117,0,87
+hardware,authors' code,published,alone,published,77,116,117,6,87
+hardware,authors' code,published,flow,published,84,116,117,1,87
+hardware,authors' code,published,corrected,published,84,116,117,1,87
+hardware,authors' code,tuned,alone,tuned,83,108,117,4,87
+hardware,authors' code,tuned,flow,tuned,85,108,117,1,87
+hardware,authors' code,tuned,corrected,tuned,85,108,117,1,87
+cluster,Flock,own,alone,"(0.03, 0.0001)",198,180,234,1,50
+cluster,Flock,own,time,"(0.03, 0.0001)",197,178,234,1,50
+cluster,Flock,own,corrected,"(0.03, 1e-09)",185,165,234,0,50
+cluster,Flock,other,alone,"(0.03, 1e-12)",188,171,234,1,50
+cluster,Flock,other,time,"(0.03, 1e-12)",189,171,234,1,50
+cluster,Flock,other,corrected,"(0.3, 1e-12)",149,139,234,0,50
+cluster,Flock + later steps,own,alone,"(0.03, 0.0001)",211,205,234,1,50
+cluster,Flock + later steps,own,time,"(0.03, 0.0001)",213,206,234,1,50
+cluster,Flock + later steps,own,corrected,"(0.03, 1e-09)",211,203,234,0,50
+cluster,Flock + later steps,other,alone,"(0.03, 1e-12)",202,197,234,1,50
+cluster,Flock + later steps,other,time,"(0.03, 1e-12)",204,198,234,1,50
+cluster,Flock + later steps,other,corrected,"(0.3, 1e-12)",177,167,234,0,50
+cluster,Deepview,own,alone,"(1e-06,)",59,34,234,1,50
+cluster,Deepview,own,time,"(1e-06,)",64,49,234,0,50
+cluster,Deepview,own,corrected,"(1e-06,)",56,42,234,0,50
+cluster,Deepview,other,alone,"(1e-06,)",59,34,234,1,50
+cluster,Deepview,other,time,"(0.01,)",73,53,234,0,50
+cluster,Deepview,other,corrected,"(0.05,)",66,43,234,0,50
+cluster,Deepview + later steps,own,alone,"(1e-06,)",91,83,234,1,50
+cluster,Deepview + later steps,own,time,"(1e-06,)",92,84,234,0,50
+cluster,Deepview + later steps,own,corrected,"(1e-06,)",91,84,234,0,50
+cluster,Deepview + later steps,other,alone,"(1e-06,)",91,83,234,1,50
+cluster,Deepview + later steps,other,time,"(0.01,)",97,94,234,0,50
+cluster,Deepview + later steps,other,corrected,"(0.05,)",96,94,234,0,50
+cluster,007,own,alone,"(0.2,)",48,35,234,0,50
+cluster,007,own,time,"(0.003,)",135,101,234,1,50
+cluster,007,own,corrected,"(0.003,)",122,87,234,0,50
+cluster,007,other,alone,"(0.3,)",18,13,234,0,50
+cluster,007,other,time,"(0.1,)",106,75,234,1,50
+cluster,007,other,corrected,"(0.03,)",121,86,234,0,50
+cluster,007 + later steps,own,alone,"(0.2,)",66,53,234,0,50
+cluster,007 + later steps,own,time,"(0.003,)",138,104,234,1,50
+cluster,007 + later steps,own,corrected,"(0.003,)",135,100,234,0,50
+cluster,007 + later steps,other,alone,"(0.3,)",36,31,234,0,50
+cluster,007 + later steps,other,time,"(0.1,)",116,85,234,1,50
+cluster,007 + later steps,other,corrected,"(0.03,)",134,99,234,0,50
+cluster,Rashomon,-,alone,(),199,153,234,3,50
+cluster,Rashomon,-,time,(),210,166,234,1,50
+cluster,Rashomon,-,corrected,(),201,153,234,0,50
+cluster,Rashomon + later steps,-,alone,(),211,204,234,3,50
+cluster,Rashomon + later steps,-,time,(),224,217,234,1,50
+cluster,Rashomon + later steps,-,corrected,(),222,214,234,0,50
